@@ -128,6 +128,10 @@ mod tests {
         assert_eq!(Off.add(&Off), Some(Off));
         assert_eq!(On.add(&Star), Some(On)); // on absorbs stoppers
         assert_eq!(On.add(&Over), Some(On));
+        // ± + ± = ± − ± = dud; on + ± is not on (Right answers ± → off).
+        assert_eq!(PlusMinus.add(&PlusMinus), Some(Dud));
+        assert_eq!(On.add(&PlusMinus), None);
+        assert_eq!(PlusMinus.add(&Off), None);
         assert_eq!(Star.add(&Star), Some(Zero));
         assert_eq!(Over.add(&Under), None);
         assert_eq!(Over.add(&Over), Some(Over));

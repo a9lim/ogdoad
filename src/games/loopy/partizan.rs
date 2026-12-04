@@ -739,6 +739,36 @@ mod tests {
         graph(vec![vec![0]], vec![vec![0]])
     }
 
+    fn zero() -> LoopyPartizanGraph {
+        graph(vec![vec![]], vec![vec![]])
+    }
+
+    fn star() -> LoopyPartizanGraph {
+        graph(vec![vec![1], vec![]], vec![vec![1], vec![]])
+    }
+
+    // root 0 = ± = {on|off}; node 1 = on; node 2 = off.
+    fn plus_minus() -> LoopyPartizanGraph {
+        graph(
+            vec![vec![1], vec![1], vec![]],
+            vec![vec![2], vec![], vec![2]],
+        )
+    }
+
+    fn catalogue_graph(value: LoopyValue) -> Option<LoopyPartizanGraph> {
+        Some(match value {
+            LoopyValue::Zero => zero(),
+            LoopyValue::Star => star(),
+            LoopyValue::On => on(),
+            LoopyValue::Off => off(),
+            LoopyValue::Over => over(),
+            LoopyValue::Under => under(),
+            LoopyValue::PlusMinus => plus_minus(),
+            LoopyValue::Dud => dud(),
+            _ => return None,
+        })
+    }
+
     fn ones() -> LoopyPartizanGraph {
         // root 0 = {1 | root}; node 1 = {0 |}; node 2 = 0.
         graph(
@@ -781,10 +811,54 @@ mod tests {
             (over(), LoopyValue::Over.outcome()),
             (under(), LoopyValue::Under.outcome()),
             (dud(), LoopyValue::Dud.outcome()),
+            (plus_minus(), LoopyValue::PlusMinus.outcome()),
             (ones(), LoopyValue::On.outcome()),
         ] {
             assert_eq!(presented.outcome_pair(0).unwrap(), expected);
         }
+    }
+
+    /// Every closed catalogue sum must agree with the graph solver in context:
+    /// equal values have equal outcomes after adding any third game. This is a
+    /// necessary condition only, checked against every graph-backed tag.
+    #[test]
+    fn closed_catalogue_sums_match_the_solver_in_every_tested_context() {
+        use LoopyValue::*;
+        let tags = [Zero, Star, On, Off, Over, Under, PlusMinus, Dud];
+        let outcome = |g: &LoopyPartizanGraph, h: &LoopyPartizanGraph| {
+            g.sum(0, h, 0, 256).unwrap().outcome_pair(0).unwrap()
+        };
+        for a in tags {
+            for b in tags {
+                let Some(value) = a.add(&b) else { continue };
+                let left = catalogue_graph(a)
+                    .unwrap()
+                    .sum(0, &catalogue_graph(b).unwrap(), 0, 64)
+                    .unwrap();
+                let right = catalogue_graph(value).expect("closed sums stay graph-backed");
+                for context in tags {
+                    let context = catalogue_graph(context).unwrap();
+                    assert_eq!(
+                        outcome(&left, &context),
+                        outcome(&right, &context),
+                        "{a} + {b} = {value} fails in a context"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn on_plus_plus_minus_is_not_on() {
+        // Right moving first answers ± → off, and on + off is drawn.
+        assert_eq!(
+            on().sum(0, &plus_minus(), 0, 16)
+                .unwrap()
+                .outcome_pair(0)
+                .unwrap(),
+            LoopyPartizanOutcome::new(LoopyWinner::Left, LoopyWinner::Draw)
+        );
+        assert_ne!(LoopyValue::On.outcome().right_to_move, LoopyWinner::Draw);
     }
 
     #[test]
