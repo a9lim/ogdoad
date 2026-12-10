@@ -3,30 +3,13 @@
 Tags: [S] standard/cited, [D] derived here with proof, [N] named small
 computation, [H] heuristic. No rows were run beyond the named sanity checks.
 
-## 0. Status
-
-Done (all sections). Headlines:
-- **Prop 1 [D]**: a two-component row is exactly "the selected prime of
-  `Q(zeta_N)^+` over 2 does not make the real cyclotomic unit
-  `eps = zeta_N + zeta_N^{-1}` a `p`-th power"; forced failure iff `h ∤ f^+`
-  (generalized CM lemma, plus a cancellation branch).
-- **Theorem A [D, using S]**: the row is the value at Conway's coset of an
-  `m`-point function, `m = phi(N)/(2 f^+)`, whose `psi`-Fourier coefficients
-  vanish by Euler factor, by `p | |A_psi|` (Gras/Mazur–Wiles), or by
-  reciprocity; only the coset survives of the selection.
-- **Theorem B [D, using S]**: `m = 1` exactly for `h = 4·3^k` (`N = 5·3^{k+1}`)
-  and `h ∈ {1,2,4}·3^b5^c` (`N = 3^{b+1}5^{c+1}`): 2 is inert in `K^+`, the
-  selection disappears, and the row criterion is Theorem C's shape — arm C's
-  twins (`T_h`'s norm = the global norm to the degree-`h` subfield).
-- **§4 [D+N]**: for `h = 2^a 3^b`, `a >= 3`, `m = 8, 2^10, 2^25, ...`; at `h = 24`
-  the 8 primes over 2 give 8 different symbols — the selection is genuine.
-- **§5 [D; 5.3 sketch]**: three components → S-units; primes over 2 dividing
-  the lift are invisible; odd characters enter via Gauss sums of primes over
-  `N(x)`; `K`- and `Q(zeta_p)`-rational reciprocity is vacuous (Lemma 5.2);
-  mixed Gauss sums relocate the selection to wild symbols at `p`. No
-  Chebotarev-type (horizontal) condition arises.
-- **§6 [D]**: no forced outcome for `{2^a, r^c}` pairs or symmetric-free
-  three-component sets; no infinite family proved.
+Proposition 1 reduces a two-component row to the power status of a real
+cyclotomic unit at the selected prime over two. Theorem B treats the
+displayed inert families. For several primes over two, transporting the
+symbol acts on its residue target. The number of primes alone cannot
+decide whether their zero/nonzero tests differ. The proposed S-unit
+generalization and the use of component orders alone remain incomplete.
+[Detailed review](verify/B2-armZ-codex.md) · [Current questions](SUMMARY.md)
 
 ## 1. Two components: reduction to a real cyclotomic unit
 
@@ -101,12 +84,13 @@ Write `R_p : U -> Fbar_p` for the `Fbar_p`-linear extension of
 1. `R_p(sigma_2 u) = 2 R_p(u)`, hence `R_p` kills every `U[psi']` with
    `psi' ∉ Psi`, and `R_p(u) = sum_{psi ∈ Psi} lambda_psi(e_psi u)` where
    `lambda_psi = R_p|_{U[psi]}` is either `0` or an isomorphism.
-2. Transport: `lambda_psi^{(g p)} = psi(g)^{-1} lambda_psi^{(p)}` for `g ∈ G^+`;
-   so whether `lambda_psi = 0` does not depend on the prime, and
-   `R_{g p_C}(eps) = sum_psi psi(g)^{-1} a_psi`, `a_psi := lambda_psi(e_psi eps)`.
-   **The row is the value at the Conway coset of a function on the `m`-point
-   set `G^+/D^+` whose Fourier coefficients are `a_psi`.** `m_p = 0` iff
-   `sum_{psi ∈ Psi} a_psi ≠ 0`.
+2. Under transport by `g`, the character component satisfies
+   `lambda_psi^(gP) = psi(g)^(-1) g_* lambda_psi^(P)`, where `g_*` is the
+   induced map on residue quotients. Using one fixed target, set
+   `F(g) = R_P(g^(-1) eps) = sum_psi psi(g)^(-1) a_psi`.
+   Then `F(gd) = chi(d)^(-1) F(g)` for `d in D^+`. Its zero set descends
+   to primes in `G^+/D^+`. At the selected prime `P`, the zero-excess
+   criterion is `F(1) != 0`.
 3. Coordinates of `eps`: `e_psi eps = 2 e_psi(1 - zeta_N)` (from
    `eps = tau^{-1} (sigma_4 - sigma_2)(1 - tau)` and `psi(2) = 2`; uses that
    `1 - zeta_N` is a unit, `N` not a prime power, true in all families), and by
@@ -127,19 +111,11 @@ semisimple since `p ∤ |G^+|`; a linear map from a line is 0 or injective.
 (3) is the cited norm relation applied inside `e_psi`
 (`e_psi x = [K:K']^{-1} e_psi N_{K/K'} x` for `psi` trivial on `Gal(K/K')`). ∎
 
-**What survives of the selection.** Exactly the coset `g_C ∈ G^+/D^+`, i.e.
-which of the `m` primes of `K^+` over 2 is the kernel of `zeta_N -> t`.
-Nothing finer (the within-coset choice is a Frobenius twist, invisible to
-`p`-th powers) and nothing coarser: for `m > 1` the row is a genuine `m`-term
-sum, not governed by any single `psi`. The G-symmetric statements bracket it:
-- all `a_psi = 0` (e.g. every `lambda_psi = 0`) ⇒ the row fails at every prime
-  over 2, Conway's included;
-- exactly one `a_psi ≠ 0` ⇒ the row holds at every prime over 2.
-In between, the selected row is a codimension-one condition
-(`e_chi eps ∉ H_{p_C}`, `H_p = ker R_p ∩ e_chi(E/E^p)`, a hyperplane of the
-`m`-dimensional `chi`-isotypic space), which is the `1/p`-probability event the
-random model charges. This is Theorem C with `1` replaced by `m`; for `m = 1`
-it *is* Theorem C's shape (Section 3).
+The Boolean test depends only on the prime in `G^+/D^+`. If all
+coefficients vanish, every prime fails the test. If exactly one survives,
+every prime passes. With several coefficients, variation of individual
+symbols does not establish variation of their zero set.
+[Residue transport and Kummer coefficient conventions](verify/B2-armZ-codex.md)
 
 ## 3. The m = 1 families: Theorem C shape (Theorem B)
 
@@ -239,38 +215,20 @@ checks the bookkeeping, not a vanishing case.)
 
 Let `Q(h) = {q1, q2, q3, ...}`, `kappa_h = z1 x̄`, `x̄ = 1 + rho2 + rho3 (+...)`,
 `rho_i = z_i/z1 = t^{e_i}`, `N = ord t`; lift `x = 1 + tau^{e2} + tau^{e3} ∈ O_K`,
-`K = Q(zeta_N)`. Then `x` is in general **not a unit and not real**: it is a
-unit times a root of unity only in "symmetric" configurations
-(`rho3 = rho2^{±1}`, `rho2 = rho3^2`, ..., where `1 + zeta + zeta^2` or
-`1 + zeta + zeta^{-1}` is a cyclotomic unit), and those are excluded by
-private prime powers (Lemma 6.0): no relation `z1 z3 = z2^2`, `z2 z3 = z1^2`, ...
-holds [D]. Lemma 1.1/1.2 still apply (`p ∤ n1 N`), so the row is
-`chi_P(x) := red_P(x)^{(2^f-1)/p} ≠ 1` (with the same descent).
+`K = Q(zeta_N)`. The selected row tests the reduction of this sum at the marked prime.
+Even for three terms, nonsymmetry of the exponents alone does not
+determine whether the lift is a unit.
 
-**Ideal factorization [D].** `(x) = prod v^{v(x)}` with `v` over primes of `K`
-dividing `N_{K/Q}(x)` (`|N(x)| <= 3^{phi(N)}`) and possibly *other* primes over
-2 (a Galois-conjugate triple can sum to zero in `F_{2^f}`; never the selected
-`P`, since `kappa_h ≠ 0`). Let `S` be the `G`-saturation of this support.
-
-**Theorem A_S (S-unit version) [D, using S].** Replace `E` by `O_S^x` in
-Theorem A, and `Psi` by `Psi_G` = the `2m` characters of `G` extending `chi`
-(`m` even, `m` odd). Then `R_P(x) = sum_{psi ∈ Psi_G} lambda_psi(e_psi x)`, where
-`U_S[psi] = U[psi] ⊕ (valuation part)[psi]` and the valuation part of `psi` is
-nonzero only if `psi` is trivial on the decomposition group `D_v` of some
-`v ∈ S`. Two consequences:
-1. **Primes over 2 dividing `x` are invisible:** for `v | 2`, `D_v = D` and
-   `psi|_D = chi ≠ 1`. Only odd primes `l | N(x)` with `chi|_{D ∩ D_l} = 1`
-   feed the row.
-2. **Odd characters enter.** For odd `psi` the line `U_S[psi]` is
-   `(ideal (x))_psi` up to the class constraint; when `p ∤ B_{1,psi^{-1}}`
-   (`A^-_psi = 0`, Mazur–Wiles [S]) it is spanned by `e_psi` of a Gauss sum
-   `G_v` attached to a prime `v | l` (Stickelberger [S]: `(G_v^N) = v^{N theta}`).
-   So `lambda_psi(e_psi x) = (psi-coefficient of (x)) · (Stickelberger factor)^{-1}
-   · lambda_psi(e_psi G_v)`: the reduction **at the selected prime over 2** of a
-   Gauss sum of the residue field of a prime dividing `x`.
-So the three-component row is: unit part (Theorem A) + Gauss-sum part, each a
-selected reduction. No new forcing appears (consequence 1 removes the only
-candidates that see `D` directly).
+**Proposed S-unit extension (A_S).** The ideal of the lift can have
+support at primes over its norm, including other primes above two.
+Saturating that support under Galois can then include the marked prime
+itself. Ordinary reduction on the resulting full S-unit group is
+undefined there. Away from that difficulty one can decompose the
+valuation contribution by characters trivial on a supporting prime's
+decomposition group. An expression for the remaining odd-character
+classes in terms of selected Gauss sums would also need the ideal-class
+and coefficient conditions in the review. This leaves the general
+three-component test open. [Counterexamples and restricted formulation](verify/B2-armZ-codex.md)
 
 **Lemma 5.2 (blind moduli) [D].** Let `L = K(mu_p)`, `Gal(L/Q) = G × (Z/p)^x`,
 `Delta = <(sigma_2, 2)>` the decomposition group of `P_1 | P`. With `T` a
@@ -301,10 +259,9 @@ on the cyclotomic unit (`eps` enters through its Fermat quotient
 `(eps^{p^{f_p}-1} - 1)/p` in an Artin–Hasse formula [H]). For three components
 the `(g/v)_p`, `v | x`, are Gauss sums of `F_{2^f}` reduced into `F_v` and
 tested for `p`-th powers.
-**Is it horizontal? No [D, structural].** The primes `v | x`, the radicand `g`,
-and `p` are all pinned by `h`; there is no family over which Chebotarev
-averages, and as `h` moves all three move. Reciprocity relocates the selection
-(2 → `p` and the primes over `N(x)`), it does not remove it.
+Chebotarev applies with the extension fixed and the prime varying.
+The row requires the value at its marked prime; even the residue degree
+can be shared by several row primes.
 
 ## 6. Forced outcomes and provable families
 
@@ -317,43 +274,23 @@ every prime of `q_j b_{r_j}`; if `r_j > r_i` by the selection rule). Since
 has a private prime power that survives in every ratio `z_j/z_i`, and in
 particular `q_i | f` for all `q_i ∈ Q(h)`.
 
-**Proposition 6.1 (exact two-component forcing) [D].** By Proposition 1 a
-two-component row is forced to fail iff `h ∤ f^+`, which happens iff
-(CM) `-1 ∈ <2 mod N>` (all `l^e || N` have the same `v = v_2(ord_{l^e} 2) >= 1`)
-and `v_2(h) = v`, or (cancellation) some prime power of `h` divides `E` only
-through `l`-parts with `z1|_l = z2|_l` (cancelling in `rho`), so `h ∤ f`.
-Both are decidable from the component orders alone. **If `Q(h) = {2^a, r^c}`
-(`a >= 2`) neither occurs**: `z1 = c_{a-1}` has a private prime of `F_{a-1}`
-with `v_2 = a`; every prime of `n_2` has `ord_l(2) | r^c b_r` and
-`v_2(b_r) < a` (else `2^a | dsum`), so the profile is mixed; and every
-non-private `l^e` of `n_2` has `ord_{l^e}(2) | 2^a`, giving `E | f`.
-For odd pairs `{r1^{c1}, r2^{c2}}` (the `3^b5^c` family is mixed: `v = 1` at 3,
-`v = 2` at 5) a CM forcing would need a component whose private primes all
-have `v_2(ord) = v_2(h)`; for `{3^b, r^c}` this means `v_2(b_r) = 1`, `v_2(h) = 1`
-and `kappa_{r^c}` (`D = r^c b_r`) **unitary**: `kappa_{r^c}^{2^{D/2}+1} = 1`,
-a norm-one condition. Not searched (binding rule); heuristically a probability
-`~2^{-D/2}` event per component, summable [H]. `kappa_5` (b=4) and `kappa_7`
-(7 has odd order of 2) are not unitary [D, from the digest's orders]. Three or
-more components: CM forcing needs `x` real up to a root of unity, i.e. a
-symmetric configuration, excluded by Lemma 6.0 [D].
+**Degree test (Proposition 6.1).** For the actual ratio order `N`, put
+`f = ord_N(2)` and let `f^+` be the order of 2 modulo sign. Then
+`h` fails to divide `f^+` if it fails to divide `f`, or if it divides
+`f`, `-1` lies in the subgroup generated by 2, and `v_2(h) = v_2(f)`.
+These cases exhaust the possibilities since `f^+` is respectively
+`f` or `f/2`. A degree defect forces failure by Proposition 1. The
+individual component orders do not determine `N`; cancellation in the
+ratio depends on the selected pair. The review gives an explicit
+counterexample to the orders-only inference and a restricted argument
+for a pair with one power-of-two component.
+[Corrected criterion](verify/B2-armZ-codex.md)
 
-**Unit index [S].** Sinnott: `[E^+ : C^+] = 2^{b} h^+` with `b` depending only
-on the number of prime factors of `N`; at odd `p` the index is invisible, and
-the `psi`-index equals `|A_psi|` (Gras = Mazur–Wiles for `p ∤ [K^+:Q]`). So the
-"unit index" contributes nothing beyond the `p | |A_psi|` alternative.
-
-**Provable infinite families: none found.** The cleanest families (Theorem B)
-are arm C's twins and are exactly as open as arm C; the `m > 1` families are a
-selected `m`-term Fourier sum; reciprocity relocates the selection to wild
-symbols at `p` (Remark 5.3). The only *unconditional* statements are negative:
-no forced outcome in the families above (Prop. 6.1), and the
-Washington/Horie tower mechanism is unavailable at row primes (§3). What
-remains is a Wieferich-type selected statement in each case:
-- Theorem B families: `p ∤ |A_psi(K_h)|` **and** `red_2(eta_psi) ∉ F_{2^h}^{x p}`
-  for the faithful `psi` of order `h` with `psi(Frob_2) = 2` — one character, one
-  prime, no selection (as arm C);
-- general two-component: `sum_{psi ∈ Psi} a_psi ≠ 0` (selected coset);
-- three components: the same plus the Gauss-sum part of Theorem A_S.
+At odd row primes the power of two in Sinnott's index drops out, while
+the class number's primary part can survive. Theorem B and the
+selected Fourier sum account for two-component rows under their hypotheses.
+The three-component S-unit proposal still requires a reduction map on
+the classes it uses.
 
 ## 7. Checks (Lean, small computations)
 
@@ -373,25 +310,10 @@ remains is a Wieferich-type selected statement in each case:
   `h = 24` the 8-coset symbol vector and its character transform (§4).
   Conjugate (non-selected) primes are not rows of the rule.
 
-## 8. Best next step
+## Remaining calculation
 
-1. **Adversarial read of Theorem A/B and Remark 5.3** (Codex): especially the
-   transport rule in A(2), the norm-relation Euler factor in A(3), and the
-   Stickelberger/reciprocity conventions in 5.3, which are only sketched. If
-   5.3 survives with `c ≡ unit · B_{1, psi omega^{-1}}`, every `m = 1` row (and
-   arm C) becomes "Bernoulli-nonvanishing ⇒ (row ⟺ a wild pairing at `p`)", the
-   sharpest Wieferich-type form available.
-2. **The only disproof lead from this avenue is Proposition 6.1**: a
-   two-component (or multi-component) `Q(h)` with odd components whose
-   ratio order `N` has uniform 2-adic profile `v = v_2(h)` (e.g. a unitary
-   `kappa_{r^c}` with `v_2(b_r) = 1` paired with `3^b`), or a prime power of `h`
-   carried only by a cancelling common `l`-part. It is decidable from component
-   orders (no Kummer test), so a targeted check of the components with
-   `v_2(b_r) = 1` is a cheap, non-row computation — but it is a search, so it
-   needs the coordinator's go-ahead. Heuristically it should find nothing [H].
-3. For the Theorem B twins, `h = 12` (`p = 13`) and `h = 36` (`p = 37, 109`)
-   are small enough to compute `A_psi` and `lambda_psi` separately for
-   `Q(zeta_45)^+` and `Q(zeta_135)^+` with a CAS (PARI `bnfinit` on degree 12 is
-   instant; degree 36 is feasible): this would show which Theorem C regime the
-   twins sit in, without touching new rows.
-
+For the inert examples of Theorem B at degrees 12 and 36, one can ask
+which part of the criterion is active by computing the class-group
+component and the reduction map separately. For a general two-component
+row, cancellation in the ratio of the selected components must be
+evaluated in their common embedding.

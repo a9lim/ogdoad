@@ -3,7 +3,7 @@
 Avenue B1 of the overnight run. Tags: [S] standard/cited, [D] derived here
 with proof, [N] checked by a named small computation, [H] heuristic.
 
-Status: complete. The global-forcing route is closed in all explicit families (§5), and arm C/D/O5/Z{3,4} failures force `m_p ≥ 16` (§4).
+The translate identities below give excess gaps. The Euler-factor argument tests rational character support. A nonzero rational component still needs an integral reduction and a residue test at the selected prime. [Review](verify/B1-forcing-codex.md) · [Summary](SUMMARY.md)
 
 ## 1. The CM forcing lemma, checked and generalized
 
@@ -61,38 +61,35 @@ unit `1 + zeta_N` in `M = Q(zeta_N)`; `1 + zeta_N` is a unit for odd
 character `psi` mod `N` **relevant at level h** if it is even and `psi(2)` has
 exact order `h`.
 
-**Theorem A (forcing criterion).** Let `p` be a row prime of level `h` with
-`p ∤ N phi(N)`.
-(i) `Phi_p(1 + t) = sum over relevant psi` of `Phi~_P(e_psi (1+zeta_N))`;
-non-relevant eigencomponents contribute 0.
-(ii) For a relevant `psi` of conductor `f`,
-`e_psi(1 + zeta_N)` is
-`(psi(2)-1) * prod_{l | N, l ∤ f} (1 - psibar(l)) * e_psi(1 - zeta_f)`,
-up to a root of unity, and `e_psi(1 - zeta_f) ≠ 0`.
-(iii) Hence `kappa + c` is forced at level `h` (for all such `p`) if every
-relevant `psi` is **Euler-killed**: some prime `l | N` has `psi_l = 1` and
-`psi(l) = 1`. Conversely, if some relevant `psi` is not Euler-killed (for
-example one with all local components `psi_l` nontrivial, which I call
-**full support**), then no Galois-module identity forces `kappa + c`; its
-status is a genuine Kummer/Chebotarev event at each row [H].
+**Theorem A (Euler-factor criterion, with the reduction hypotheses).**
+Let $p$ be a row prime with $p$ coprime to $N\varphi(N)$. Fix compatible
+roots of unity, a prime over 2 for reduction, and a prime over $p$ in the
+character coefficient ring. In additive notation modulo torsion, a
+nontrivial even character $\psi$ of conductor $f$ satisfies
 
-*Proof.* `p ∤ |G|`, so `O_M^x ⊗ Z_p[mu]` splits into `psi`-eigenspaces. The
-`Z_p`-linear extension of `Phi_p o red_P` satisfies
-`Phi(sigma_2 v) = 2 Phi(v)`. On the `psi`-part this reads
-`(psi(2) - 2) Phi(e_psi v) = 0` in each residue field at `P | p`, so only
-the `psi` with `psi(2) ≡ 2 mod P` survive. Those `psi(2)` have exact order
-`h`, and odd `psi` kill units modulo torsion. That is (i). Part (ii) is
-`1 + t = sigma_2(1-t)/(1-t)` together with the norm-compatibility/Euler-factor
-computation of `sum_a psi(a) log|1 - zeta_N^a|` and `L(1, psi) ≠ 0`
-[S: Washington, *Cyclotomic Fields*, Thm 4.9 and §8.1–8.2]. Part (iii)
-follows. ∎
+$$
+e_\psi[1+\zeta_N]=
+\frac{\psi(2)-1}{[\mathbf Q(\zeta_N):\mathbf Q(\zeta_f)]}
+\prod_{\ell\mid N,\ \ell\nmid f}(1-\psi_f(\ell)^{-1})
+\,e_\psi[1-\zeta_f].
+$$
 
-**Corollary (prime-power N recovers CM exactly) [D].** For `N = l^n`, every
-nontrivial `psi` has `l | f`, so there are no Euler factors. Forcing then
-holds iff no relevant `psi` exists, that is, iff `-1 in D` and `h ∤ E/2`.
-That is the digest's lemma. When `-1 in D`, an even `psi` satisfies
-`psi(2)^{E/2} = 1`. When `-1 ∉ D`, every character of `D` extends to an even
-character of `G`.
+Indeed $1+\zeta_N=\sigma_2(1-\zeta_N)/(1-\zeta_N)$. Apply the
+cyclotomic norm relation and project to the character component. The norm
+on the inflated component multiplies by the displayed extension degree.
+For prime-power $f$ the element before projection is an $S$-unit. The
+nontrivial component has zero valuation at the unique ramified prime, so
+its projection lies in the unit component. [Normalization and example](verify/B1-forcing-codex.md)
+
+The Kummer map after reduction satisfies $\Phi(\sigma_2 v)=2\Phi(v)$.
+Only characters with $\psi(2)\equiv2$ at the fixed coefficient prime can
+contribute. If their Euler factors all vanish, $\Phi_p(1+t)=0$. Extending
+this conclusion to $\kappa+c=c(1+t)$ requires $\Phi_p(c)=0$. A surviving
+rational projection can still be divisible by $p$ in the unit lattice or
+vanish on reduction. For prime-power $N$ the Euler product is empty.
+All relevant rational projections vanish precisely in the CM case
+$-1\in D$ and $h\nmid E/2$: even characters kill complex conjugation,
+and when $-1\notin D$ every character of $D$ extends to an even character.
 
 **Example: Euler forcing beyond CM [D] (check in §1.4).**
 `N = 3*61 = 183`, `E = ord_183(2) = 60`, `h = 3`, `p = 7`. Here `-1 ∉ D`
@@ -151,22 +148,16 @@ lifted) fixes `zeta_b` and sends `c_{a-1}` to `c_{a-1}+1`, so `kappa + 1` is
 tied to `kappa`.
 
 **Lemma T2 (tie classes) [D].** Forcedness is constant on tie-connected sets.
-If a tie chain joins `c*` to a forced `c'`, then `c*` is itself forced. So the
-question "does a tie chain connect the predicted translate to a forced one?"
-is the same as "is the predicted translate forced?". A fixed point of a tie
-with `h ∤ j` is forced: `(kappa+c)^{2^j - 1} = zeta`, then use §1.1.
+A chain to a translate of known power status determines that status
+at its other endpoint. A fixed point of a twist with `h ∤ j` is forced
+by `(kappa+c)^(2^j-1) = zeta` and §1.1.
 
-**Ties inside Theorem A [D].** Write `kappa + c = c(1 + t_c)`. For translates
-with the same `N = ord(t_c)`, the ties are exactly `t_c -> t_c^{±2^j}`, the
-action of `±D` on `G = (Z/N)^x`. Classes of one `N` correspond to cosets of
-`G/±D`, and the ratio of their `Phi`-values is `2^j`, always a unit.
-Linear dependence of the `psi`-vectors is strictly finer than ties. It comes
-from distribution relations
-`prod_{s in mu_l}(1+ts) = 1+t^l` and from Euler factors, and it can link
-translates with **different** `N`. The decisive example is arm C, §3.1. In
-the abstract, the possible excess values are not tie-class minima but
-**new-direction translates**: those `c` whose `psi`-vector leaves the span of
-the vectors of all smaller translates (§4.0).
+For a common order `N = ord(t_c)`, Frobenius and inversion carry
+`t_c` through its `±D`-orbit. With prime-to-`p` prefactors these
+operations preserve power status. Distribution relations such as
+`prod_(s in mu_l)(1+ts) = 1+t^l` can also link distinct orders, as
+in arm C. Section 4 explains which of the resulting linear relations
+give exclusions after reduction at a row prime.
 
 ## 3. Per-arm forced and tied translates
 
@@ -232,7 +223,7 @@ the 289-class is `c = eta = 10`, the `mu_5`-part of `kappa_17` [N].
   Concretely, `Frob^{2*3^b}` takes `4 -> 5`, and `y -> rho y^{-2^j}` gives
   the inverse ties.
 
-## 4. Arm D failure value and exact theorems "m_p in S_X"
+## 4. First nonpower translates and ordinal offsets
 
 ### 4.0 Possible-values principle [D]
 
@@ -241,7 +232,7 @@ Fix a level and a prime `P | p`. By Theorem A,
 coordinates `Phi~_P(e_psi(1-zeta_{f_psi}))`, one per relevant `psi`. Suppose
 `v_c = sum_{c'<c} a_{c'} v_{c'}` with `P`-integral coefficients `a_{c'}`.
 Then "all `c' < c` are `p`-th powers" implies "`c` is a `p`-th power". Hence
-`m_p in S_X = { c : v_c not in span(v_{c'} : c' < c) }`. For ties and for the
+the first successful nim index lies in `S_X = {c : v_c not in span(v_{c'} : c' < c)}`. This index equals the ordinal excess for a zero finite tail. For ties and for the
 explicit relations of §3.1 the coefficients are `±2^j`, `(2^j-1)/4` and
 `(2^j-1)/2`, all `p`-units, so the statements below that use only those
 relations hold for **every** row prime.
@@ -252,8 +243,7 @@ The parked notes partitioned `F_16 \ F_4` into orbits under a proper
 subgroup of the tie group. Two ingredients were missing: the inversion tie
 `1 + t^{-1} = t^{-1}(1+t)`, and the observation that `G = ±D` for
 `N = 5*3^{k+1}`. With both, all twelve translates form a single class, as in
-Codex §7. So `m_p ≠ 4` implies `m_p ≥ 16`. The value 16 is **structurally
-attainable**: `kappa + 16 = 16(1 + zeta/16)` with `ord(zeta/16) = 85*3^{k+1}`.
+Codex §7. So `m_p ≠ 4` implies `m_p ≥ 16`. At 16 there is a new rational character direction: `kappa + 16 = 16(1 + zeta/16)` with `ord(zeta/16) = 85*3^{k+1}`.
 The relevant character with `psi_5 = lambda_5`, `psi_17 = lambda_17` (the
 Legendre symbol mod 17, trivial on `<2>` and even) and `psi_3` of 2-part `+1`
 and 3-part of order `3^k` has full support, so it gives a coordinate
@@ -265,44 +255,42 @@ independent of the 4-class.
   1-class (§3.1).
 - **Arm D:** `m_p in {4} ∪ [16, ∞)`.
 - **Arm O, r = 5 (all a, all three levels):** `m_p in {1} ∪ [16, ∞)`.
-- **Arm Z, `Q(h) = {3^b, 4}`, `h = 4*3^b`:** `m_p in {0} ∪ [16, ∞)`.
+- **Arm Z, `Q(h) = {3^b, 4}`, `h = 4*3^b`.** The finite tail starts at 4. The tied nim translates exhaust ordinal offsets 0 through 11, so `m_p in {0} ∪ [12, ∞)`.
 
 In all four cases a failing row has every translate below 16 a `p`-th power.
-The value 16 itself is structurally attainable. In arm C the full-support
+The next rational direction is at nim index 16. In arm C the full-support
 character at `c = 16` is `x_5 = x_17 = i`, `(x_3)_2 = -1`.
 
 ### 4.3 Sharper lists below 256 [N] (smallest instance, generic p)
 
-In each of these arms, a single prime `P` has exactly 8 relevant `psi`. The
-translates below 256 span all 8, so if every listed translate is a `p`-th
-power then every `c < 256` is. That gives:
+The small-instance calculation has eight character columns. The following
+indices add rational directions up to 255. To exclude a value at a row
+prime one still needs exact dependence certificates with denominators
+invertible at that prime.
 
 - C (k = 1, 2), D (k = 2), Z `{3,4}` (b = 1):
-  `m_p in {pred} ∪ {16,18,24,26,64,65,67} ∪ [256, ∞)`.
+  possible pivot indices `{pred} ∪ {16,18,24,26,64,65,67} ∪ [256, ∞)` in nim-translate order.
 - O r=5 (a = 1): `{1} ∪ {16,18,20,24,26,28,33} ∪ [256,∞)` at `h = 5, 10`,
   and `{1} ∪ {16,18,20,24,26,28,30} ∪ [256,∞)` at `h = 20`.
 
 The count 8 = `[G : ±D]` for `N = 85*3^{k+1}` is independent of `k` [D]. That
 the lists are independent of `k` is [N] for `k = 1, 2` only.
 
-### 4.4 Contrast: larger `[G : ±D]` gives small failure values [N]
+### 4.4 Rational pivot indices for larger orbit sets [N]
 
-- **O, r = 17, a = 1:** `m_p in {1,2,3,4,5,8} ∪ [256,∞)` at
-  `h in {17, 34, 68}`, and `{1,2,3,4,5,8,11} ∪ [256,∞)` at `h = 136`. A
-  failing row may have `m_p = 2`.
-- **O, r = 257:** every `c < 16` is a new direction, so there are no
-  constraints below 16.
+- **O, r = 17, a = 1:** The candidate indices are `{1,2,3,4,5,8} ∪ [256,∞)` at
+  `h in {17, 34, 68}`, and `{1,2,3,4,5,8,11} ∪ [256,∞)` at `h = 136`. The rational test leaves index 2 open.
+- **O, r = 257:** each listed translate below 16 adds a rational direction in the computed example.
 
-The "failure implies `m_p ≥ 16`" phenomenon belongs exactly to the arms
-where `G = ±D` on `F_16`-translates.
+The displayed orbit calculations use `G = ±D`. Distribution relations can also tie translates in distinct orbits.
 
-## 5. Can forcing hit a predicted translate? No, in every explicit family
+## 5. Rational support at the predicted translate
 
-**Theorem 5.1 [D].** At every row level, the predicted translate admits a
-relevant character that is not Euler-killed. Except for arm O r=5 at the two
-lower levels (item 3), that character has full support. So by Theorem A and Lemma T2 it is not structurally forced, and no
-tie chain or distribution/Euler relation links it to a forced translate.
-This holds in:
+**Character calculations (Theorem 5.1 in the review).** A nonzero
+character contribution can rule out a particular rational Euler-factor
+cancellation. The first three calculations give this conclusion in their
+stated families. The extensions in items 4–6 depend on the stated
+conductor and order calculations. [Case-by-case qualifications](verify/B1-forcing-codex.md)
 
 1. **Arm C** (`1 + zeta_k`, `N = 3^{k+1}`): `h = 3^k` divides `E/2`, so a
    nontrivial relevant `psi` exists, and for prime-power `N` it has no Euler
@@ -337,76 +325,9 @@ This holds in:
    **`{3^b, 5^c}`**: the relevant `psi` has full conductor at all three
    levels `h = 3^b 5^c 2^{0,1,2}`. **`{5^c, 2^a}`**: same pattern as 6.
 
-**Corollary 5.2 (route closed, exact obstruction) [D].** In these families
-the zero-vector translates are exactly the ones forced by degree, CM or
-Euler factors (§3). The 0/1/4 value is in every case **the least translate
-whose Theorem A vector is nonzero**. So inside these families the rule is
-equivalent to:
-
-> the first structurally unforced translate is never accidentally a `p`-th
-> power.
-
-A failure is therefore an accidental vanishing `<v_{c*}, X(p)> = 0`. That is
-a Chebotarev/Kummer event of Theorem C type: a `psi`-part of a class group,
-or complete splitting of 2 in `K(mu_p, E^{1/p})`. It is never a
-Galois-module identity. Global forcing cannot refute the rule.
-
-**Near misses [D].** Euler forcing comes within one congruence of biting.
-(a) **On the predicted class:** in arm O r=5 at `h in {5^a, 2*5^a}`, every
-relevant character of the class `{1,3,...}` (`N = 3*5^{a+1}`) is trivial at
-3. Forcing of `kappa+1` would need `psi(3) = 1`, i.e. `h | j'` with
-`3 ≡ 2^{j'} (mod 5^{a+1})`. That fails because `j'` is odd (level
-`2*5^a`) and because `3^4 ≢ 1 (mod 25)` (level `5^a`). Both are fixed
-congruences, so no member of the family escapes in the other direction.
-(b) **On a non-predicted class:** the arm C 4-class would be forced, not
-tied, if `5 in <2^3> = {±1} (mod 9)`. In every other explicit family the
-predicted translate carries a full-support character, so no Euler factor
-can touch it.
-
-**Beyond the explicit families [H].** Two families fall outside the
-two-term cyclotomic lift: arm Z with three or more components, and
-components of non-explicit order (general `alpha_r`). Then `kappa_h` is a sum
-of at least three roots of unity, not a root of unity times a cyclotomic
-unit, and I know of no structural mechanism that could force `T_h`. Any
-forcing of a predicted translate would also be uniform across a family,
-including its smallest instance. Many of these instances have verified
-rows `p ≤ 72481` (for example C: 7, 73; D: 19; O5: 31, 11, 41;
-Z`{3,4}`: 13), which independently rules out family-wide forcing there. Under this method the
-literal Conway ancestry gives no certificate; no chain exists.
-
-## 6. Summary
-
-**Status: route closed, with partial theorems.** No disproof was found. The
-global-forcing route is closed in every family where `kappa_h + c*` has a
-two-term root-of-unity form, and the obstruction is exact: the predicted
-translate always carries a relevant character that is not Euler-killed. It
-has full support except in arm O r=5 at the lower levels, where it is saved
-by the fixed congruences `j'` odd and `3^4 ≢ 1 (mod 25)`.
-
-Headline results:
-
-- [D] **Theorem A (Euler-factor forcing criterion).** It contains the CM
-  lemma as the prime-power case and is strictly stronger: `N = 183`,
-  `h = 3`, where CM is absent and `E/h = 20` [N]. The CM lemma needs `P^+`
-  inert, and gives nothing when `E/h` is even.
-- [D] **Ties are classes of `±D`.** Linear dependence of the `psi`-vectors is
-  finer, and the possible excess values are the new-direction translates.
-- [D] **Failure values:** C: `m_p in {1} ∪ [16,∞)` (new); D:
-  `{4} ∪ [16,∞)` (confirms Codex, refutes the parked 6); O5:
-  `{1} ∪ [16,∞)`; Z`{3^b,4}`: `{0} ∪ [16,∞)`. Sharper lists below 256 are
-  [N].
-- [D] **Theorem 5.1:** predicted translates are never structurally forced
-  in arms C, D, O (r = 5, 17, 257, 65537, 7, arm-C-derived r) and Z
-  (`{3^b,2^a}`, `{3^b,5^c}`, `{5^c,2^a}`). In these families the rule equals
-  "the first unforced translate is not accidentally a `p`-th power".
-
-**Best next step.** Use Theorem A plus the Codex/Gras template to write the
-Theorem C-type row criterion for every explicit family at once. For
-example, in arm O r=5 at `h in {5^a, 2*5^a}`, the row status equals that of
-`1 + xi` with `ord xi = 5^{a+1}`, a prime-power-conductor unit of
-`Q(zeta_{5^{a+1}})^+`, so Washington Thm 8.2 applies directly. That turns
-every explicit arm into a class-group/splitting statement. A disproof
-attempt should then aim at those Chebotarev events (for example `psi`-parts
-of `Cl(Q(zeta_N)^+)[p]` for the listed `psi`), not at forcing. Separately,
-the lists in §4.3 give engines a free consistency check: any computed
-failure value must lie in `S_X`.
+The proposed converse (Corollary 5.2 in the review) would also have to
+control divisibility of the unit class and its reduction at the selected
+prime. Neither follows from the rational calculation. The successes at
+individual row primes exclude failure at those primes. The synchronized
+family in the [paper](../../../../writeups/excess.pdf) shows how shared
+ancestry can force failure at other multicomponent rows.

@@ -1,162 +1,62 @@
-# Counterexample search and random model for the `0/1/4` excess rule
+# Selected excess rows and proof notes
 
-Parked research material for `docs/OPEN.md` §2. Nothing here proves or
-refutes the rule. The table rows are *implemented and tested* (exact,
-replayable computations); the mathematical results under "Theory" are
-*proved here* at the stated review level and are not yet in
-`writeups/excess.tex`.
+The piecewise `0/1/4` rule fails on an infinite family of synchronized
+Conway towers. The exact excesses on that family, the set of all possible
+values and absolute boundedness remain open. This directory contains
+computed rows, the programs that test them, and arguments about particular
+families and probability models.
+[Paper](../../writeups/excess.pdf) · [Open questions](../../docs/OPEN.md#2-finite-excess-in-transfinite-nim-multiplication)
 
-## Why a search
+## Computed rows
 
-Every odd prime `p` is exactly one row of the rule. If the selected Conway
-element of a row behaves like a uniform element of its cyclic group, the row
-fails (the rule translate is a `p`-th power) with probability `1/p`. The sum of
-`1/p` diverges, so in that **random model** the rule fails infinitely often,
-roughly `log log X` times below `X`, while `sup m_p` stays finite. The model
-is a heuristic about the tower, not evidence of a failure. The analogous
-Wieferich-type heuristics have mixed calibration; Wall–Sun–Sun primes in
-particular undershoot it.
+| Record | Distinct primes above 727 | Largest prime | Source |
+| --- | ---: | ---: | --- |
+| Peeters' calculator (CGSuite term algebra, C++ port, commit `9f7d67c`) | 896 | 12,281 | [Third-party snapshot](data/peeters_records.json) |
+| Reference engine | 915 | 72,481 | [Local results](data/results_ref.jsonl) |
+| Crossed-binomial engine, additional rows | 16 | 8,609 | [Local results](data/results_v2.jsonl) |
 
-Under the model, the rows tested so far (OEIS to 709, Peeters' records to
-12,281, and this directory's rows) obey the rule with model probability about
-0.3. The untested mass below `10^5` is about 0.28.
+All 931 local values agree with the piecewise rule on these primes. Of
+these, 379 also occur in Peeters' snapshot and agree there, leaving 552
+additional rows. The reference engine reproduces the 111 OEIS rows within
+its degree cutoff of 60,000. The crossed-binomial engine has a separate
+515-row validation set. It recovers the selected norm at 359 up to conjugacy
+and computes the row at 1433. The 126 OEIS rows through 709 and the dedicated
+certificates at 359, 719 and 727 have separate provenance.
+[Validation records](data/v2_validation_log.jsonl) · [Certificate formats](../certificates/README.md)
 
-## Results (implemented and tested)
+## Computing a row
 
-| source | rows past 727 | range | all obey the rule |
-| --- | --- | --- | --- |
-| Peeters' calculator (C++ port of CGSuite; `data/peeters_records.json`, commit `9f7d67c` of github.com/DjangoPeeters/transfinite-nim-calculator) | 896 | to 12,281 | yes (not independently verified by its author's account) |
-| this directory's engines (`data/results_ref.jsonl`, `data/results_v2.jsonl`) | 931 | to 72,481 | yes |
-| of which not in Peeters | 552 | to 72,481 | yes |
+1. Run `python3 census.py N` to enumerate residue degrees, component sets,
+   predicted values and working degrees through prime bound `N`. Computing
+   the predicted value is only the planning step.
+2. The [reference engine](ref/) builds one sparse binary field, inserts
+   components in dependency order and reuses shared ancestors. It checks
+   the Artin–Schreier or radical equation and the degree at each extension,
+   then applies the Euler power test. Sparse-modulus construction limits
+   the feasible field degree.
+3. The [crossed-binomial engine](v2/README.md) tests singleton tops,
+   two-component ratio rows and rows with one odd and one finite component.
+   It takes a norm before the Euler test. Inherited levels, larger parent
+   fields and rows with three or more components are outside its crossed
+   reduction. The driver uses the reference route where feasible.
 
-- **Cross-validation.** The reference engine agrees with every Peeters row it
-  recomputed, and v2 agrees with OEIS, the reference engine and Peeters on its
-  515-row bounded validation set (838 rows in a preliminary pass). The
-  reference engine reproduces all 111 OEIS rows with `E <= 60000`, covering
-  every arm.
-- **Rows 359 and 1433.** v2 reproduces `m_1433 = 1` cold, and shows that the
-  359 certificate's stored norm is the selected norm up to conjugation.
-- **Uncovered targets.** These are the 444 primes below 12,289 that Peeters
-  lacks (`data/missing_below_12289.json`, all with `E > 10^6`; mass 0.078), plus
-  everything past 12,289 (8,123 rows to `10^5`, mass 0.20).
+Both C++ engines use NTL, gf2x and GMP. The reference driver is
+`ref/search_ref.py`, its program emitter is `ref/rowprog.py`, and its
+OEIS comparison is `ref/validate.py`. The [engine plan](notes/V3_PLAN.md)
+specifies independent minimal-polynomial checks and the protocol for
+certifying a hit. If ancestor values were supplied provisionally, locating
+a failure at a particular prime requires checking those ancestors too.
 
-## Engines
+## Proofs, models and further reductions
 
-- `census.py` computes `f(p)`, DiMuro's `Q(h)`, the arm, the rule value, and
-  `E(p)`. It reproduces all 126 OEIS rows. Usage: `python3 census.py N`.
-- `ref/` is the reference engine. `refengine.cpp` builds one sparse model of
-  `F_(2^E)` and embeds the components in dependency order by exact
-  Artin–Schreier and Adleman–Manders–Miller roots. Each root is checked
-  (`y^ell == a`, exact degree), then the Euler test runs.
-  - Canonicity: the term algebra is a field, so any root choice gives the same
-    answer. Shared ancestors are one element.
-  - Limited to `E` of a few `10^4` because of NTL's `BuildSparseIrred`.
-  - `rowprog.py` emits a row's component program, `search_ref.py` is the
-    dependency-aware driver (hits are written first to `HITS.jsonl`), and
-    `validate.py` checks against OEIS.
-- `v2/` is the crossed-binomial engine (`v2/README.md`). It has three paths:
-  - singleton tops (arms O/C/D), via Codex's crossing of the 719
-    certificate;
-  - two-component arm-Z ratio rows, `beta = y2 (1 + y1/y2)`;
-  - one-odd-plus-finite rows.
+| Question | Argument and scope |
+| --- | --- |
+| Which translates have the same power status? | Frobenius, inversion and a fifth-root product tie whole sets of translates. The paper gives the literal ordinal gaps. In the mixed degree `4·3^k` family the finite tail starts at 4, so exhausting the nim translates below 16 excludes ordinal offsets 0 through 11 after a failed zero test. [Working argument](notes/overnight/B1-forcing.md) · [Review](notes/overnight/verify/B1-forcing-codex.md) |
+| What does the residue symbol detect? | For the cubic and exceptional row primes, cyclotomic units relate failure to a class-group component or splitting over the selected prime above two. The relative field and prime matter. The exceptional norm has trivial primary projection at mixed row primes of degree `4·3^k`. [Cubic and exceptional unit calculation](notes/codex_theoremC_and_D.md) · [Two-component reduction and qualifications](notes/overnight/verify/B2-armZ-codex.md) |
+| How large can the selected Fermat order be shown to be? | Pole-degree estimates on the supersingular curve give a quadratic lower bound in the degree. Passing to normal closures of the Artin–Schreier tower gives a superpolynomial lower bound. These research arguments still fall short of the full Fermat order. [Proof notes and reviews](notes/overnight/SUMMARY.md) |
+| How many failures would a random model predict? | For independent, uniform coordinates, the failure probability at a row prime is `1/p`. The finite expected count is the sum of those reciprocals and infinitely many failures occur almost surely. Bounded excess in the proposed translate model needs additional independence across classes of translates. Only the deterministic tower answers the range question. [Model draft](notes/random_model_section_reviewed.tex) · [Lean model theorems](../../formal/Ogdoad/ExcessRandomModel.lean) |
 
-  It runs a norm-first Euler test with a cyclotomic split. Its limits are
-  parent fields with `B > 6e4` (sparse modulus), zero-arm rows with three or
-  more components, inherited levels, and the conda gf2x without PMULL.
-
-Build both engines against NTL and gf2x, e.g. from a micromamba env with
-`ntl gf2x gmp`:
-`clang++ -O3 -std=c++17 -I$ENV/include refengine.cpp -L$ENV/lib -lntl -lgf2x -lgmp -Wl,-rpath,$ENV/lib`.
-`rows_1000000.pkl` is not committed; it is regenerated by `census.py`.
-
-## Where to pick up: `notes/V3_PLAN.md`
-
-The reviewed plan has these milestones:
-- **M0**: safety-net driver.
-- **M1**: hardened engine on the PMULL/PCLMUL multipliers.
-- **M1b**: independent `mu` cross-validation through the dual builder.
-- **M3–M5**: single-big-component path, compact Euler stage, tensor parent
-  fields.
-
-It stops for a decision at 100, 300 and 1000 core-hours. Its honest yield is
-about 3–6% at 100 core-hours and about 5–11% at 1000 core-hours (discounted by
-the clean record). The certain deliverable is an exact excess table well past
-709.
-
-Two decisions from the review:
-- The canonical row record is `mu`, the minimal polynomial over F_2 of the
-  norm to `F_(2^h)`.
-- A failure found while assuming the rule for ancestor rows already refutes
-  the rule (at that row or an ancestor), so the search can run in any order.
-
-The hit-certification protocol (Levels 0–5) is in §5 of the plan.
-
-## Theory produced alongside (proved here; not yet in the paper)
-
-- **Random model and Lean.** `formal/Ogdoad/ExcessRandomModel.lean` proves
-  that independent `1/p` events over odd primes occur infinitely often almost
-  surely, along with the expected-count formula. The statement is about the
-  model only.
-  - The full model section, refereed, is
-    `notes/random_model_section_reviewed.tex`.
-  - The matching `docs/OPEN.md` patch is `notes/open_md_patch_reviewed.md`.
-- **Arms C and D are cyclotomic-unit statements.** `kappa_(3^k)` is a primitive
-  `3^(k+1)`-th root of unity, and 2 is inert in `K = Q(zeta_(3^(k+1)))^+`.
-  - An arm-C row fails iff the `psi`-part of `Cl(K)_p` is nonzero, or `2O_K`
-    splits completely in `K(mu_p, E_K^(1/p))`.
-  - Arm D has the same statement in `Q(zeta_(5*3^(k+1)))^+`.
-  - Status: proved by an agent and adversarially checked by Codex (verdict:
-    core correct, fixable; corrected statement in
-    `notes/codex_theoremC_and_D.md`).
-- **Translate ties (exact).** These come from automorphisms that move `kappa`
-  itself.
-  - In arm-Z rows whose `Q(f(p))` contains a 2-power, `Frob^(E/2)` sends
-    `kappa` to `kappa + 1`, so `m_p` is never 1 or 3. These rows also carry a
-    generalized Fermat-torus coordinate.
-  - In arms C and D, all twelve translates by nimbers 4..15 share their
-    power status. So an arm-D failure forces `m_p >= 16`, and so does an arm-C
-    failure, because the 4-class is tied to the 1-class
-    (`notes/overnight/B1-forcing.md` §4.2).
-  - See `notes/heuristic_numbertheory_critique.md` and the Codex note.
-- **Cell-success lemma.** Every arm-O cell whose rows contain no base-2
-  Wieferich prime has a row obeying the rule.
-- **Nonconstructive route: obstruction.** Homogeneous multiplicative relations
-  cannot force a failure; a relation-based failure proof would itself exhibit
-  the failure. Averaging tools (Weil, Chebotarev, Katz) work below the
-  square-root threshold for a single selected orbit. The problem has the
-  shape of Wieferich infinitude, but no reduction to it is known in either
-  direction. See `notes/heuristic_nonconstructive.md`.
-- **Control family.** Gaussian periods `zeta + zeta^-1` are cubes more often
-  than `1/3`, through a class-number channel. Natural selected elements lean
-  *toward* being powers.
-
-## Overnight run (theory only, no searches)
-
-`notes/overnight/SUMMARY.md` collects a parallel proof/disproof attempt: excess
-values jump to 16 on failure in arms C, D, O at `r = 5` and Z with
-`Q = {3^b, 4}`; arm-Z families that are exact twins of Theorem C; reciprocity
-identities that return arm C to itself; and an unconditional quadratic lower
-bound for the Conway–Fermat order. Each note has a Codex referee report in
-`notes/overnight/verify/` or `notes/overnight/codex/`. Nothing there proves or
-refutes the rule.
-
-## Map
-
-- `notes/SPEC.md`: the original engine brief, the term algebra, canonicity,
-  and the census. Corrections are in `notes/codex_design.md` §"Corrections".
-- `notes/design_*.md`: the five design angles (crossing, multicomponent,
-  models, arithmetic, shortcuts) with their measurements.
-  - `design_arithmetic.md`: the conda gf2x has no PMULL path. Its NEON port
-    (`prototypes/design/arith/gf2x_arm64_pmull/`, derived from gf2x's own
-    kernels, LGPL) is about 10x faster.
-- `notes/review_*.md`: the exactness, performance and red-team reviews of v2.
-- `notes/heuristic_*.md`: the model, the nonconstructive analysis, and the
-  probability and number-theory critiques.
-- `prototypes/`: unbuilt or partly validated research prototypes. Among them:
-  - the models designer's dual-sequence minimal-polynomial builder
-    (`design/proto/dual.cpp`);
-  - the crossing library (`design/crossing/xlib.py`);
-  - the multicomponent element checks;
-  - the heuristic scripts.
-
-  These are evidence only where a note says checked.
+The [engine specification](notes/SPEC.md), [design corrections](notes/codex_design.md)
+and [prototypes](prototypes/) document how to reproduce and extend the search.
+The proof and review notes retain their original hypotheses and tests. The
+[research summary](notes/overnight/SUMMARY.md) identifies their qualifications.

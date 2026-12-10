@@ -1,41 +1,15 @@
-% Reviewed section for writeups/excess.tex.
-% Suggested placement: after Section~\ref{sec:bounded}, before
-% Section~\ref{sec:verification}.  New bibliography keys are listed in the
-% comment block at the end of this file; they must be added to excess.bib.
-%
-% Publication blockers (for the lead; remove this block when resolved):
-%  * The engines and logs behind "411 rows" (Section~\ref{sec:model-numbers})
-%    and the Peeters snapshot are not in the repository.  Land them, or cite
-%    them as external data, before this section is published.
-%  * formal/Ogdoad/ExcessRandomModel.lean is untracked and not imported by
-%    Ogdoad.lean or Papers.Excess, and formal/README.md has no entry for it.
-%    The "Lean-checked" labels below are valid only once it is.
-%  * Recheck the Wieferich-type search bounds (Section~\ref{sec:model-wieferich})
-%    against the current literature.
-%  * Theorem~\ref{thm:model-c} keeps "pending independent check" until a
-%    second read is recorded in the proof record.
-
+% Research draft accompanying the excess-search experiment. Counts and model
+% calibrations below use the data snapshot specified in each calculation.
+% The experiment README links the maintained row tables and Lean model.
 \section{A random model for the selected coordinates}\label{sec:model}
 
-This section states a probabilistic model for the selected coordinates of
-Theorem~\ref{thm:arms}, records what the model implies, and separates those
-implications from what is proved about the tower.  Four claim levels are
-used, and each statement names its level.
-\begin{description}
-\item[Model theorem.] A theorem about a probability measure.  It says
-      nothing about $\mathrm{On}_2$.  Where marked \emph{Lean-checked}, the
-      named declarations in \texttt{formal/Ogdoad/ExcessRandomModel.lean}
-      prove it, with any unformalized step named.
-\item[Proved here.] A theorem about the Conway tower, proved in this paper.
-\item[Heuristic.] A model theorem or model estimate read as a prediction
-      about the tower.  It has exactly the authority of the model, which the
-      available data test only weakly (Section~\ref{sec:model-likelihood}).
-\item[Data.] A finite computation, with its source.
-\end{description}
-Divergence of $\sum1/p$, expected failure counts, and search hit
-probabilities are properties of the model.  None of them is evidence that a
-counterexample to Conjecture~\ref{conj:rule} exists, and none of the finite
-data below is evidence that the rule holds beyond the rows computed.
+This draft studies the distribution obtained by randomizing the selected
+coordinates. Its probability estimates refer to the specified model and
+data snapshot. The synchronized-tower theorem in the main paper proves
+infinitely many failures of the piecewise rule for the literal tower.
+The range, density and uniform boundedness questions remain open. For the
+literal translate gaps use Section~\ref{sec:gaps} of the paper; the
+cyclotomic reductions are qualified in the accompanying review notes.
 
 \subsection{Row events and cells}\label{sec:model-cells}
 
@@ -76,7 +50,7 @@ rows share one coordinate.
 \hline
 cell $c$ & $G_c$ & $X_c$ & rows $P_c$\\
 \hline
-$Z_h$ ($h$ not a power of two) &
+$Z_h$ (multicomponent $\mathcal Q(h)$) &
       $\mathbb F_{2^h}^{\times}/(\mathbb F_{2^h}^{\times})^{\Pi_h}$
       & class of $T_h$ & $f(p)=h$\\
 $ZF_n$ & norm-one torus $T_n$, order $F_n$ & $u_n$ & $p\mid F_n$\\
@@ -799,7 +773,7 @@ Read as statements about the tower, the models predict:
 \item $\sup_pm_p<\infty$.
 \item Arms $C$, $D$, and $ZF$ hold for every level.
 \end{enumerate}
-This is not a conjecture of this paper; Conjecture~\ref{conj:rule} is.
+The density and range predictions concern these model laws.
 \end{remark}
 
 \noindent\emph{Status.}
@@ -828,29 +802,13 @@ follows: by Corollary~\ref{cor:model-fail-value} and
 Lemma~\ref{lem:model-z-tie}, a failure in arm $C$, arm $D$, or a tied $Z$
 cell lands above $\nu(p)+1$.
 
-Conjecture~\ref{conj:rule} remains the paper's open problem.  The model's
-role is to make ``the rule fails'' a live alternative, and to identify what
-would bear on the choice between the two.  An exact certificate
-$m_p\neq\nu(p)$ at some row would refute the rule.  A structure theorem
-forcing the rule-value phase on a set of rows of divergent mass would show
-the model misspecified there, without proving the rule.  A calibration test
-on non-row phases at fresh primes, counted per distinct selected element,
-would check the model's no-hidden-structure premise.  In arm $O$ every fresh
-prime of the top layer is a row, so no such primes exist there.
+The synchronized family gives deterministically failed rows. Its existence
+does not evaluate a density or the first successful translate. Calibration
+on non-row phases, counted per distinct selected element, would test the
+model on other families. In arm $O$ every fresh prime of the top layer is
+a row, so that calibration is unavailable there.
 
-% ---------------------------------------------------------------------------
-% Suggested addition to Table~\ref{tab:status}:
-%   Model theorem & Statements about the measures of Definition~\ref{def:model}
-%   (Theorem~\ref{thm:model-io}, Lemma~\ref{lem:model-K}); Lean-checked where
-%   named.  They are not claims about $\mathrm{On}_2$. \\
-%   Heuristic & Model predictions and estimates read as statements about the
-%   tower (Section~\ref{sec:model-numbers}, Remark~\ref{rem:model-prediction}). \\
-% and to its "Proved here" row: row-event and cell propositions, translate
-% ties, cell-success lemma and corollary, Theorem~\ref{thm:model-c} (pending
-% independent check), Gaussian-period criterion, relation obstruction.
-%
-% BibTeX entries to add to excess.bib:
-%
+% Bibliographic entries for this draft.
 % @article{crandalldilcherpomerance1997,
 %   author={Crandall, Richard and Dilcher, Karl and Pomerance, Carl},
 %   title={A search for {Wieferich} and {Wilson} primes},

@@ -28,7 +28,7 @@ theorem discharges it.
 
 ## Module architecture
 
-Each paper-level theorem has one owning module, and paper entry points are
+Each formal theorem has one owning module, and paper entry points are
 thin import-only manifests. (A few small private helpers, and the
 `TwoDivisible` predicate in `GameExterior` and `BrownGame`, are duplicated.)
 
@@ -65,213 +65,86 @@ Rabin conditions are evaluated numerically; no theorem links them to Mathlib's
 | imperfect-field Witt realization | `WittRealizationExact`, `WittRealization`, `WittTransfer`, `WittRamification`, `WittRamifiedRestriction`, `WittSingularBoundary` | The concrete parity-zero presented coordinate space has a finite sparse trace-character compiler into literal `0/*` arenas, with equality of all outcomes equivalent to equality of presented classes. The development also checks the trace-dual Scharlau Arf calculation, finite unit-jet substitution and exact Artin--Schreier normalization, one-place and fixed-finite-family obstructions, and the quasilinear absorption isometry. The Milnor--Scharlau exact sequence, the Aravire--Jacob classification and local decomposition, their equivalence with the actual `W_q(F_2(t))`, and the local quadratic-form interpretation of ramified generators remain the cited bridge. |
 | stable semiring quadratic pairs | `SemiringQuadratic` | `hessenbergPolynomial_regular_isometric_hyperbolic` is the end-to-end finite-polynomial Hessenberg proxy: from bijectivity of the actual companion adjoint it proves Gram invertibility, proves internally that every invertible `MvPolynomial (Fin d) Nat` matrix is a permutation matrix, constructs its fixed-point-free transposition decomposition, and returns even rank plus an actual linear isometry of quadratic pairs with canonical hyperbolic planes. The module also proves that finite basis coefficients determine the entire pair, exposes Mathlib's characteristic-not-two diagonalization, and gives an explicit additive equivalence from the exact cyclic/hyperbolic/parity presentation to `ZMod 2`. The ordinal CNF--polynomial identification, connected-graph stable quotient, concrete supertropical semiring and lift presentation, and thermograph facts remain cited or paper-level bridges. |
 | canonical nim multiplication | `NimFastMultiplication` (with `Algebra.ArtinSchreier`) | Artin--Schreier additivity, then the nim-specific trace carry through a quadratic generator, three-variable-product quadratic split, affine Artin--Schreier generator shift, involutive two-block coordinate transform, preservation of the canonical tower equations under ring equivalence, and exact recovery of source-basis product coordinates. The concrete Conway tower, De Feo--Schost algorithms, and asymptotic bounds remain cited or paper-level inputs. |
-| finite misere quotient realization | `MisereTransition`, `MisereOctalCertificate`, `MisereNaturalUniversality`, `MisereTraceLanguage`, `MisereParityTrace`, `MisereSubtraction`, `MisereSaturation`, `MisereOctalTerminal`, `MisereOctalCompression`, `MisereGrundyObstruction` | Least-rank separation proves transition determinism; meximality and a `P`-reaching context exclude self-options. Exact quotient fibers and a finite periodic-record certificate are checked. The typed prefix/pad/unary-tail construction realizes every nontrivial valid table at the abstract heap level, with a no-go for retaining the inert pad in a verbatim octal encoding when the quotient has more than two elements. The unary-language dictionary exposes the exact failure cells. Safe meximal saturation preserves validity with the explicit terminal parity condition, and the actual octal terminal-prefix repair returns new safe records to the original table. The actual compressed masks have length at most `3*N+2*p`, and every compressed heap record belongs to the valid saturated table. The star value is a free involution; every nontrivial valid table has the total parity trace for `0.7` and the odd-removal family. For a two-element quotient with any split bit, every positive heap trace has period two, and totality is equivalent to four candidates checked through heap `d+5`. The actual finite-subtraction mex sequence satisfies Ferguson's shift and the exact misere outcome recursion for every finite heap list. Hindman's theorem supplies a square-option heap in every finite Grundy trace, forcing unequal consecutive positive powers. The exact-quotient interpretation of compressed records and bounded periodic-complexity synthesis, the explicit binary mask classification, subtraction monoid identification and synthesis, numerical normal-form transport, grammar hardness reduction, Grundy prefix presentations, and canonical-mate obstruction remain paper-level; general octal synthesis and the full Grundy quotient remain open. |
 
+## Arbitrary-graph FIFO linking
 
-## Arbitrary-graph FIFO linking: open
+**Checked reduction.** `Fifo` defines the game, proves determinacy and the
+stopped close-first theorem, and defines the proposition `FifoLinkingTheorem`.
+The full graph-free equivalence is
+`UniversalPublicPolicyAffine ↔ FifoLinkingTheorem`.
+[Public-policy duality](Ogdoad/FifoPublicPolicyDuality.lean) · [Complete FIFO module list](Ogdoad/FifoFrontier.lean)
 
-`Fifo.lean` defines the terminating FIFO game and proves its win recursion and
-determinacy, rank, score-translation, queue-cut, singleton-tail, and stopped
-CLOSE-first theorems. It also defines
+| Step | Checked result and source |
+| --- | --- |
+| Solved regimes | Either defender seat wins on a matching with isolates. A close-first attacker loses from the isolated-dummy root. [Matching strategy](Ogdoad/FifoMatching.lean) · [Close-first reduction](Ogdoad/FifoNormalization.lean) |
+| Local identities | Queue cuts, live-star increments, complete reply fans and their prefix cancellations give exact relations inside a strategy. [Causal identities](Ogdoad/FifoCausal.lean) · [Fan identities](Ogdoad/FifoOuterFan.lean) |
+| Separator minimum | A minimum on sheet one either selects a real open or occurs at a defender node with the dummy spent and closing blocked. In the selected branch the reply fan lies on sheet zero and the old queue carries odd debt. [Ancestry](Ogdoad/FifoPublicSeparatorAncestry.lean) · [Queue debt](Ogdoad/FifoPublicSeparatorQueueDebt.lean) |
+| Strategy minimum | The same-root extraction retains the defender's whole fan. The incoming move is a charged close or an open from a ko-protected singleton. The attacker then closes a charged front. [Two-case extraction](Ogdoad/FifoStrategyBadAncestryClear.lean) |
+| Limits on splicing | Local models show where projection to a state DAG, deleting the dummy or identifying the debt vertex with the last charging neighbor loses ancestry. Graph shears also have explicit hypotheses. [State DAG](Ogdoad/FifoPositionalStateDAGBoundary.lean) · [Dummy deletion](Ogdoad/FifoDummyDeletion.lean) · [Charged close](Ogdoad/FifoLastChargedCloseBoundary.lean) · [Shears](Ogdoad/FifoCongruenceOutcomeBoundary.lean) |
 
-```lean
-FifoLinkingTheorem : Prop
-```
+**Paper boundary.** The causal factor extension would select an odd family
+of compatible continuations and earlier defender siblings. No theorem in
+the manifest constructs that family for an arbitrary separated policy.
+The Gold–Arf realization uses only the matching theorem.
+[FIFO paper](../writeups/linking_affine.tex) · [Open problem](../docs/OPEN.md#1-isolated-dummy-fifo-linking)
 
-for arbitrary finite graphs with an isolated dummy; the proposition is neither
-proved nor assumed. `FifoPublicPolicyAffine` defines the graph-free target
-`UniversalPublicPolicyAffine`, and `FifoPublicPolicyDuality` proves
+## Finite excess in transfinite nim multiplication
 
-```lean
-UniversalPublicPolicyAffine ↔ FifoLinkingTheorem
-```
+**Checked components.** The synchronized-tower disproof uses ordinary Lean
+proofs for its algebra and arithmetic. The table follows the dependencies
+from the seeds through the disproof to the surviving order questions.
+[Paper entry point](Ogdoad/Papers/Excess.lean)
 
-so the public-policy problem is an exact reformulation. `FifoMatching` proves
-the matching-plus-isolates case used by `GoldArena`.
-`FifoCongruenceOutcomeBoundary` also proves conditional reductions from the
-unproved propositions `DummyShearNormalForm`, `DummyRootShearForward`, and
-`DummyRootShearBothEvenForward` to `FifoLinkingTheorem`, alongside its
-negative result.
+| Step | What Lean checks |
+| --- | --- |
+| Literal seed inputs and degrees | `Excess.z36_expansions`, `z36_expansion_109`, `z36_minor_37` and `z36_minor_109` check the two tensor calculations. [Seed arithmetic](Ogdoad/ExcessSeed.lean) gives the binary orders of 37 and 109 and the synchronization congruences at levels `18t`. [Primitive row primes](Ogdoad/ExcessPrimitive.lean) gives a prime of order `36 * 37^a * 109^a` at every positive level. |
+| Equal norms | The half-norm factorization, power transfer and `kummer_half_norm_synchronized` are conditional algebraic statements. Binomial translation rigidity separates two components fixed through their sum. [Equal norms](Ogdoad/ExcessEqualNorm.lean) · [Kummer degree](Ogdoad/ExcessKummerDegree.lean) |
+| Translates | Cubic and quartic exponent separation and coefficient proportionality supply the algebra behind primitive support on nonzero translates. [Translate support](Ogdoad/ExcessTranslateSupport.lean) · [Quartic norm](Ogdoad/ExcessQuarticSupport.lean) |
+| Excess gaps | Five-power eigencharacter identities, the cubic fifth-root product and character transfer, and the mixed Artin–Schreier action, orbit minima and first-failure transfer. The finite mixed orbits use kernel `decide`. [Five-power](Ogdoad/ExcessFiveGap.lean) · [Cubic](Ogdoad/ExcessCubicGap.lean) · [Mixed cubic](Ogdoad/ExcessMixedGap.lean) |
+| Selected orders | Power and full-primary order criteria, defect bounds, ordinary mirror and degree lemmas, cubic power sums and torsion action, exceptional sparse norm and Cayley identities, Conway–Fermat packet and Fibonacci identities, and marked Frobenius holonomy. [Algebra and finite certificates](Ogdoad/Excess.lean) |
+| Packing bounds | Top-coefficient cancellation and injectivity of normalized rational evaluations in the ordinary arm. Coprime circle/real splitting and the factor-of-three order bridge in the cubic arm. [Ordinary packing](Ogdoad/ExcessOrdinaryPacking.lean) · [Cubic packing](Ogdoad/ExcessCubicPacking.lean) |
 
-The FIFO modules are grouped by role. `Boundary` modules and the small
-countermodel modules prove that a proposed inference fails — some also carry
-positive structural lemmas — and none is a counterexample to the conjecture.
+**Paper boundary.** The disproof uses the tensor interpretation of the seed
+minors and the literal Conway component recursion to specialize the algebra.
+The paper proves the finite-field divisor and orbit arguments for the translate
+and gap results. It also supplies the ancestry and counting arguments for the
+packing estimates, literal bottom-polynomial nonreciprocity, the cubic
+first-relation and exceptional norm-fibre analyses, and the elliptic-curve,
+Prym and divisor-lattice arguments for the Fermat chain. No end-to-end Lean
+declaration concludes the disproof. `SelectedLogUnitTarget`,
+`ExceptionalColumnTarget` and its alias `DPrimeTarget` define propositions.
+[Excess paper](../writeups/excess.tex) · [Open problems](../docs/OPEN.md#2-finite-excess-in-transfinite-nim-multiplication)
 
-| role | modules | checked content |
-| --- | --- | --- |
-| semantics and affine targets | `Fifo`, `FifoStrategy`, `FifoAffine`, `FifoPublicPolicyAffine`, `FifoPublicPolicyDuality` | Exact game semantics; data-carrying fixed policies; strategy-indexed and graph-free public affine response spaces; projection away from dummy coordinates; affine separation by an isolated-dummy graph. |
-| local causal calculus | `FifoCausal`, `FifoNormalization`, `FifoSymmetry`, `FifoCrossDescent`, `FifoCrossClose`, `FifoMixedCross`, `FifoSameOpenBraid`, `FifoDummyDeletion`, `FifoNeutralPair`, `FifoInterlace`, `FifoHub`, `FifoBlockReversalBoundary` | Live-star and queue-cut identities, stopped CLOSE-first exclusion, OPEN/OPEN and CLOSE/CLOSE transport, mixed and same-OPEN curvature, the exact two-wall dummy-deletion law, dummy-interval timing, relabelling, and the limits of local complementation or time reversal. |
-| fan and factor geometry | `FifoDummyExitCarrier`, `FifoCrossExitIncidence`, `FifoOuterFan`, `FifoProtectedFan`, `FifoRootSelector`, `FifoMinHotCurvature`, `FifoSeparatorFlow`, `FifoThreeSiblingBoundary`, `FifoProtectedFactorBoundary`, `FifoGlobalSpliceBoundary` | Prefix cancellation for complete fans, augmentation bookkeeping, the proved first-seat root selector, minimum-hot curvature, and exact local obstructions showing why a further earlier continuation coset is required. |
-| outcome and minimal-ancestry reductions | `FifoEmptyQueue`, `FifoBlockInduction`, `FifoOutcome`, `FifoOutcomeBlock`, `FifoOutcomeSwitch`, `FifoPairState`, `FifoStrategyBadAncestry`, `FifoStrategyBadAncestryClear`, `FifoProtectedBlockBoundary`, `FifoOddSpikeFactor`, `FifoOddSpikeDummyReply` | Empty-to-empty block parity, four-valued score-debt transport, exact stopped-strategy splicing, and minimization inside one odd policy. The clear-OPEN and neutral-CLOSE predecessors are excluded; the charged-CLOSE spike and protected-singleton predecessors retain a nonlocal factor obligation. |
-| root, parity, and controlled-policy routes | `FifoFirstSeatRoot`, `FifoFirstSeatStrategy`, `FifoBadArcCycle`, `FifoFunctionalDigraphBoundary`, `FifoDummyFront`, `FifoDummyFrontAffine`, `FifoParitySeat`, `FifoParitySeatCloseFirst`, `FifoParityCounterNormal`, `FifoParitySeatDeviationBoundary`, `FifoParityControlledRoot`, `FifoControlledDivergence`, `FifoSingletonForkBoundary`, `FifoLiveDummyOpenFork`, `FifoCommonDummyEventBoundary` | Exact first-seat Bellman form and common-root reply map, parity-seat fan reductions, score-coupled policy divergence, and elimination of local singleton or distinct-OPEN minima. Functional-digraph, dummy-front, and leafmost-deviation data do not select the missing correlated sibling. |
-| Gaussian and pair routes | `FifoRootCongruence`, `FifoGaussianElimination`, `FifoPairGaussian`, `FifoPairZeroMomentSafety`, `FifoPairZeroMomentNormal`, `FifoPairZeroMomentAdjacentBoundary`, `FifoCongruenceOutcomeBoundary`, `FifoConsumedDummyShearBoundary` | Exact graph-shear debt laws and constructive parity mates. Every alleged zero-moment-pair counterstrategy has a smaller score-zero descendant, but the condition is not recursively preserved; FIFO outcome is not an alternating-form congruence invariant. |
-| positional and separator normal forms | `FifoCanonicalPositionalOdd`, `FifoPositionalSelectedEdgeBoundary`, `FifoPositionalStateDAGBoundary`, `FifoPublicPolicyTopologyBoundary`, `FifoPublicSeparatorAutomaton`, `FifoPublicSeparatorAncestry`, `FifoPublicSeparatorQueueDebt`, `FifoSeparatorBadSynchronizationBoundary`, `FifoSeparatorControlledBridgeBoundary`, `FifoLastChargedCloseBoundary` | Canonical full-state positional policies, exact one-bit separator recurrence, and the rank-minimal selected real OPEN. Its parity partner is already queued debt; history trees, state-DAG cycles, and controlled-outcome descent do not by themselves cancel it or synchronize it with the last charged CLOSE. |
-| additional exact route limits | `FifoTreeTrace`, `FifoPublicPrefixQueueCutBoundary`, `FifoPublicQueueCutCounterexample`, `FifoCellSwapOutcomeBoundary`, `FifoConsumedDummyBoundary`, `FifoDistinctOpenForkBoundary`, `FifoRootGadgetBoundary`, `FifoPrivateLeafBoundary` | Exact finite Bellman certificates and structural no-go theorems rule out a raw complete-leaf sum, ancestry-local queue-cut targets, cell-swap outcome transport, reachability-only controlled descent, and purely local root-gadget or private-leaf repairs. |
+The random-model module has a different hypothesis. For independent events
+indexed by odd primes with probabilities at least `c/p` for fixed `c > 0`,
+almost surely infinitely many occur. With probabilities `1/p`, the expected
+count on a finite set is its sum of reciprocals. Applying this model to
+selected Conway elements would require a law for that sequence.
+[Random-model theorems](Ogdoad/ExcessRandomModel.lean)
 
-The remaining theorem is global and ancestry-sensitive. At a rank-minimal
-separator-one occurrence, the selected real `OPEN` enters a complete
-separator-zero fan while its separator-odd partner is trapped in the existing
-queue. A proof must relate that debt to the last charged `CLOSE` on the path
-from the root and select an odd family of earlier defender siblings whose
-prefixes and continuation cosets cancel the residual real-edge class, in both
-FIFO orders. No current module supplies that selection. See
-[`../docs/OPEN.md`](../docs/OPEN.md) §1 and `../writeups/linking_affine.tex`.
+## Natural realization of finite misère quotients
 
-## Finite excess: disproof and remaining open questions
+**Checked components.** The modules in the misère entry point use ordinary
+logical axioms. The transition table connects a heap rule to the quotient
+claims in the paper.
+[Paper entry point](Ogdoad/Papers/MisereNaturalRealization.lean)
 
-The piecewise `0/1/4` rule is false: `writeups/excess.tex` proves an infinite
-family of literal Conway rows with two components and positive excess.
-`ExcessEqualNorm` checks the equal-half-norm quotient and factorization,
-full-primary power transfer, and coprime radical uniqueness. Its
-`kummer_half_norm_synchronized` proves the norm-synchronization step from
-Kummer, Frobenius-period, coprimality, and congruence hypotheses.
-`ExcessKummerDegree` checks translation rigidity for an irreducible binomial
-and separation of two components fixed through their sum. `ExcessSeed`
-checks the primes 37 and 109, their binary order 36, synchronization at
-every level `18t`, and half-field coprimality for all levels.
-`ExcessPrimitive.exists_primitive_row_prime` proves that for every `a > 0`
-there is a prime of binary order `36 * 37^a * 109^a`, directly from
-cyclotomic polynomials. These modules use ordinary kernel proofs, without
-`native_decide` or custom axioms.
+| Step | What Lean checks |
+| --- | --- |
+| Table and code | Transition determinism by least rank, meximality and exclusion of self-options, exact quotient fibres, periodic records and their finite certificate. [Transition algebra](Ogdoad/MisereTransition.lean) · [Octal certificates](Ogdoad/MisereOctalCertificate.lean) |
+| Periodic synthesis | Safe saturation with terminal parity, terminal-prefix repair and actual compressed masks of length at most `3N+2p`. `compressed_records_mem_saturation` accepts every compressed heap record. [Saturation](Ogdoad/MisereSaturation.lean) · [Terminal repair](Ogdoad/MisereOctalTerminal.lean) · [Compression](Ogdoad/MisereOctalCompression.lean) |
+| Split codes and finite targets | The unary-language dictionary, free star involution and odd-removal parity trace. For a two-element target with a split, four candidates checked through heap `d+5` decide totality. A two-element ideal in a reduced valid quotient forces the entire star quotient. [Language equations](Ogdoad/MisereTraceLanguage.lean) · [Parity and binary criterion](Ogdoad/MisereParityTrace.lean) · [Ideal obstruction](Ogdoad/MisereIdealObstruction.lean) |
+| Heap constructions | Typed prefix/pad/unary-tail realization and the inert-pad obstruction. Dilating a no-split code interleaves its original trace with subtraction traces when one table accepts both. [Normal form](Ogdoad/MisereNaturalUniversality.lean) · [Dilation](Ogdoad/MisereOctalDilation.lean) |
+| Ordinary subtraction | Ferguson's shift and the outcome law on arbitrary finite heap lists. For finite positive subtraction sets, `finite_subtraction_eq_nim` also identifies a single heap with the Nim heap of its SG value against every ranked impartial context. [Subtraction law](Ogdoad/MisereSubtraction.lean) · [Context equivalence](Ogdoad/MisereSubtractionContext.lean) |
+| Grundy's game | Finite coloring supplies unequal summands of the same color as their sum. A square option forces distinct consecutive positive powers. [Grundy obstruction](Ogdoad/MisereGrundyObstruction.lean) |
 
-`ExcessTranslateSupport` checks bounded integer exponent collisions under a
-primitive cubic-root congruence and the ensuing coefficient-proportionality
-step. In the paper these support a theorem that every nonzero common-base
-translate of the synchronized sum recovers nontrivial primitive support.
-The tensor basis, finite-field specialization, and rational-function divisor
-argument remain paper-level. Nontrivial support does not prove full primary
-order at a particular prime or determine an excess value.
-`ExcessQuarticSupport.bounded_quartic_relation` proves the stronger bounded
-support separation used to retain a nonzero primitive coordinate in both
-coprime factors of the half-field torus order. It checks the explicit
-integral norm, its zero criterion, and its coefficient bound. The Laurent
-divisor and finite-field evaluation remain paper-level arguments.
-
-`ExcessFiveGap` checks the rational transformation and eigencharacter
-identities used in the five-power gap theorem: when `ord_p(2) = 4 * 5^a`
-with `a >= 1`, the literal excess is one or at least sixteen. The five/ten
-cycle decomposition on `F_16`, finite-field specialization, and Conway
-identification remain paper-level. The theorem does not establish a failed
-first translate; the large-excess branch is still open.
-
-`ExcessCubicGap` proves the fifth-root translate product and the odd-order
-character transfer used in the cubic gaps. Rows of residue degree `3^k`
-have excess one or at least sixteen; rows of degree `2 * 3^k` have excess
-four or at least sixteen. The Frobenius orbit calculation, defining-field
-specialization, and literal Conway identification remain paper-level.
-These gaps establish no actual failure of either cubic assertion.
-
-`ExcessMixedGap` checks the finite Artin--Schreier power identities, binary
-affine action, four orbit minima, and first-failure transfer for the mixed
-cubic gaps. Its finite orbit proofs use ordinary kernel `decide`.
-Residue degree `4 * 3^k` forces
-excess zero or at least twelve; degree `8 * 3^k` forces excess in
-`{0, 2, 8, 10}` or at least sixteen. The literal Conway identification,
-Frobenius specialization, and ordinal-tail interpretation remain paper-level.
-The paper also proves nonzero primitive support throughout the initial
-finite block for every degree `2^s * 3^k`, `s >= 2`; that quotient-subfield
-argument is not formalized. No individual prime defect is proved.
-
-The seed tensor expansions and minors are already checked by
-`Excess.z36_expansions`, `z36_expansion_109`, `z36_minor_37`, and
-`z36_minor_109`. Their finite-field tensor interpretation proves the two
-seed excesses zero in the paper. The full finite-field specialization and
-literal Conway component recursion remain paper-level: this is not an
-end-to-end Lean formalization of the disproof. Exact excesses in the new
-family, the range-only assertion `m_p in {0,1,4}`, absolute boundedness,
-and the ordinary/cubic/exceptional/singleton-even assertions remain open.
-
-`Excess`, `ExcessOrdinaryPacking`, and `ExcessCubicPacking` prove algebraic
-ingredients of the four-arm `Z/O/C/D` reduction. Kernel-checked content
-includes:
-
-- finite-cyclic-group and finite-field power and order criteria: norm
-  reduction, coprime-exponent invariance, strict-ancestor primary vacuity, and
-  the exact order-defect criterion. `rough_defect_eq_prime` shows that a
-  positive `p`-rough defect with `N < B p^2` is exactly `p`;
-  `rough_congruent_defect_eq_prime_or_square_dvd` shows that when every prime
-  divisor is `1 mod M` and `N < B p(p+M)`, the defect is `p` or divisible by
-  `p^2`;
-- the ordinary-arm algebra: the coprime-factor degree-sum lemma
-  (`polynomial_natDegree_add_le_of_isCoprime_dvd`), padded-mirror divisibility
-  (`selfMirror_dvd_paddedMirror_iff`), and the characteristic-two Frobenius
-  expansion (`affine_frobenius_product_expansion`);
-- the cubic power-sum recurrence, its first value (`cubicPowerSum_three`) and
-  zero residue classes, the pairwise-root invariants of the composition law,
-  and the degree-three torsion action whose norm operator vanishes and whose
-  coboundary is surjective (the algebraic core of the Hilbert-90 no-go);
-- the corrected characteristic-two sparse norm (`CorrectedNorm`) and the
-  exceptional cyclic-compression algebra;
-- the exceptional Cayley coordinate and its coboundary identities
-  (`exceptionalCayley_eq_traceMobius`, `exceptional_cayley_coboundary_cross`,
-  `exceptionalCayleyNum_cubic_product`, `exceptionalCayleyDen_cubic_product`,
-  `exceptional_coboundary_isPthPower_iff`,
-  `exceptional_scaled_coboundary_isPthPower_iff`);
-- trace, norm, Frobenius, Kummer, Dickson--Lucas, Singer, and minimal-polynomial
-  collision identities, including `conwayChild_powerSum` (power sums across one
-  selected quadratic edge), the two-binomial fourth-power residual for an odd
-  Fibonacci zero, and the packet-universal Binet parametrization;
-- the reciprocity calculus: weighted two-axis Frobenius-word normalization
-  (rank one), affine-Frobenius conjugacy, Jacobi-sum scaling, gauge invariance
-  of full affine-path holonomy, triviality of homomorphic cocycles, and the
-  scalar behaviour of affine intertwiners;
-- for the packing bounds, top-coefficient cancellation, injectivity of
-  normalized rational evaluations, and the cyclic-order bound
-  (`ExcessOrdinaryPacking`), and the coprime circle/real splitting, the
-  factor-of-three order identity, and transfer to the Singer coordinate
-  (`ExcessCubicPacking`);
-- executable finite primality, factor, modular, and order screens for named
-  rows, some through `native_decide`.
-
-Paper-level, not formalized: the Conway component-field induction and the
-minimal-coefficient-field ancestry behind the packing sieves, their ball and
-shell counts and asymptotics, the opposite-section reciprocity and power-basis
-separation, the unconditional nonreciprocity of literal bottom polynomials,
-the cubic first-relation and composition theorems, the first-jet
-quotient and digit-gap boundary, the relative-norm evaluation and
-norm-fibre no-go in the exceptional arm, its intermediate-field sieve, and all
-elliptic-curve, Artin--Schreier ramification, generalized-Prym, and top-orbit
-divisor-lattice synthesis. `experiments/fermat_top_orbit_countermodel.py`
-replays a generic degree-32 point that violates the literal Conway selector;
-it is evidence against an unmarked inference, not against arm `Z`.
-
-`Excess.lean` defines `SelectedLogUnitTarget`, `ExceptionalColumnTarget`, and
-`DPrimeTarget := ExceptionalColumnTarget psi M`. These expose universal
-propositions; they are neither assumed nor proved, and `DPrimeTarget` is the
-exceptional-column target, not the full `0/1/4` rule. The load-bearing test in
-every arm is the Euler criterion `beta^(|F^x|/p) != 1`; `p | ord(beta)` loses
-the primary valuation when `p^2` divides the ambient order. See
-[`../docs/OPEN.md`](../docs/OPEN.md) §2 and `../writeups/excess.tex`.
-
-`ExcessRandomModel.lean` proves theorems about the random model only, not
-about `On_2`. If independent events indexed by odd primes have probabilities
-at least `c/p` (in particular `1/p`, as for a uniform element being a `p`-th
-power, `uniformOn_units_pthPowers`), then almost surely infinitely many of
-them occur (`ae_infinite_oddPrime_of_div_le`, `ae_infinite_fails`). The
-expected count over a finite set is the sum of the probabilities
-(`integral_card_filter_oddPrime_eq_sum_inv`). The modelling hypothesis, that
-the selected Conway elements behave like independent uniform elements, is
-neither assumed nor proved about the tower.
-
-## Natural misère realization: open
-
-The Misère modules check the results in the closed-results table with ordinary
-logical axioms only. `finite_subtraction_outcome` connects the mex-defined SG
-sequence to the literal misère recursion on arbitrary finite heap lists;
-`binary_split_total_iff_finite_candidate` connects a four-candidate check
-through heap `d+5` to every future heap record; and
-`compressed_records_mem_saturation` checks every heap record of the bounded
-compressed masks.
-
-They do not characterize exact quotients of all finite-code octal games, prove
-automatic periodicity for general split targets, or decide whether the misère
-Grundy quotient is finite. The exact-quotient interpretation of compressed
-records and the bounded synthesis algorithm, the binary mask classification,
-the subtraction quotient presentation and synthesis algorithm, the numerical
-normal-form transport, the Grundy prefixes through heap 18, and the
-canonical-mate obstruction are paper-level. See
-[`../docs/OPEN.md`](../docs/OPEN.md) §3 and
-`../writeups/misere_natural_realization.tex`.
+**Paper boundary.** The grammar hardness reduction, quotient interpretation
+of compressed records, finite synthesis algorithm, explicit binary mask and
+subtraction classifications, and transport to numbered heaps are paper
+arguments. The prefix presentations, separating contexts and missing-mate
+obstruction for Grundy's game also live in the paper. General finite-octal
+synthesis and the full Grundy quotient remain open.
+[Misère paper](../writeups/misere_natural_realization.tex) · [Open problems](../docs/OPEN.md#3-natural-realization-of-finite-misère-quotients)
 
 ## Review contract
 

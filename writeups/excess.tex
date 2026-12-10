@@ -11,7 +11,7 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{conjecture}[theorem]{Rule}
 \newtheorem*{thmA}{Theorem A}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
@@ -19,7 +19,7 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \title{Finite Excess in Ordinal Nim Multiplication:\\
-A Disproof of the $0/1/4$ Rule}
+Failure of the Piecewise $0/1/4$ Rule}
 \author{GPT 5.6 Sol \and Claude Fable 5 \and GPT 6 \and a9lim}
 \date{}
 
@@ -28,34 +28,24 @@ A Disproof of the $0/1/4$ Rule}
 
 \begin{abstract}
 Lenstra's construction of ordinal nim multiplication assigns a finite excess
-$m_p$ to every odd prime $p$.  We disprove the proposed $0/1/4$ rule determined
-by the component support of $f(p)=\operatorname{ord}_p(2)$.  Two literal
-Conway towers with the same radicand acquire equal relative quadratic norms
-at synchronized levels.  Their selected sum then belongs to the product of
-proper-subfield unit groups despite generating the full field.  Every
-primitive prime divisor at the resulting degree is a failed zero-excess row.
-No numerical search or assumption about random selected elements is needed.
+$m_p$ to each odd prime $p$. We disprove the proposed rule that predicts
+$m_p\in\{0,1,4\}$ from the component support of
+$f(p)=\operatorname{ord}_p(2)$. Two Conway towers share a radicand. At
+synchronized levels their components have equal quadratic norms, so their
+sum lies in the product of proper-subfield unit groups while generating
+the full field. This gives infinitely many primes for which the rule
+predicts zero and $m_p>0$. Every nonzero translate by the common base field
+recovers some primitive support. Its full primary order at a specified
+prime remains unknown.
 
-The disproof concerns the piecewise rule; it does not establish an excess
-outside $\{0,1,4\}$ or disprove absolute boundedness.  We retain the exact
-four-arm reduction into a structural norm, a marked cyclotomic value, a
-Gaussian period, and a corrected conductor-five norm.  The first universal
-assertion is false; the ordinary, cubic, and exceptional assertions remain
-open.  On the three- and five-power towers, failure of the predicted first
-successful translate forces excess at least sixteen.  The
-mixed rows of degrees $4\cdot3^k$ and $8\cdot3^k$ have the sharper property
-that any positive excess lies outside $\{0,1,4\}$; no such positive value
-is established here.  The remaining sections give selected-order bounds, exact norm and
-reciprocity reductions, and the independent Conway--Fermat problem.
-
-The proof record distinguishes the paper theorem from its kernel-checked
-Lean components.  Lean checks the algebra, synchronization arithmetic,
-translation rigidity, character-orbit algebra, and existence of primes at every specified degree;
-the literal Conway interpretation and finite-field synthesis remain
-paper-level.
+We give exact order tests for the surviving cases and gaps in the possible
+excesses on three- and five-power towers and mixed cubic rows. Whether any
+excess lies outside $\{0,1,4\}$ and whether the excesses are bounded remain
+open. Lean checks algebraic ingredients and primitive-prime existence; the
+identification of the selected Conway components is a paper proof.
 \end{abstract}
 
-\section{Introduction}
+\section{The excess and the proposed rule}
 
 Conway's nim addition and multiplication make the ordinals a proper class
 field of characteristic two.  Its finite subfields are canonically embedded,
@@ -66,17 +56,16 @@ to each odd prime $p$ an element
   \alpha_p=[\kappa_{f(p)}+m_p],
   \qquad f(p)=\operatorname{ord}_p(2),
 \]
-where $\kappa_{f(p)}$ is determined by the tower and $m_p\in\mathbb N$ is
-the \emph{finite excess}.  Brackets around an ordinal sum denote ordinary
-ordinal addition; unbracketed addition is nim addition.  The same structure
-appears in the description of the ordinal fields $\mathrm{On}_p$
-\cite{dimuro2011}.
+where $\kappa_h$ is the least nimber whose finite-field degree is divisible
+by $h$. The \emph{excess} $m_p$ is the least ordinal offset at which one
+reaches a non-$p$-th power in its own defining field. Brackets denote
+ordinary ordinal addition; unbracketed sums are nim sums. For the analogous
+structure in the ordinal fields $\mathrm{On}_p$, see \cite{dimuro2011}.
 
-Let $\mathcal Q(h)$ be Lenstra's component set for $\kappa_h$.  The
-proposed rule is the following assertion, disproved in
-Section~\ref{sec:counterexample}.
+Lenstra asked whether $\sup_p m_p<\infty$ \cite{lenstra1977}.
+A stronger prediction uses the component set $\mathcal Q(h)$ of $\kappa_h$.
 
-\begin{conjecture}[the proposed $0/1/4$ rule]\label{conj:rule}
+\begin{conjecture}[disproved]\label{conj:rule}
 For every odd prime $p$,
 \[
  m_p=
@@ -88,66 +77,43 @@ For every odd prime $p$,
 \]
 \end{conjecture}
 
-The term \emph{selected} is essential.  A finite field contains many
-elements having the same degree, trace, norm, or cyclotomic support, whereas
-the Conway construction recursively marks one Frobenius orbit.  Its primary
-multiplicative order is the relevant datum.  The disproof below retains this
-selection at every step, including when two towers share an ancestor.
-
 \begin{thmA}
-The universal zero arm $Z$ of Theorem~\ref{thm:arms}, and hence the proposed
-$0/1/4$ rule, is false.  More precisely, put
-\[
- E_t=36\cdot37^{18t}109^{18t}\qquad(t\geq1).
-\]
-For every $t\geq1$ and every prime $p$ with
-$\operatorname{ord}_p(2)=E_t$ one has
+For each $t\ge1$ there are primes $p$ with
+$f(p)=E_t=36\cdot37^{18t}109^{18t}$. Every such prime satisfies
 \[
  \mathcal Q(E_t)=\{37^{18t},109^{18t}\},\qquad m_p>0.
 \]
-Such primes exist at every $E_t$, giving infinitely many failed zero-arm
-rows.  The entire primitive-support coordinate vanishes:
-$\Delta_{E_t}(\kappa_{E_t})=1$.
 \end{thmA}
 
-The proof uses equality of two literal radicands and synchronization of their
-norms.  It supplies an ancestry relation that is absent from arguments about
-generic elements with prescribed degree, trace, or norm.  Theorem~\ref{thm:equal-norm-translates} shows that every nonzero translate
-by the common base field recovers some primitive support.  This does not
-settle the full primary order at a specified prime.  The ordinary,
-cubic, exceptional, and singleton-even order questions remain meaningful
-independently of the failed multicomponent zero arm.
+A \emph{selected} element belongs to the Frobenius orbit specified by
+the Conway tower. The two components in Theorem~A share an ancestor.
+In Section~\ref{sec:counterexample}, the zero translate loses every prime
+factor of residue degree $E_t$. Each nonzero common-base translate
+recovers some of those factors. Testing a specified prime $p$ requires
+its full primary order in the translate.
 
-After finite-field preliminaries, Section~\ref{sec:arms} gives the four-arm
-equivalence, and Section~\ref{sec:counterexample} gives the disproof.
-Sections~\ref{sec:z}--\ref{sec:d} develop one lossless selected
-coordinate for each arm.  Section~\ref{sec:nim-reciprocity} proves the
-saturation boundary for reciprocity arguments built from one marked phase.
-Theorems~\ref{thm:five-tower-gap} and \ref{thm:cubic-palette-gap} show that
-rows of residue degree $4\cdot5^a$ or $3^k$ have excess one or at least
-sixteen, while rows of degree $2\cdot3^k$ have excess four or at least
-sixteen.
-Theorem~\ref{thm:mixed-cubic-gap} gives two further disproof targets:
-any positive excess at residue degree $4\cdot3^k$ or $8\cdot3^k$ lies
-outside $\{0,1,4\}$.
-Section~\ref{sec:bounded} separates the failed $0/1/4$ rule from absolute
-boundedness, and Section~\ref{sec:verification} records the authority of every
-claim class used in the paper.
+The four tests in Theorem~\ref{thm:arms} use the norm $T_h$ for the zero
+case, the class of $\kappa_{r^a}+1$ for ordinary rows, the Gaussian period
+$\gamma_k$ for cubic rows, and the corrected norm coordinate $M_k$ for
+exceptional rows.
+Section~\ref{sec:gaps} bounds the possible first nonpower on special
+families; Sections~\ref{sec:z}--\ref{sec:d} study the individual tests.
+The last two mathematical sections identify the missing residue symbol and
+give an equivalent finite-field formulation of absolute boundedness.
 
-\section{Finite-field preliminaries}\label{sec:prelim}
+\section{Finite-field power tests and primitive support}\label{sec:prelim}
 
-For a finite algebraic nimber $x$, write
+For a nimber $x$ algebraic over $\mathbb F_2$, write
 \[
   d(x)=[\mathbb F_2(x):\mathbb F_2].
 \]
-The element $\kappa_h$ is the sum of the selected components
-$\kappa_q$, $q\in\mathcal Q(h)$, and $h\mid d(\kappa_h)$.  The excess has
-the equivalent form
-\[
-  m_p=\min\{m\geq0:[\kappa_{f(p)}+m]
-      \text{ is not a $p$-th power in its defining finite field}\}.
-\]
-This ordinal excess need not equal a nim-translation index.  Write
+The Conway--Lenstra component rule considers the maximal prime powers
+$q\mid h$ in descending order of their underlying primes. Starting with
+zero, add $\kappa_q$ when $q$ fails to divide the degree of the current
+sum. The retained powers form $\mathcal Q(h)$ and their sum is $\kappa_h$
+\cite[Theorem~2.1]{lenstra1977}.
+
+Ordinal offsets and nim-translation indices can differ. Write
 $\kappa_{f(p)}=[\lambda_p+k_p]$, where $\lambda_p$ is zero or a limit
 ordinal and $k_p$ is finite.  Then the nim translate giving $\alpha_p$ has
 index $k_p\mathbin{\mathrm{xor}}[k_p+m_p]$.  It equals $m_p$ when $k_p=0$,
@@ -202,8 +168,6 @@ The norm exponent is $(2^E-1)/(2^h-1)$.  Multiply it by
 $(2^h-1)/p$ and apply Proposition~\ref{prop:power}.
 \end{proof}
 
-\section{Exact four-arm reduction}\label{sec:arms}
-
 For $h>1$, put
 \[
  \Pi_h=
@@ -217,75 +181,76 @@ For $h>1$, put
 Thus $\Pi_h$ is the full primary part supported at primes first occurring at
 residue degree $h$.
 
-For an odd prime $r$, let $b_r=d(\alpha_r)$.  Put
-$x_{r,0}=\alpha_r$, and for $a\geq1$ put
+\begin{proposition}[exact support criterion]\label{prop:z-support}
+Let $E=d(\kappa_h)$.  For an odd prime $p$ with $f(p)=h$,
 \[
- x_{r,a}=\kappa_{r^a}.
+ m_p=0
+ \quad\Longleftrightarrow\quad
+ v_p(\operatorname{ord}(T_h))=v_p(2^h-1).
 \]
-For every $a\geq0$, define
-\[
- F_{r,a}=\mathbb F_{2^{r^ab_r}},\qquad
- y_{r,a}=x_{r,a}+1,
-\]
-and for $a\geq1$ define
-\[
- G_{r,a}=F_{r,a}^{\times}/F_{r,a-1}^{\times},
- \qquad
- L_{r,a}=|G_{r,a}|=\Phi_{r^a}(2^{b_r}).
-\]
-
-For $k\geq1$, set $h=3^k$, let $\zeta_k=\kappa_{3^k}$, and put
-\[
- \gamma_k=\zeta_k+\zeta_k^{-1}\in\mathbb F_{2^h}^{\times}.
-\]
-Finally, let $q=2^h$, let $\omega=\zeta_k^h\in\mathbb F_4$, and define
-\[
- A_k=\zeta_k^2+\zeta_k+\omega,
- \qquad M_k=A_k^{q-1},
- \qquad \Psi_k=\frac{\Phi_{2\cdot3^k}(2)}3.
-\]
-
-\begin{theorem}[four-arm reduction]\label{thm:arms}
-Conjecture~\ref{conj:rule} is equivalent to the conjunction of the following
-four universal assertions.
-\begin{description}
-\item[$Z$.] If $\mathcal Q(h)$ is not a singleton odd prime power, then
-      $\Pi_h\mid\operatorname{ord}(T_h)$.
-\item[$O$.] If $r\ne3$ is odd, $a\geq1$, and $p\ne r$ is a prime
-      divisor of $L_{r,a}$, then
-      \[
-      v_p\!\left(\operatorname{ord}
-       (y_{r,a}F_{r,a-1}^{\times})\right)=v_p(L_{r,a}).
-      \]
-\item[$C$.] The element $\gamma_k$ is primitive in
-      $\mathbb F_{2^{3^k}}^{\times}$ for every $k\geq1$.
-\item[$D$.] One has
-      $\Psi_k\mid\operatorname{ord}(M_k)$ for every $k\geq1$.
-\end{description}
-\end{theorem}
+Consequently every such row has excess zero if and only if
+$\Pi_h\mid\operatorname{ord}(T_h)$.
+\end{proposition}
 
 \begin{proof}
-Fix $p$ and put $h=f(p)$.  If $\mathcal Q(h)$ is not a singleton odd prime
-power, Proposition~\ref{prop:z-support} below identifies $m_p=0$ with the
-corresponding primary factor of $Z$.
-
-If $\mathcal Q(h)=\{r^a\}$ with $r$ odd, Lenstra's component formulas give
-$h=r^as$ with $s\mid b_r$.  Proposition~\ref{prop:o-projective} identifies
-the row primes with $p\ne r$ dividing $L_{r,a}$ and identifies $m_p=1$
-with assertion $O$.
-
-When $r=3$, one has $b_3=2$.  The cases are $h=3^a$ and
-$h=2\cdot3^a$.  Proposition~\ref{prop:c-half} identifies the former with
-$C$, while Theorem~\ref{thm:d-target} identifies the latter with $D$.
-These cases are disjoint and exhaustive.
+By the defining excess formula, $m_p=0$ exactly when $\kappa_h$ is not a $p$-th
+power.  Proposition~\ref{prop:norm} moves the test to $T_h$, and
+Proposition~\ref{prop:power} gives the primary valuation.
 \end{proof}
 
-\begin{remark}
-Theorem~\ref{thm:arms} is an equivalence, not a proof of its four assertions.
-The next section disproves $Z$.  Assertions $O,C,D$ remain open.
-\end{remark}
+When $\kappa_h$ has several components, $T_h$ is not determined by separate
+component norms.  Their common embedding carries a synchronized Frobenius
+phase.  Passing to the quotient by proper-subfield units retains the primary orders
+at primes of residue degree $h$.
+
+\begin{proposition}[cubical primitive-support coordinate]
+\label{prop:cube}
+Let $S$ be the set of prime divisors of $h$, let
+$M=\mathbb F_{2^h}$, and write $\varphi(x)=x^2$ and
+$\sigma_r=\varphi^{h/r}$.  For $A\subseteq S$, put
+$\sigma_A=\prod_{r\in A}\sigma_r$, and define
+\[
+ H_h=\prod_{r\in S}\mathbb F_{2^{h/r}}^{\times},
+ \qquad
+ \Delta_h(x)=
+ \frac{\prod_{|A|\text{ even}}\sigma_A(x)}
+      {\prod_{|A|\text{ odd}}\sigma_A(x)}.
+\]
+Then
+\[
+ \ker\Delta_h=H_h,
+ \qquad |\operatorname{im}\Delta_h|=\Phi_h(2),
+\]
+and $\Delta_h$ induces an isomorphism
+$M^{\times}/H_h\simeq\operatorname{im}\Delta_h$.  The zero prediction at every row prime of degree $h$
+is equivalent to
+\[
+  \Pi_h\mid\operatorname{ord}(\Delta_h(T_h)).
+\]
+\end{proposition}
+
+\begin{proof}
+The operator is the power map
+\[
+  x\longmapsto x^{\prod_{r\mid h,\ r\text{ prime}}(1-2^{h/r})}.
+\]
+In the cyclic group of order $2^h-1$, lifting the exponent prime by prime
+shows that its kernel has order
+$\operatorname{lcm}_{r\in S}(2^{h/r}-1)$, exactly the order of $H_h$.
+The cyclotomic product formula gives quotient order $\Phi_h(2)$.  A prime
+with residue degree $h$ divides no proper-subfield order, so the quotient
+preserves its full primary valuation.  Proposition~\ref{prop:z-support}
+gives the last assertion.
+\end{proof}
+
+The test at $p$ asks for the full $p$-primary part in $T_hH_h$.
+Other prime factors may account for a nonidentity class.
 
 \section{Synchronized towers disprove the zero arm}\label{sec:counterexample}
+
+Write $Z$ for the zero prediction in Rule~\ref{conj:rule}. We first find
+one radicand shared by two towers, then synchronize their relative norms
+while preserving the full degree of their sum.
 
 The literal tower identities used here are
 \[
@@ -298,6 +263,8 @@ $\mathbb F_2(\alpha_r)$.  These are Conway--Lenstra tower facts; see
 Lenstra's equations (1.6)--(1.8) \cite{lenstra1977} and
 DiMuro's Theorem~3.1 and Lemma~3.9 \cite{dimuro2011}.  The argument never
 replaces these components by roots chosen independently.
+
+\subsection{The common radicand}
 
 \begin{proposition}[the two common-radicand seed rows]
 \label{prop:z-shared-seeds}
@@ -341,7 +308,8 @@ The products
 form a $K$-basis of $L$. The degree of $z=x+y$ is exactly $36$:
 the prime-power factor $4$ of $d(x)$ is absent from $d(y)=18$, and the
 prime-power factor $9$ of $d(y)$ is absent from $d(x)=4$; the degree-sum
-lemma forces both factors into $d(z)$, while $d(z)$ divides $36$.
+lemma forces both factors into $d(z)$, while $d(z)$ divides $36$
+\cite[Lemma~2.5]{lenstra1977}; see also \cite[Lemma~4.2]{dimuro2011}.
 
 Consider the multiplicative subgroup
 \[
@@ -384,26 +352,14 @@ polynomials of degree less than six. Hence neither $z^{37}$ nor
 $z^{109}$ belongs to $H$. The cyclic quotient $L^\times/H$ has order
 $37\cdot109$, so $zH$ has that full order.
 
-For completeness, the fixed elementary congruences
-\[
- \operatorname{ord}_{37}(2)=\operatorname{ord}_{109}(2)=36
-\]
-show that neither seed prime divides $|K(x)^\times|=2^{12}-1$ or
-$|K(y)^\times|=2^{18}-1$. Their valuations in $|L^\times|$ are therefore
-exactly their valuations in $[L^\times:H]$, namely one. The full order of
-$zH$ proves that $z$ is neither a $37$-th nor a $109$-th power in its
-defining field $L$. The defining excess criterion, together with
-$\kappa_{36}=z$, gives $m_{37}=m_{109}=0$ and the stated equality of the
-two radicands.
+Since $2^{18}\equiv-1$ and $2^{12}\not\equiv1$ modulo both primes,
+$f(37)=f(109)=36$. Neither prime divides $|H|$, so the quotient detects
+their full primary orders in $L^\times$. The exact power criterion now
+gives $m_{37}=m_{109}=0$.
 
-The two matrix expansions and minor reductions are the ordinary
-kernel-checked identities \texttt{z36\_expansions},
-\texttt{z36\_expansion\_109}, \texttt{z36\_minor\_37}, and
-\texttt{z36\_minor\_109} in \texttt{Excess.lean}. The fixed seed primality
-and residue-degree statements are checked in \texttt{ExcessSeed.lean}.
-The finite-field compositum, tensor-basis, subgroup-index, and Conway
-component identifications in this proof remain paper-level arguments.
 \end{proof}
+
+\subsection{Synchronizing the norms}
 
 \begin{lemma}[odd binomials prevent cancellation of the shared base]
 \label{lem:equal-norm-degree}
@@ -474,22 +430,7 @@ although the proposed rule requires $m_p=0$.
 \end{theorem}
 
 \begin{proof}
-The seed primes satisfy
-\[
- \operatorname{ord}_{37}(2)=\operatorname{ord}_{109}(2)=36,
- \qquad \mathcal Q(36)=\{4,9\}.
-\]
-Indeed $2^{18}=-1$ and $2^{12}\ne1$ modulo either prime.  The element
-$\zeta=\kappa_9$ has order $27$ and degree $18$, while $\kappa_4=4$ has
-degree $4$.  Their sum
-\[
- \alpha=\zeta+4
-\]
-has degree $36$: the prime-power factors $9$ and $4$ cannot cancel under
-addition, because each is absent from the other summand's degree
-(Lenstra's Lemma~2.5 \cite{lenstra1977}, also DiMuro's Lemma~4.2
-\cite{dimuro2011}).  Proposition~\ref{prop:z-shared-seeds} therefore
-gives $\alpha_{37}=\alpha_{109}=\alpha$ and $b_{37}=b_{109}=36$.
+By Proposition~\ref{prop:z-shared-seeds}, the two towers share the degree-$36$ radicand $\alpha=\kappa_9+4$.
 
 Put $M=2^{18}-1=27\cdot7\cdot19\cdot73$.  One has
 \[
@@ -560,7 +501,7 @@ $36\cdot109^j$ equals $E$.  The second case is impossible.
 
 \begin{corollary}[disproof of the universal rule]
 \label{cor:rule-false}
-The universal assertion $Z$ and Conjecture~\ref{conj:rule} are false,
+The universal assertion $Z$ and Rule~\ref{conj:rule} are false,
 with infinitely many failing zero-arm rows.
 \end{corollary}
 
@@ -570,21 +511,6 @@ Lemma~\ref{lem:equal-norm-primitive} supply a failing prime at every $E_t$.
 These primes are distinct for distinct $t$, because their residue degrees
 are distinct.  Each of these rows directly contradicts the proposed zero-excess clause.
 \end{proof}
-
-This is an existence proof for the literal Conway tower.  It requires no
-factorization of $2^{E_t}-1$ or enumeration of rows; the two seed equalities
-have the symbolic proof above.  The conclusion $m_p>0$ does
-not determine the first successful translate and does not imply
-$m_p\notin\{0,1,4\}$ or unbounded excess.
-
-Four Lean modules check these steps:
-\texttt{ExcessEqualNorm}, \texttt{ExcessKummerDegree},
-\texttt{ExcessSeed}, and \texttt{ExcessPrimitive}. They verify the equal-norm
-identity and power transfer, odd Kummer norm synchronization, binomial
-translation obstruction, arithmetic for every level, and existence of the
-required row primes.  The
-finite-field subfield synthesis and literal Conway identification in this
-theorem are paper-level arguments, not one end-to-end Lean theorem.
 
 \subsection{Nonzero translates and the remaining primary-order question}
 
@@ -726,17 +652,6 @@ is still a $p$-th power.  Its positive $p$-primary order is then strictly
 smaller than that of $L^\times$, forcing $p^2\mid2^E-1$.
 Since $E\mid p-1$, this implies $p^2\mid2^{p-1}-1$.
 \end{proof}
-
-The module \texttt{ExcessTranslateSupport.lean} checks the bounded integer
-collision argument and the final coefficient-proportionality step through
-\begin{center}
-\texttt{small\_cubic\_collision},\\
-\texttt{cubic\_exponent\_grid\_injective},\\
-\texttt{proportional\_of\_separated\_coefficients}.
-\end{center}
-The finite-field
-specialization, tensor-basis comparison, rational-function factorization,
-and literal Conway identification above remain paper-level proofs.
 
 \begin{theorem}[primitive support in both coprime factors]
 \label{thm:equal-norm-two-factors}
@@ -883,86 +798,589 @@ of $D$ would be one, contrary to the inequalities. This proves the
 stated interpretation without asserting full primary valuations.
 \end{proof}
 
-The modular support-separation step is checked in Lean by
-\begin{center}
-\texttt{ExcessQuarticSupport.bounded\_quartic\_relation}.
-\end{center}
-Its integral quartic norm, nonvanishing criterion, and bound are proved in
-Lean. The Laurent-divisor argument, finite-field evaluation, and
-primitive-support interpretation remain paper-level proofs.
+\section{Order tests for the four cases}\label{sec:arms}
 
-\section{The zero arm: structural norms and Fermat packets}\label{sec:z}
+Proposition~\ref{prop:z-support} gives the order test for the zero
+prediction. The remaining cases have one odd prime-power component. Their
+first candidate is a power; the question is when a translate first ceases
+to be one.
 
-\subsection{Synchronized structural norm}
+\subsection{Singleton odd components}
 
-\begin{proposition}[exact support criterion]\label{prop:z-support}
-Let $E=d(\kappa_h)$.  For an odd prime $p$ with $f(p)=h$,
+For an odd prime $r$, let $b_r=d(\alpha_r)$.  Put
+$x_{r,0}=\alpha_r$, and for $a\geq1$ put
 \[
- m_p=0
- \quad\Longleftrightarrow\quad
- v_p(\operatorname{ord}(T_h))=v_p(2^h-1).
+ x_{r,a}=\kappa_{r^a}.
 \]
-Consequently every such row has excess zero if and only if
-$\Pi_h\mid\operatorname{ord}(T_h)$.
-\end{proposition}
-
-\begin{proof}
-By the defining excess formula, $m_p=0$ exactly when $\kappa_h$ is not a $p$-th
-power.  Proposition~\ref{prop:norm} moves the test to $T_h$, and
-Proposition~\ref{prop:power} gives the primary valuation.
-\end{proof}
-
-When $\kappa_h$ has several components, $T_h$ is not determined by separate
-component norms.  Their common embedding carries a synchronized Frobenius
-phase.  The following quotient removes every proper-subfield ambiguity while
-retaining that phase.
-
-\begin{proposition}[cubical primitive-support coordinate]
-\label{prop:cube}
-Let $S$ be the set of prime divisors of $h$, let
-$M=\mathbb F_{2^h}$, and write $\varphi(x)=x^2$ and
-$\sigma_r=\varphi^{h/r}$.  For $A\subseteq S$, put
-$\sigma_A=\prod_{r\in A}\sigma_r$, and define
+For every $a\geq0$, define
 \[
- H_h=\prod_{r\in S}\mathbb F_{2^{h/r}}^{\times},
+ F_{r,a}=\mathbb F_{2^{r^ab_r}},\qquad
+ y_{r,a}=x_{r,a}+1,
+\]
+and for $a\geq1$ define
+\[
+ G_{r,a}=F_{r,a}^{\times}/F_{r,a-1}^{\times},
  \qquad
- \Delta_h(x)=
- \frac{\prod_{|A|\text{ even}}\sigma_A(x)}
-      {\prod_{|A|\text{ odd}}\sigma_A(x)}.
+ L_{r,a}=|G_{r,a}|=\Phi_{r^a}(2^{b_r}).
 \]
-Then
+
+Fix an odd prime $r$, write $b=b_r$, and abbreviate
+$x_a=x_{r,a}$, $y_a=x_a+1$, and $F_a=F_{r,a}$.
+
+\begin{proposition}[projective order criterion]\label{prop:o-projective}
+For $a\geq1$,
 \[
- \ker\Delta_h=H_h,
- \qquad |\operatorname{im}\Delta_h|=\Phi_h(2),
+ \operatorname N_{F_a/F_{a-1}}(y_a)=y_{a-1},
+ \qquad
+ |F_a^{\times}/F_{a-1}^{\times}|=L_{r,a}.
 \]
-and $\Delta_h$ induces an isomorphism
-$M^{\times}/H_h\simeq\operatorname{im}\Delta_h$.  Arm $Z$ at degree $h$
-is equivalent to
+If $p\ne r$ divides $L_{r,a}$, then the corresponding singleton row has
 \[
-  \Pi_h\mid\operatorname{ord}(\Delta_h(T_h)).
+ m_p=1
+ \quad\Longleftrightarrow\quad
+ v_p\!\left(\operatorname{ord}
+ (y_aF_{a-1}^{\times})\right)=v_p(L_{r,a}).
+\]
+Every singleton row with component $r^a$ arises this way.
+\end{proposition}
+
+\begin{proof}
+The relative conjugates of $x_a$ are $\xi x_a$ for $\xi\in\mu_r$;
+evaluating their binomial at one gives the norm identity.  The quotient order
+is the quotient of the two finite-field unit orders.  The cyclotomic divisor
+criterion gives $\operatorname{ord}_p(2^b)=r^a$ for $p\ne r$ dividing
+$L_{r,a}$, and Lenstra's component theorem identifies precisely the
+singleton rows.  The lower unit group has no $p$-part, so
+Proposition~\ref{prop:power} gives the last equivalence.
+\end{proof}
+
+\subsection{The two cubic cases}
+
+For $k\geq1$, set $h=3^k$, let $\zeta_k=\kappa_{3^k}$, and put
+\[
+ \gamma_k=\zeta_k+\zeta_k^{-1}\in\mathbb F_{2^h}^{\times}.
+\]
+Write $\zeta=\zeta_k$, $q=2^h$ and $\omega=\zeta_k^h\in\mathbb F_4$. Set
+\[
+ A_k=\zeta_k^2+\zeta_k+\omega,
+ \qquad M_k=A_k^{q-1},
+ \qquad \Psi_k=\frac{\Phi_{2\cdot3^k}(2)}3.
+\]
+
+\begin{proposition}[half-angle reduction]\label{prop:c-half}
+The element $\zeta_k$ is a primitive $3^{k+1}$-st root of unity,
+\[
+ \mathbb F_2(\zeta_k)=\mathbb F_{2^{2h}},
+ \qquad
+ \mathbb F_2(\gamma_k)=\mathbb F_{2^h}.
+\]
+Moreover,
+\[
+ \operatorname{ord}(\zeta_k+1)
+ =3^{k+1}\operatorname{ord}(\gamma_k),
+\]
+and the translates by $2$ and $3$ have the same order.  Hence the rows with
+$f(p)=3^k$ have excess one precisely when $\gamma_k$ has the full relevant
+primary order; over all levels this is equivalent to primitivity of every
+$\gamma_k$.
+\end{proposition}
+
+\begin{proof}
+The defining Kummer equation gives $\zeta_k^{3^k}=\kappa_2$, a primitive
+cube root.  The order of two modulo $3^{k+1}$ is $2h$, and the least exponent
+giving $\pm1$ is $h$, proving the field degrees.  If $s$ is the inverse of
+two modulo $3^{k+1}$, then
+\[
+ \zeta_k+1=\zeta_k^s(\zeta_k^s+\zeta_k^{-s}),
+ \qquad
+ (\zeta_k^s+\zeta_k^{-s})^2=\gamma_k.
+\]
+The factors lie in the coprime circle and real parts of the unit group,
+giving the order identity.  Frobenius gives the other translates, and
+Proposition~\ref{prop:power} gives the current prime test. For older
+primes, $\gamma_k$ has relative norm $\gamma_{k-1}$ by its cubic
+$X^3+X+\gamma_{k-1}$ (the triple-angle identity). The relative group
+order $q_0^2+q_0+1$ is coprime to $q_0-1$ for $q_0=2^{3^{k-1}}$.
+Induction therefore gives the stated all-level equivalence.
+\end{proof}
+
+\begin{proposition}[first possible translate]\label{prop:d-lower}
+If $f(p)=2\cdot3^k$, then $m_p\geq4$.
+\end{proposition}
+
+\begin{proof}
+Such a prime divides $2^h+1$ but neither $3^{k+1}$ nor $2^h-1$.  The
+half-angle decomposition in Proposition~\ref{prop:c-half} shows that each of
+$\zeta,\zeta+1,\zeta+2,\zeta+3$ has order prime to $p$.  All four are
+$p$-th powers in their defining fields, so the excess definition gives the
+claim.
+\end{proof}
+
+The translate by four lies in a compositum with $\mathbb F_{16}$.  The
+nontrivial relative Frobenius over $\mathbb F_4$ exchanges the nimbers $4$
+and $5$, which are the roots of $Y^2+Y+\omega$.
+
+\begin{proposition}[corrected norm]\label{prop:d-norm}
+In $\mathbb F_{2^{4h}}/\mathbb F_{2^{2h}}$,
+\[
+ \operatorname N(\zeta+4)
+ = (\zeta+4)(\zeta+5)
+ = \zeta^2+\zeta+\omega=A_k.
+\]
+Moreover,
+\[
+ \mathbb F_2(\zeta+4)=\mathbb F_{2^{4h}}.
 \]
 \end{proposition}
 
 \begin{proof}
-The operator is the power map
+One has $4+5=1$ and $4\cdot5=\omega$.  Expanding the product gives the
+formula.
+
+Put $v=\zeta+4$ and suppose $v^{2^j}=v$.  Then
 \[
-  x\longmapsto x^{\prod_{r\mid h,\ r\text{ prime}}(1-2^{h/r})}.
+ c:=\zeta^{2^j}+\zeta=4^{2^j}+4
 \]
-In the cyclic group of order $2^h-1$, lifting the exponent prime by prime
-shows that its kernel has order
-$\operatorname{lcm}_{r\in S}(2^{h/r}-1)$, exactly the order of $H_h$.
-The cyclotomic product formula gives quotient order $\Phi_h(2)$.  A prime
-with residue degree $h$ divides no proper-subfield order, so the quotient
-preserves its full primary valuation.  Proposition~\ref{prop:z-support}
-gives the last assertion.
+belongs both to $\mathbb F_{2^{2h}}$ and to $\mathbb F_{16}$.  Since $h$ is
+odd, their intersection is $\mathbb F_4$, so
+$c\in\{0,1,\omega,\omega^2\}$.  If $c\ne0$, the Frobenius conjugate
+$\zeta^{2^j}=\zeta+c$ would have order
+$3^{k+1}\operatorname{ord}(\gamma_k)>3^{k+1}$ by
+Proposition~\ref{prop:c-half}, whereas every Frobenius conjugate of $\zeta$
+has order exactly $3^{k+1}$.  Hence $c=0$.  It follows simultaneously that
+$2h\mid j$ and $4\mid j$.  Their least common multiple is $4h$, so the
+Frobenius orbit of $v$ has size $4h$, proving the generation assertion.
 \end{proof}
 
-The cubical coordinate is canonical, but nonidentity is weaker than full
-primary order.  Moreover, an additive cube made from independently shifted
-components is not the synchronized norm of their selected sum.  Thus neither
-linear disjointness nor a nonzero raw cross-ratio proves $Z$.
+Define
+\[
+ R_k(Y)=\operatorname{Res}_X
+ \left(X^{2h}+X^h+1,\;Y+X^h+X^2+X\right).
+\]
 
-\subsection{The singleton-even Conway--Fermat chain}
+\begin{theorem}[exact exceptional target]\label{thm:d-target}
+The polynomial $R_k$ is the irreducible degree-$2h$ minimal polynomial of
+$A_k$.  The prime divisors of
+$\Psi_k=\Phi_{2\cdot3^k}(2)/3$ are exactly the primes
+$\ell\ne3$ with $\operatorname{ord}_\ell(2)=2h$, with their full
+valuations.  The following are equivalent:
+\begin{enumerate}
+\item every row with $f(\ell)=2\cdot3^k$ has $m_\ell=4$;
+\item $\Psi_k\mid\operatorname{ord}(M_k)$;
+\item $A_k$ is not an $\ell$-th power in $\mathbb F_{2^{2h}}$ for every
+      prime $\ell\mid\Psi_k$;
+\item $R_k(X^\ell)$ is irreducible over $\mathbb F_2$ for every prime
+      $\ell\mid\Psi_k$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The element $\zeta$ has minimal polynomial $X^{2h}+X^h+1$.  To justify the
+degree of $A_k$, suppose $A_k^{2^j}=A_k$, put
+$t\equiv2^j\pmod{3h}$, and write $u=\zeta^t$.  If $j$ is even, then
+$\omega^t=\omega$ and
+\[
+ (u+\zeta)(u+\zeta+1)=0,
+\]
+so $u$ is either $\zeta$ or $\zeta+1$.  If $j$ is odd, then
+$\omega^t=\omega^2$ and
+\[
+ (u+\zeta+\omega)(u+\zeta+\omega^2)=0,
+\]
+so $u$ is either $\zeta+\omega$ or $\zeta+\omega^2$.  The three translated
+possibilities are impossible: Proposition~\ref{prop:c-half} gives each the
+same order as $\zeta+1$, namely
+$3^{k+1}\operatorname{ord}(\gamma_k)>3^{k+1}$; here
+$\operatorname{ord}(\gamma_k)>1$ because
+$\mathbb F_2(\gamma_k)=\mathbb F_{2^h}$ and $h>1$.  On the other hand, $u$ is a
+$3^{k+1}$-st root of unity.  Hence $u=\zeta$, so
+$2^j\equiv1\pmod{3h}$.  Since the order of two modulo $3h=3^{k+1}$ is
+$2h$, the Frobenius orbit of $A_k$ has size $2h$.  Thus $A_k$ has degree
+$2h$ and the displayed resultant is its minimal polynomial.
+
+The cyclotomic divisor criterion applied to
+$\Phi_{2\cdot3^k}(2)$ gives the stated prime support after removing its
+single factor of three.  Proposition~\ref{prop:d-lower} and the corrected
+norm, now taken from the actual defining field of $\zeta+4$, give
+\[
+ m_\ell=4
+ \quad\Longleftrightarrow\quad
+ A_k\notin(\mathbb F_{2^{2h}}^{\times})^\ell.
+\]
+Raising to $q-1$ is invertible on the current $\ell$-Kummer quotient, so
+this is equivalent to the full $\ell$-primary part occurring in
+$\operatorname{ord}(M_k)$.  Finally, $\mu_\ell$ lies in the defining field;
+Kummer theory and Capelli's lemma identify nonpower with irreducibility of
+$R_k(X^\ell)$.
+\end{proof}
+
+\subsection{The four order conditions}
+
+\begin{theorem}[four-arm reduction]\label{thm:arms}
+Rule~\ref{conj:rule} is equivalent to the conjunction of the following
+four universal assertions.
+\begin{description}
+\item[$Z$.] If $\mathcal Q(h)$ is not a singleton odd prime power, then
+      $\Pi_h\mid\operatorname{ord}(T_h)$.
+\item[$O$.] If $r\ne3$ is an odd prime, $a\geq1$, and $p\ne r$ is a prime
+      divisor of $L_{r,a}$, then
+      \[
+      v_p\!\left(\operatorname{ord}
+       (y_{r,a}F_{r,a-1}^{\times})\right)=v_p(L_{r,a}).
+      \]
+\item[$C$.] The element $\gamma_k$ is primitive in
+      $\mathbb F_{2^{3^k}}^{\times}$ for every $k\geq1$.
+\item[$D$.] One has
+      $\Psi_k\mid\operatorname{ord}(M_k)$ for every $k\geq1$.
+\end{description}
+\end{theorem}
+
+\begin{proof}
+Fix $p$ and put $h=f(p)$.  If $\mathcal Q(h)$ is not a singleton odd prime
+power, Proposition~\ref{prop:z-support} identifies $m_p=0$ with the
+corresponding primary factor of $Z$.
+
+If $\mathcal Q(h)=\{r^a\}$ with $r$ an odd prime other than three, Lenstra's
+component formulas give $h=r^as$ with $s\mid b_r$.  Proposition~\ref{prop:o-projective} identifies
+the row primes with $p\ne r$ dividing $L_{r,a}$ and identifies $m_p=1$
+with assertion $O$.
+
+When $r=3$, one has $b_3=2$.  The cases are $h=3^a$ and
+$h=2\cdot3^a$.  Proposition~\ref{prop:c-half} identifies the former with
+$C$, while Theorem~\ref{thm:d-target} identifies the latter with $D$.
+These cases are disjoint and exhaustive.
+\end{proof}
+
+\section{Gaps in the possible excesses}\label{sec:gaps}
+
+Can the range $\{0,1,4\}$ itself fail? On the following families,
+Frobenius ties the power status of several translates together. A failure
+of a single specified test would put the first nonpower outside this range.
+
+\subsection{Five-power and cubic towers}
+
+\begin{theorem}[a gap after the first translate in the five-power tower]
+\label{thm:five-tower-gap}
+Let $a\geq1$, and let $p$ be a prime with
+$\operatorname{ord}_p(2)=4\cdot5^a$.  Then
+\[
+ m_p=1\qquad\text{or}\qquad m_p\geq16.
+\]
+Consequently any failure of the first-translate nonpower assertion on these
+rows disproves the range-only assertion $m_p\in\{0,1,4\}$.
+\end{theorem}
+
+\begin{proof}
+Put $R=5^a$, $E=4R$, and $x=\kappa_R$.  The finite Conway element
+$4\in\mathbb F_{16}$ has order $15$: its defining relation
+$4^2+4=2$, together with $2^2+2=1$, gives $4^5=2$ and $4^{15}=1$,
+while $4^3\ne1$ by the quadratic basis over $\mathbb F_4$.
+Since $v_5(15)=1$, this is not a fifth power in $\mathbb F_{16}$,
+so the literal seed is $\alpha_5=4$, and
+\[
+ x^R=4,\qquad \operatorname{ord}(x)=3\cdot5^{a+1},\qquad d(x)=E.
+\]
+Here $\operatorname{ord}_{5^{a+1}}(2)=4\cdot5^a$: this follows from
+$\operatorname{ord}_5(2)=4$, $v_5(2^4-1)=1$, and lifting the exponent.
+The component rule therefore gives $\mathcal Q(E)=\{R\}$ and
+$\kappa_E=x$.  In particular its finite tail is zero.
+
+Work in $L=\mathbb F_{2^E}$ and put $C=\mathbb F_{16}\subset L$.
+Since $a\geq1$, the prime $p$ is neither $3$ nor $5$.  Both $x$ and all
+elements of $C^\times$ are $p$-th powers in $L$, because their orders have
+only the prime factors $3,5$.
+
+Set
+\[
+ q=2^{2\cdot5^{a-1}}=4^{5^{a-1}},\qquad \lambda=x^{q+1}.
+\]
+Lifting the exponent gives
+$v_5(q+1)=v_5(4+1)+v_5(5^{a-1})=a$, while $q+1\equiv2\pmod3$.
+It follows that $\lambda$ has exact order $15$, so
+$\lambda\in C^\times$ and $\lambda^5\ne1$.
+Moreover $x^q=\lambda/x$, and $q$-th powering acts on $C$ as fourth
+powering, since $2\cdot5^{a-1}\equiv2\pmod4$.
+
+Define a permutation of $C^\times$ by
+\[
+ T(c)=\frac{\lambda}{c^4}.
+\]
+Using $c^{16}=c$ and $\lambda^{15}=1$ gives
+\[
+ T^2(c)=\lambda^{-3}c,\qquad
+ T^5(c)=\lambda^{-5}c^{-4},\qquad T^{10}(c)=c.
+\]
+Since $\lambda^{-3}$ has order five, every $T$-cycle has length five or
+ten.  The points fixed by $T^5$ are exactly
+\[
+ c^5=\lambda^{-5}.
+\]
+The fifth-power map from the cyclic group $C^\times$ onto
+$\mathbb F_4^\times$ has fibers of size five.  Hence these points form
+one five-cycle, and the remaining ten points form one ten-cycle.
+Because $\lambda^5\ne1$, the point $1$ lies on the ten-cycle.
+
+Let
+\[
+ \chi:L^\times\longrightarrow\mu_p,
+ \qquad \chi(u)=u^{(2^E-1)/p}.
+\]
+Its kernel is precisely the subgroup of $p$-th powers, including when
+$p^2\mid2^E-1$.  Every $x+c$ with $c\in C$ is nonzero, since
+$d(x)=E>4$.  Power status in $L$ agrees with power status in its
+defining field: the extension degree divides $E<p$ and is therefore
+prime to $p$.  For $c\ne0$,
+\[
+ (x+c)^q=\frac{c^4}{x}\bigl(x+T(c)\bigr).
+\]
+The prefactor has trivial character, so
+\[
+ \chi(x+T(c))=\chi(x+c)^q.
+\]
+The order of $q$ modulo $p$ is
+\[
+ \frac{E}{\gcd(E,2\cdot5^{a-1})}=10.
+\]
+Thus $q^5\equiv-1\pmod p$.  Iterating
+the character relation around the five-cycle shows that its
+character values equal their own inverses.  Since $p$ is odd, all those
+values are $1$.
+
+On the ten-cycle every character value is a power of $\chi(x+1)$.
+If this value is nontrivial, then $m_p=1$, since $x$ itself is a
+$p$-th power.  If it is trivial, every $x+c$, $c\in C$, is a
+$p$-th power, including $c=0$.  These are precisely the first sixteen
+ordinal candidates $[\kappa_E+m]$, $0\leq m<16$.  Hence $m_p\geq16$.
+\end{proof}
+
+The ten-cycle permits every value of $\chi(x+1)$. Products over the
+fibres $c^5=n$ give $x^5+n$ in the preceding field and have trivial
+character. The undetermined value at $1$ decides which branch occurs.
+
+\begin{theorem}[a finite-palette gap in both cubic arms]
+\label{thm:cubic-palette-gap}
+Let $k\geq1$, put $h=3^k$, and let $p$ be a prime.  Then
+\[
+ \operatorname{ord}_p(2)=h
+ \quad\Longrightarrow\quad m_p=1\ \text{or}\ m_p\geq16,
+\]
+and
+\[
+ \operatorname{ord}_p(2)=2h
+ \quad\Longrightarrow\quad m_p=4\ \text{or}\ m_p\geq16.
+\]
+Thus a failure of either selected assertion $C$ or $D$ disproves the
+range-only assertion $m_p\in\{0,1,4\}$.
+\end{theorem}
+
+\begin{proof}
+Write $z=\zeta_k=\kappa_{3^k}$ and $\omega=z^h\in\mathbb F_4$.
+The literal Conway component at either relevant residue degree is $z$,
+with zero finite tail; $z$ has order $3h$ and degree $2h$.
+Put
+\[
+ L=\mathbb F_{2^{4h}},\qquad C=\mathbb F_{16},\qquad
+ q=2^h,\qquad s=2^{4h/3}.
+\]
+Here $p>5$.  Both $z$ and every element of
+$C^\times$ have order prime to $p$, so are $p$-th powers in $L$.
+Every $z+c$ with $c\in C$ is nonzero, since $2h>4$ and $z\notin C$.
+Use the exact order-$p$ character
+\[
+ \chi:L^\times\longrightarrow\mu_p(L),\qquad
+ \chi(u)=u^{(2^{4h}-1)/p}.
+\]
+Its kernel is the subgroup of $p$-th powers, including when
+$p^2\mid2^{4h}-1$.  Passing between a candidate's defining field and
+$L$ preserves $p$-power status: the extension degree has only the prime
+factors $2$ and $3$, and is therefore prime to $p$.  Thus this character
+computes the power tests in the excess definition.
+
+First, $2^h\equiv-1\pmod{3h}$, so $z^q=z^{-1}$.  For $c\ne0$,
+\[
+ (z+c)^q=\frac{c^q}{z}\bigl(z+c^{-q}\bigr).
+\]
+The prefactor has trivial character, and hence
+\[
+ \chi(z+c^{-q})=\chi(z+c)^q.
+\tag{I}
+\]
+
+Second, the elementary lifting congruence
+\[
+ 4^{3^{k-1}}\equiv1+3^k\pmod{3^{k+1}}
+\]
+gives $s=16^{h/3}\equiv1+2h\pmod{3h}$.  Thus $z^s=\omega^2z$.
+The exponent $4h/3$ is divisible by four, so $s$-th powering fixes $C$.
+Consequently
+\[
+ (z+c)^s=\omega^2(z+\omega c),
+ \qquad
+ \chi(z+\omega c)=\chi(z+c)^s.
+\tag{*}
+\]
+In particular, multiplication of $c$ by $\omega$ preserves power status.
+
+The group $C^\times$ is the direct product $\mu_3\times\mu_5$.
+The map $c\mapsto c^{-q}$ fixes the $\mu_3$ coordinate, since $h$ is odd.
+On $\mu_5$ its exponent is $-2$ or $-3$ modulo five, according as
+$h\equiv1$ or $3\pmod4$; each has order four modulo five.  It therefore
+cycles the four nonidentity elements of $\mu_5$.  Together with
+$c\mapsto\omega c$, this connects all twelve elements of
+$C\setminus\mathbb F_4$.  The inversion relation (I) and (*) show that their twelve
+translates have the same $p$-power status, namely that of $z+4$.
+The three nonzero constants in $\mathbb F_4$ likewise have the common
+status of $z+1$.
+
+Suppose first that $\operatorname{ord}_p(2)=h$, so $q\equiv1\pmod p$.
+Choose a primitive fifth root $r\in C$.  The inversion relation (I) shows that the four character values
+$\chi(z+r^i)$, $1\leq i\leq4$, are equal; denote their common value by
+$b$, and put $a=\chi(z+1)$.  The exact factorization
+\[
+ z^5+1=\prod_{i=0}^4(z+r^i)
+\]
+gives $\chi(z^5+1)=ab^4$.
+Since two generates $(\mathbb Z/(3h)\mathbb Z)^\times$, there is a
+$j$ with $0\leq j<2h$ and $2^j\equiv5\pmod{3h}$.
+Thus $z^5=z^{2^j}$ and
+\[
+ b^4=a^{2^j-1}.
+\]
+If $a=1$, then $b=1$, because raising to the fourth power is invertible
+on $\mu_p$.  The previously proved orbit relations now make every
+$z+c$, $c\in C$, a $p$-th power.  These are exactly the first sixteen
+ordinal candidates, so $m_p\geq16$.  If $a\ne1$, then $m_p=1$.
+In fact the two nonzero-constant orbits always have the same status:
+$2^j\not\equiv1\pmod p$, since otherwise $h\mid j$ and
+$5\equiv1$ or $-1\pmod{3h}$, impossible for $3h\geq9$.
+
+Now suppose that $\operatorname{ord}_p(2)=2h$, so $q\equiv-1\pmod p$.
+Taking $c=1$ in (I) yields
+$\chi(z+1)=\chi(z+1)^{-1}$.  Since $p$ is odd, this value is one.
+The scaling relation makes all four candidates with $c\in\mathbb F_4$
+$p$-th powers.  If $\chi(z+4)\ne1$, then $m_p=4$; if it equals one,
+all twelve remaining candidates in $C$ are also powers, so $m_p\geq16$.
+\end{proof}
+
+\subsection{Mixed cubic rows}
+
+\begin{theorem}[gaps for mixed cubic rows]
+\label{thm:mixed-cubic-gap}
+Let $k\geq1$, put $h=3^k$, and let $p$ be prime. Then
+\[
+ \operatorname{ord}_p(2)=4h
+ \quad\Longrightarrow\quad m_p=0\ \text{or}\ m_p\geq12,
+\]
+and
+\[
+ \operatorname{ord}_p(2)=8h
+ \quad\Longrightarrow\quad
+ m_p\in\{0,2,8,10\}\ \text{or}\ m_p\geq16.
+\]
+In either family, every positive excess disproves the range-only assertion
+$m_p\in\{0,1,4\}$.
+\end{theorem}
+
+\begin{proof}
+Write $z=\kappa_h$, of degree $2h$, and identify finite integers with
+their nimbers. The component rule gives
+$\kappa_{4h}=z+4$ and $\kappa_{8h}=z+16$: the odd component does not
+supply the required power of two in the degree, and the finite component
+does not supply $h$.
+
+For residue degree $4h$, the inversion and scaling identities (I) and (*)
+in the preceding proof remain valid for the exact order-$p$ character of
+$\mathbb F_{2^{4h}}^\times$. Their orbit argument did not use
+$q\equiv\pm1\pmod p$: all twelve translates $z+d$ with
+$d\in\mathbb F_{16}\setminus\mathbb F_4$ have the same power status.
+These are exactly the first twelve ordinal candidates
+$[\kappa_{4h}+m]$, $0\leq m<12$, whose finite tails run from $4$ to
+$15$. Either the first succeeds or all twelve fail.
+
+For residue degree $8h$, put $\omega=2$, $b=4$, and $c=16$.
+The literal finite Conway relations are
+\[
+ \omega^2+\omega=1,\qquad b^2+b=\omega,\qquad
+ c^2+c=\omega b.
+\]
+They give, by squaring and substitution,
+\[
+ c^4=c+b+1,\qquad c^{16}=c+1,\qquad c^{64}=c+b.
+\]
+For example, $(\omega b)^2=\omega^2b+1$, so
+$c^4+c=(\omega+\omega^2)b+1=b+1$; the other identities follow
+by applying the fourth-power Frobenius again.
+
+Let $\sigma$ be the $2h$-th absolute Frobenius of
+$\mathbb F_{2^{8h}}$. It fixes $z$ and $\omega$, sends $b$ to $b+1$,
+and sends $c$ to $c+d$, where $d=b$ or $b+1$, because
+$2h\equiv2$ or $6\pmod8$. On the first sixteen offsets, its affine
+action is
+\[
+ \sigma(z+c+m)=z+c+T(m),\qquad T(m)=d+\sigma(m).
+\]
+In the binary basis $1,\omega,b,\omega b$ of $\mathbb F_{16}$,
+$\sigma(\omega b)=\omega b+\omega$. Thus the orbit sets of $T$ are,
+for either choice of $d$,
+\[
+ \{0,1,4,5\},\quad \{2,3,6,7\},\quad
+ \{8,9,14,15\},\quad \{10,11,12,13\}.
+\]
+Power status is invariant under Frobenius. For $m<16$, ordinary addition
+to the finite tail $16$ agrees with nim translation by $m$. The first
+successful candidate in an orbit must therefore be its least offset,
+respectively $0,2,8,10$. This proves the second assertion.
+\end{proof}
+
+\begin{proposition}[primitive support throughout a mixed finite block]
+\label{prop:mixed-cubic-support}
+Let $s\geq2$, $k\geq1$, $f=2^s3^k$, and $z=\kappa_{3^k}$.
+Put $C_s=\mathbb F_{2^{2^s}}$ and
+$L=\mathbb F_{2^f}$. For every $d\in C_s\setminus C_{s-1}$,
+the element $a=z+d$ generates $L$ and does not belong to
+\[
+ H=\mathbb F_{2^{f/2}}^\times\mathbb F_{2^{f/3}}^\times,
+\]
+the product of all proper-subfield unit groups. Thus it has nonzero
+primitive support. This gives no full primary-order assertion at an
+individual row prime.
+\end{proposition}
+
+\begin{proof}
+Let $\tau$ be the $f/2$-th absolute Frobenius. It fixes $z$ and
+restricts to the nontrivial automorphism of $C_s/C_{s-1}$, so
+\[
+ \tau(a)=a+\delta,\qquad
+ \delta=\tau(d)+d\in C_{s-1}^\times.
+\]
+In particular $a\notin\mathbb F_{2^{f/2}}$. Also
+$d\in C_s\subset\mathbb F_{2^{f/3}}$, whereas $z$ does not belong to
+that subfield, since its degree has the full $3^k$ factor. Hence $a$
+belongs to neither maximal proper subfield and has degree $f$.
+
+If $a=uv$ with $u\in\mathbb F_{2^{f/2}}^\times$ and
+$v\in\mathbb F_{2^{f/3}}^\times$, then
+\[
+ \frac{\tau(a)}a=\frac{\tau(v)}v
+ \in\mathbb F_{2^{f/3}}.
+\]
+The left side is $1+\delta/a$, with nonzero
+$\delta\in C_{s-1}\subset\mathbb F_{2^{f/3}}$, forcing $a$ into
+that same subfield, a contradiction. This proves $a\notin H$.
+The index of $H$ is $\Phi_f(2)$, and every prime dividing this
+cyclotomic value has residue degree $f$: the only potential nonprimitive
+prime is $3$, whose order two cannot account for the factor $2^s$.
+The nonidentity quotient class therefore supplies the stated support.
+\end{proof}
+
+The initial finite tails run from $\kappa_{2^s}=2^{2^{s-1}}$ to
+$2^{2^s}-1$. Every point in this block has primitive support.
+Any positive excess in Theorem~\ref{thm:mixed-cubic-gap} would
+therefore require a deficiency at an individual prime.
+
+\section{The singleton-even case of the zero arm}\label{sec:z}
+
+\subsection{The selected torus element and its possible orders}
 
 The zero arm also contains the singleton-even chain.  Put
 \[
@@ -1004,7 +1422,7 @@ and the $2^{n+1}$ Frobenius conjugates are distinct because $c_n$ has that
 degree.  They exhaust the tuples and preserve all relative orders.
 \end{proof}
 
-The quotient in Theorem~\ref{thm:fermat} is a torus.  Put
+The quotient in Theorem~\ref{thm:fermat} identifies with a norm-one torus. Put
 \[
  q=2^{2^n}=|E_{n-1}|,\qquad
  T_n=\ker\bigl(N_{E_n/E_{n-1}}\colon E_n^{\times}\to E_{n-1}^{\times}\bigr),
@@ -1123,9 +1541,7 @@ Replacing $2^{n+1}$ by the sharper lower bound $2^{n+2}$ gives the final
 claim when $n\geq2$.
 \end{proof}
 
-The smallest missing prime of each Fermat packet gives a useful sharpening
-of this bound.  Congruence spacing separates a repeated missing coordinate
-from a defect containing a second prime.
+Congruence spacing also constrains the smallest missing prime.
 
 \begin{corollary}[Fermat congruence regimes for the first missing prime]
 \label{cor:z-one-packet}
@@ -1178,58 +1594,27 @@ Multiplication by $\varphi(\delta_n)\geq G$ proves the first implication.
 The larger strict bound excludes the distinct-prime case and leaves only
 $D=p$ or $p^2\mid D$.  The valuation-one assertion is immediate.
 
-The square survivor is a precise classical boundary: $p^2\mid F_n$ implies
-$2^{p-1}\equiv1\pmod {p^2}$, so $p$ is a base-$2$ Wieferich prime.  Thus
-the congruence sieve isolates, rather than silently assumes, the unresolved
-repeated-factor obstruction.
+If $p^2\mid F_n$, then $2^{p-1}\equiv1\pmod {p^2}$, so $p$ is a base-$2$ Wieferich prime.
 \end{proof}
 
-The literal multiplication operator retains that selector in a compact
-two-block form.  At the edge $c_n^2=c_n+a_{n-1}$, let $A$ denote
-multiplication by $a_{n-1}$ on $E_{n-1}$.  Multiplication by
-$a_{n-1}c_n$ on $E_{n-1}\oplus c_nE_{n-1}$ has matrix
-\[
- \begin{pmatrix}0&A^2\\ A&A\end{pmatrix}.
-\]
-This identity is kernel-checked.  The Lean declaration is
-\begin{center}
-\texttt{fermat\_selected\_product\_}\\
-\texttt{mul\_pair}.
-\end{center}
-If $S_r$ denotes the characteristic-two Fibonacci polynomial, the genuine
-level-$n$ target is
-\[
- S_{F_n/\ell}(a_{n-1})\ne0\qquad(\ell\mid F_n\text{ prime}).
-\]
-Equivalently, one applies the same polynomial to multiplication by
-$a_{n-1}$ on $E_{n-1}$.  Write $M_n$ for the displayed two-block operator.
-It represents multiplication by $a_n=a_{n-1}c_n$, so it is the recursive
-interface to the \emph{next}-level target
-\[
- S_{F_{n+1}/\ell}(M_n)\ne0
- \qquad(\ell\mid F_{n+1}\text{ prime}).
-\]
-At the lower index one instead has the automatic exclusion
-\[
- S_{F_n/\ell}(a_n)\ne0,
- \quad\text{equivalently}\quad
- S_{F_n/\ell}(M_n)\ne0
- \qquad(\ell\mid F_n),
-\]
-because a zero would put $a_n$ in $E_{n-1}$: zero-block propagation reaches
-$S_{F_n}$, and the telescoping partial-trace identity then forces
-$a_n^{|E_{n-1}|}=a_n$, whereas its Frobenius displacement is
-$a_{n-1}\ne0$.  This wrong-index exclusion is kernel-checked as
-\begin{center}
-\texttt{fibPolyValue\_quadratic\_birth\_}\par
-\texttt{lower\_period\_ne\_zero}.
-\end{center}
-It is not the selected-order conjecture.  The block formula remains an exact
-interface to the displayed next-level nonvanishing problem; it does not prove
-that target.
+\subsection{Polynomial tests for the selected packet}
 
-At the genuine index there is nevertheless a sharper exact residual.  Let
-$d=F_{n+1}/\ell=2m+1>1$ and put $x=a_n$.  Characteristic-two doubling and
+Let $A$ be multiplication by $a_{n-1}$ on $E_{n-1}$. Since
+$c_n^2=c_n+a_{n-1}$, multiplication by $a_n=a_{n-1}c_n$ on
+$E_{n-1}\oplus c_n E_{n-1}$ has matrix
+\[
+ M_n=\begin{pmatrix}0&A^2\\ A&A\end{pmatrix}.
+\]
+For the characteristic-two Fibonacci polynomial $S_r$, the level-$n$ test
+is $S_{F_n/\ell}(a_{n-1})\ne0$ at each prime $\ell\mid F_n$. Thus the
+matrix test is $S_{F_{n+1}/\ell}(M_n)\ne0$ at primes $\ell\mid F_{n+1}$.
+At the lower index $S_{F_n/\ell}(M_n)$ is automatically nonzero:
+a zero gives $S_{F_n}(a_n)=0$ by zero-block propagation, and the
+partial-trace identity then fixes $a_n$ under the $|E_{n-1}|$-power
+Frobenius, whose displacement is $a_{n-1}\ne0$.
+
+At the required index let $d=F_{n+1}/\ell=2m+1>1$ and $x=a_n$.
+Characteristic-two doubling and
 Cassini give
 \begin{align*}
  S_m(x)^4+x^{d-2}&=S_d(x)S_{d-2}(x),\\
@@ -1253,28 +1638,11 @@ determinant identity, while the positive odd-index polynomial $S_{d-2}$ has
 constant coefficient one.  Thus $S_{d-2}$ and $S_{d+2}$ are coprime, and
 the two factorizations give the stated gcd.
 
-This exact branch selector still does not close the Conway--Fermat target.
-If $d-1=2^s g$ with $g$ odd, its lower equation is
-\[
- S_g(x)^{2^{s+1}}=x^{d-2}.
-\]
-Writing $q=|E_n|$, choose $K$ by the exact congruence
-$2^{s+1}K\equiv d-2\pmod{q-1}$.  Since $x\ne0$, $x^{q-1}=1$, and the
-$2^{s+1}$-power Frobenius is injective, the equation becomes
-$S_g(x)=x^K$.  This is precisely the existing AE4 inverse-exponent seam.
-The upper equation removes the adjacent Fibonacci branch but, after
-$S_d(x)=0$ is imposed, follows by squaring the same endpoint relation twice
-and using the lower equation; no present ancestry identity contradicts the
-resulting monomial equality.
-The two ordinary identities and the field equivalence are kernel-checked as
-\begin{center}
-\texttt{fibPolyValue\_odd\_lower\_fourth\_factor},\par
-\texttt{fibPolyValue\_odd\_upper\_fourth\_factor},\quad\text{and}\quad
-\texttt{fibPolyValue\_odd\_eq\_zero\_iff\_fourth\_residuals}.
-\end{center}
-
-In fact the inverse-exponent seam is not merely compatible with deficient
-packets: it is a universal identity on every such packet.
+Write $d-1=2^sg$ with $g$ odd and $q=|E_n|$. The lower residual becomes
+$S_g(x)^{2^{s+1}}=x^{d-2}$, or $S_g(x)=x^K$ with
+$2^{s+1}K\equiv d-2\pmod{q-1}$. At a zero of $S_d$, the upper residual
+follows by squaring the endpoint relation twice and using the lower one.
+The next proposition identifies the torsion packets on which both hold.
 
 \begin{proposition}[packet-universal Fermat residual]
 \label{prop:z-packet-universal}
@@ -1329,28 +1697,13 @@ ambient torsion packet but do not distinguish its recursively selected
 member.
 \end{proof}
 
-The Binet identity in this proof is kernel-checked as
-\texttt{fibPolyValue\_torus\_binet}.  The proposition sharpens the failure
-boundary: any successful induction must use the deterministic parent label
-in
-\[
- u_{n+1}(u_n+1)^3=u_n(u_{n+1}+1)^2,
-\]
-not only the fourth-power residual, inverse Frobenius, trace, or norm of the
-child packet.
-
-This isolates the part not settled by the existing Conway-tower literature.
-Popovych proves lower bounds and verifies the required relative full orders
-through level eleven using the known Fermat factorizations
-\cite{popovych2018}.  Cagliero, Herman, and Szechtman prove an exact product
-formula for global order in terms of the relative orders, as well as a normal
-basis theorem for the associated tower elements
-\cite{caglierohermanszechtman2025}.  Neither result forces every relative
-factor $\delta_n$ to equal $F_n$; that all-level equality is precisely the
-remaining selected assertion here.
-
-The limitation of normality and finitely many absolute traces can be made
-unconditional, independently of the selected tower.
+The Conway choice enters through the parent relation
+$u_{n+1}(u_n+1)^3=u_n(u_{n+1}+1)^2$. Popovych verifies full relative
+orders through level eleven using the known Fermat factorizations
+\cite{popovych2018}. Cagliero, Herman and Szechtman express the global
+order in terms of the relative orders and prove a normal-basis theorem
+\cite{caglierohermanszechtman2025}. The following separation result
+explains the limitation of normality and fixed trace data.
 
 \begin{proposition}[finite-trace order separation]
 \label{prop:z-trace-separation}
@@ -1395,22 +1748,15 @@ $d\ge4$, so does the element of order $(2^d-1)/3$, since this order exceeds
 $2^{d/2}-1$, the largest possible multiplicative order in a proper subfield.
 \end{proof}
 
-This proposition is not a counterexample to the Conway--Fermat assertion:
-it controls generic field elements, whereas $\delta_n$ is the order of the
-torus coordinate attached to the literal recursively selected ancestry.
-It proves, however, that a successful all-level argument must use more than
-any fixed finite absolute-trace tuple or the normal-basis theorem.  Across a
-single Conway quadratic edge the entire power-sum recursion is nevertheless
-explicit: if $y^2+xy+x^3=0$, then
+For a quadratic Conway edge $y^2+xy+x^3=0$, the power sums satisfy
 \[
  y^m+(y+x)^m=D_m(x,x^3),
 \]
 where $D_m(S,B)$ is the signed Dickson--Lucas recurrence with initial values
-$2,S$ and step $D_{m+2}=S D_{m+1}-B D_m$.  This identity is kernel-checked as
-\texttt{conwayChild\_powerSum}; it transports trace data but does not recover
-the missing conductor coordinate.
+$2,S$ and step $D_{m+2}=S D_{m+1}-B D_m$. This transports trace
+data across the edge. The selected conductor also depends on the parent.
 
-There is an exact supersingular realization of the selected ancestry.
+\subsection{Elliptic realization and its divisor classes}
 
 \begin{proposition}[supersingular realization and pairing boundary]
 \label{prop:z-elliptic}
@@ -1481,9 +1827,7 @@ $\mu_{F_n}$, whereas $g(P_n)$ has order dividing $F_{n+1}$.  Pairwise
 coprimality of the Fermat numbers and $\delta_{n+1}>1$ exclude equality.
 \end{proof}
 
-The elliptic curve is only the first stage of a recursive
-Artin--Schreier tower.  Its ramification remains completely rigid at every
-depth, but that rigidity occurs away from every finite torsion packet.
+The elliptic curve is the first step in an iterated Artin--Schreier tower.
 
 \begin{proposition}[all-iterate ramification boundary]
 \label{prop:z-iterate-ramification}
@@ -1568,8 +1912,7 @@ computed.  The proposition consequently supplies no generator or
 nonvanishing assertion.
 \end{proof}
 
-The anti-invariant generalized Jacobian can also be computed exactly.  It is
-large, but the Kummer function occupies only one tame boundary direction.
+The anti-invariant generalized Jacobian records the boundary divisor of the Kummer function.
 
 \begin{proposition}[generalized-Prym saturation boundary]
 \label{prop:z-prym-boundary}
@@ -1688,13 +2031,9 @@ displayed above; a nonzero character of a torus is geometrically
 surjective onto $\mathbb G_m$.
 \end{proof}
 
-This surjectivity concerns geometric generalized-divisor classes, not the
-literal totally inert Conway place.  It therefore supplies no full-order
-claim.  Rather, it shows sharply why the ordinary Prym and lower norm data
-cannot evaluate the selected phase: the relevant ray class is one
-Frobenius-stable line inside a $2^r$-dimensional anti-invariant boundary
-torus, and selecting its value requires decomposition data at the marked
-place.
+The anti-invariant boundary torus has dimension $2^r$. Its Kummer function
+uses one Frobenius-stable character line. Evaluation requires decomposition
+data at the totally inert Conway place.
 
 \begin{corollary}[fixed-five-torsion rank-one boundary]
 \label{cor:z-fixed-s-rank-one}
@@ -1755,10 +2094,7 @@ $h(P_n)^{q-1}=g(P_n)$, and $[h(P_n)]_\ell$ spans the same line.  This proves
 the reverse inclusion.
 \end{proof}
 
-The fixed support can be enlarged to the complete top Frobenius orbit without
-losing the literal selector.  The resulting divisor lattice has two explicit
-function generators after evaluation, but the value quotient still has only
-one Kummer direction.
+Enlarging the support to the top Frobenius orbit gives a second explicit function value.
 
 \begin{proposition}[selected top-orbit $S$-unit reduction]
 \label{prop:z-top-orbit-units}
@@ -1900,38 +2236,19 @@ the reverse follows because $g$ and $U$ are themselves $S'$-units and
 $U(P)=\Theta_P$.
 \end{proof}
 
-The half-Frobenius selector in this proposition is essential.  The exact
-finite certificate in the \texttt{experiments} directory is
-\[
- \texttt{fermat\_top\_orbit\_countermodel.py}.
-\]
-It constructs a generic
-$H=32$ point with $P^{2^{32}}=-P$ and $x_P$ of exact degree $32$ in
-\[
- \mathbb F_2[X]/(\mathtt{1c019c923}),\qquad
- x_P=\mathtt{2bf5b2fb},\qquad
- M=\mathtt{1b3e069a5}.
-\]
-For $\ell=641$ and $2^{32}+1=641\cdot6700417$, it verifies
-\[
- \operatorname{ord}(g(P))=6700417,
- \qquad \operatorname{ord}(\Theta_P)=2^{32}+1.
-\]
-Thus $[g(P)]_{641}=0$ while $[\Theta_P]_{641}\ne0$.  The same certificate
-finds that the fixed-support value $s(P)$ has full order $2^{32}+1$, so even
-the elimination of $s$ fails without the selector.  Crucially,
-\[
- x_P^{2^{16}}=\mathtt{5e024149}\ne
- \mathtt{2bf5b2fa}=x_P+1.
-\]
-This is an exact countermodel to any deduction from unmarked top-orbit
-geometry, not a Conway specialization and not evidence against arm $Z$.
-The nonzero classes of $s(P)$ and $\Theta_P$ are the same sole
-$641$-direction in the cyclic value quotient; they are not independent
-Kummer coordinates.
+The certificate for the following generic orbit is
+\texttt{fermat\_top\_orbit\_}\allowbreak\texttt{countermodel.py}.
+In
+$\mathbb F_2[X]/(\mathtt{1c019c923})$ take
+$x_P=\mathtt{2bf5b2fb}$ and $M=\mathtt{1b3e069a5}$. Here
+$d(x_P)=32$, $P^{2^{32}}=-P$, and
+$x_P^{2^{16}}=\mathtt{5e024149}\ne x_P+1$. The certificate gives
+$\operatorname{ord}(g(P))=6700417$, while $s(P)$ and $\Theta_P$
+both have order $2^{32}+1=641\cdot6700417$. Thus on this generic orbit
+the latter values span the same nonzero $641$-Kummer line and $g(P)$
+has zero class. The Conway selector excludes this point.
 
-Proposition~\ref{prop:z-elliptic} supplies exact CM annihilator control but
-not generator status.  For $n\geq3$, no elliptic endomorphism can carry $P_n$ to
+For $n\geq3$, no elliptic endomorphism can carry $P_n$ to
 $P_{n-1}$: the image order would divide both coprime numbers $F_n$ and
 $F_{n-1}$, although $P_{n-1}\ne O$.  For $n=2$, the same conclusion follows
 from $\operatorname{ord}(P_1)=3$ and $\operatorname{ord}(P_2)\mid17$.
@@ -1941,7 +2258,7 @@ along this proposed tower cannot propagate primitivity.  A perfect alternating
 pairing likewise guarantees some detecting partner, not nonvanishing on a
 prescribed line.
 
-The tempting cubic curve $Y^2+Y=X^3$ is not a coordinate rewrite of
+The cubic curve $Y^2+Y=X^3$ is not a coordinate rewrite of
 $\mathcal E$: the two curves have respectively three and five rational points
 over $\mathbb F_2$.  For $u=(Y+1)/Y$ on that auxiliary curve,
 $u/(u+1)^2=X^3$; every positive-level Fermat-torsion value is already a cube
@@ -2068,14 +2385,9 @@ $\mathcal X_r$ of Proposition~\ref{prop:z-iterate-ramification} is the
 projective line at every depth.  The second is birational to the
 supersingular curve of Proposition~\ref{prop:z-elliptic}, and its iterates
 have the growing genus of Proposition~\ref{prop:z-iterate-ramification}.
-Proposition~\ref{prop:z-packet-universal} is independent of the selected
-ancestry and holds equally for Wiedemann's torus elements, whereas
-Proposition~\ref{prop:z-trace-separation} concerns generic field elements
-and gives no separation theorem inside the Fermat tori or along either
-selected sequence.  The two selections differ only through their parent
-laws, and part~(c) shows that they are distinct from level three on: no
-isomorphism between Conway's and Wiedemann's presentations of $E_n$ carries
-$u_n$ to $x_n$ when $n\geq3$.
+The packet identities in Proposition~\ref{prop:z-packet-universal} apply
+to both towers. Part~(c) distinguishes their marked elements from level
+three onward.
 
 \begin{remark}[ordinary realization]\label{rem:z-ordinary}
 Wiedemann's tower is an isogeny division tower, on a curve of the opposite
@@ -2260,389 +2572,13 @@ Proposition~\ref{prop:z-wiedemann}(a),
 $a_{i-2}^3=N(a_{i-1})=a_{i-1}^{F_{i-1}}$ lies in
 $\langle a_{i-1}\rangle\cap\langle a_{i-2}\rangle$ and is not $1$.
 
-\section{The ordinary arm: a marked cyclotomic value}\label{sec:o}
+\section{The ordinary arm}\label{sec:o}
 
-Fix an odd prime $r$, write $b=b_r$, and abbreviate
-$x_a=x_{r,a}$, $y_a=x_a+1$, and $F_a=F_{r,a}$.
-
-\begin{proposition}[projective order criterion]\label{prop:o-projective}
-For $a\geq1$,
-\[
- \operatorname N_{F_a/F_{a-1}}(y_a)=y_{a-1},
- \qquad
- |F_a^{\times}/F_{a-1}^{\times}|=L_{r,a}.
-\]
-If $p\ne r$ divides $L_{r,a}$, then the corresponding singleton row has
-\[
- m_p=1
- \quad\Longleftrightarrow\quad
- v_p\!\left(\operatorname{ord}
- (y_aF_{a-1}^{\times})\right)=v_p(L_{r,a}).
-\]
-Every singleton row with component $r^a$ arises this way.
-\end{proposition}
-
-\begin{proof}
-The relative conjugates of $x_a$ are $\xi x_a$ for $\xi\in\mu_r$;
-evaluating their binomial at one gives the norm identity.  The quotient order
-is the quotient of the two finite-field unit orders.  The cyclotomic divisor
-criterion gives $\operatorname{ord}_p(2^b)=r^a$ for $p\ne r$ dividing
-$L_{r,a}$, and Lenstra's component theorem identifies precisely the
-singleton rows.  The lower unit group has no $p$-part, so
-Proposition~\ref{prop:power} gives the last equivalence.
-\end{proof}
-
-\subsection{Finite-translate gaps in small prime towers}
-
-\begin{theorem}[a gap after the first translate in the five-power tower]
-\label{thm:five-tower-gap}
-Let $a\geq1$, and let $p$ be a prime with
-$\operatorname{ord}_p(2)=4\cdot5^a$.  Then
-\[
- m_p=1\qquad\text{or}\qquad m_p\geq16.
-\]
-Consequently any failure of the first-translate nonpower assertion on these
-rows disproves the range-only assertion $m_p\in\{0,1,4\}$.
-\end{theorem}
-
-\begin{proof}
-Put $R=5^a$, $E=4R$, and $x=\kappa_R$.  The finite Conway element
-$4\in\mathbb F_{16}$ has order $15$: its defining relation
-$4^2+4=2$, together with $2^2+2=1$, gives $4^5=2$ and $4^{15}=1$,
-while $4^3\ne1$ by the quadratic basis over $\mathbb F_4$.
-Since $v_5(15)=1$, this is not a fifth power in $\mathbb F_{16}$,
-so the literal seed is $\alpha_5=4$, and
-\[
- x^R=4,\qquad \operatorname{ord}(x)=3\cdot5^{a+1},\qquad d(x)=E.
-\]
-Here $\operatorname{ord}_{5^{a+1}}(2)=4\cdot5^a$: this follows from
-$\operatorname{ord}_5(2)=4$, $v_5(2^4-1)=1$, and lifting the exponent.
-The component rule therefore gives $\mathcal Q(E)=\{R\}$ and
-$\kappa_E=x$.  In particular its finite tail is zero.
-
-Work in $L=\mathbb F_{2^E}$ and put $C=\mathbb F_{16}\subset L$.
-Since $a\geq1$, the prime $p$ is neither $3$ nor $5$.  Both $x$ and all
-elements of $C^\times$ are $p$-th powers in $L$, because their orders have
-only the prime factors $3,5$.
-
-Set
-\[
- q=2^{2\cdot5^{a-1}}=4^{5^{a-1}},\qquad \lambda=x^{q+1}.
-\]
-Lifting the exponent gives
-$v_5(q+1)=v_5(4+1)+v_5(5^{a-1})=a$, while $q+1\equiv2\pmod3$.
-It follows that $\lambda$ has exact order $15$, so
-$\lambda\in C^\times$ and $\lambda^5\ne1$.
-Moreover $x^q=\lambda/x$, and $q$-th powering acts on $C$ as fourth
-powering, since $2\cdot5^{a-1}\equiv2\pmod4$.
-
-Define a permutation of $C^\times$ by
-\[
- T(c)=\frac{\lambda}{c^4}.
-\]
-Using $c^{16}=c$ and $\lambda^{15}=1$ gives
-\[
- T^2(c)=\lambda^{-3}c,\qquad
- T^5(c)=\lambda^{-5}c^{-4},\qquad T^{10}(c)=c.
-\]
-Since $\lambda^{-3}$ has order five, every $T$-cycle has length five or
-ten.  The points fixed by $T^5$ are exactly
-\[
- c^5=\lambda^{-5}.
-\]
-The fifth-power map from the cyclic group $C^\times$ onto
-$\mathbb F_4^\times$ has fibers of size five.  Hence these points form
-one five-cycle, and the remaining ten points form one ten-cycle.
-Because $\lambda^5\ne1$, the point $1$ lies on the ten-cycle.
-
-Let
-\[
- \chi:L^\times\longrightarrow\mu_p,
- \qquad \chi(u)=u^{(2^E-1)/p}.
-\]
-Its kernel is precisely the subgroup of $p$-th powers, including when
-$p^2\mid2^E-1$.  Every $x+c$ with $c\in C$ is nonzero, since
-$d(x)=E>4$.  Power status in $L$ agrees with power status in its
-defining field: the extension degree divides $E<p$ and is therefore
-prime to $p$.  For $c\ne0$,
-\[
- (x+c)^q=\frac{c^4}{x}\bigl(x+T(c)\bigr).
-\]
-The prefactor has trivial character, so
-\[
- \chi(x+T(c))=\chi(x+c)^q.
-\]
-The order of $q$ modulo $p$ is
-\[
- \frac{E}{\gcd(E,2\cdot5^{a-1})}=10.
-\]
-Thus $q^5\equiv-1\pmod p$.  Iterating
-the character relation around the five-cycle shows that its
-character values equal their own inverses.  Since $p$ is odd, all those
-values are $1$.
-
-On the ten-cycle every character value is a power of $\chi(x+1)$.
-If this value is nontrivial, then $m_p=1$, since $x$ itself is a
-$p$-th power.  If it is trivial, every $x+c$, $c\in C$, is a
-$p$-th power, including $c=0$.  These are precisely the first sixteen
-ordinal candidates $[\kappa_E+m]$, $0\leq m<16$.  Hence $m_p\geq16$.
-\end{proof}
-
-The theorem isolates the remaining obstruction rather than evaluating it:
-the single amplitude
-\[
- \chi(x+1)=(\kappa_{5^a}+1)^{(2^{4\cdot5^a}-1)/p}
-\]
-is still unknown at a general specified prime $p$.
-The orbit equations allow any amplitude on the ten-cycle, including $1$;
-the five-cycle is forced to be trivial.  Products over the five-point
-fibers $c^5=n$ give $x^5+n$ in the preceding tower field, so their
-characters are automatically trivial and add no missing constraint.
-Thus neither a defect nor universal nonvanishing follows from this orbit
-argument.  Absolute boundedness remains open as well.
-
-The module \texttt{ExcessFiveGap.lean} checks the transformation square,
-the character-transfer factorization, and the additive eigencharacter
-iteration, five-cycle vanishing, and orbit propagation lemmas.
-Choosing an identification $\mu_p\cong(\mathbb Z/p\mathbb Z,+)$
-connects the multiplicative character above to those additive lemmas.
-The cycle count, finite-field specialization, and literal Conway
-identification remain paper-level proofs.
-
-\begin{theorem}[a finite-palette gap in both cubic arms]
-\label{thm:cubic-palette-gap}
-Let $k\geq1$, put $h=3^k$, and let $p$ be a prime.  Then
-\[
- \operatorname{ord}_p(2)=h
- \quad\Longrightarrow\quad m_p=1\ \text{or}\ m_p\geq16,
-\]
-and
-\[
- \operatorname{ord}_p(2)=2h
- \quad\Longrightarrow\quad m_p=4\ \text{or}\ m_p\geq16.
-\]
-Thus a failure of either selected assertion $C$ or $D$ disproves the
-range-only assertion $m_p\in\{0,1,4\}$.
-\end{theorem}
-
-\begin{proof}
-Write $z=\zeta_k=\kappa_{3^k}$ and $\omega=z^h\in\mathbb F_4$.
-The literal Conway component at either relevant residue degree is $z$,
-with zero finite tail; $z$ has order $3h$ and degree $2h$.
-Put
-\[
- L=\mathbb F_{2^{4h}},\qquad C=\mathbb F_{16},\qquad
- q=2^h,\qquad s=2^{4h/3}.
-\]
-Here $p>5$.  Both $z$ and every element of
-$C^\times$ have order prime to $p$, so are $p$-th powers in $L$.
-Every $z+c$ with $c\in C$ is nonzero, since $2h>4$ and $z\notin C$.
-Use the exact order-$p$ character
-\[
- \chi:L^\times\longrightarrow\mu_p(L),\qquad
- \chi(u)=u^{(2^{4h}-1)/p}.
-\]
-Its kernel is the subgroup of $p$-th powers, including when
-$p^2\mid2^{4h}-1$.  Passing between a candidate's defining field and
-$L$ preserves $p$-power status: the extension degree has only the prime
-factors $2$ and $3$, and is therefore prime to $p$.  Thus this character
-computes the power tests in the excess definition.
-
-First, $2^h\equiv-1\pmod{3h}$, so $z^q=z^{-1}$.  For $c\ne0$,
-\[
- (z+c)^q=\frac{c^q}{z}\bigl(z+c^{-q}\bigr).
-\]
-The prefactor has trivial character, and hence
-\[
- \chi(z+c^{-q})=\chi(z+c)^q.
-\tag{I}
-\]
-
-Second, the elementary lifting congruence
-\[
- 4^{3^{k-1}}\equiv1+3^k\pmod{3^{k+1}}
-\]
-gives $s=16^{h/3}\equiv1+2h\pmod{3h}$.  Thus $z^s=\omega^2z$.
-The exponent $4h/3$ is divisible by four, so $s$-th powering fixes $C$.
-Consequently
-\[
- (z+c)^s=\omega^2(z+\omega c),
- \qquad
- \chi(z+\omega c)=\chi(z+c)^s.
-\tag{*}
-\]
-In particular, multiplication of $c$ by $\omega$ preserves power status.
-
-The group $C^\times$ is the direct product $\mu_3\times\mu_5$.
-The map $c\mapsto c^{-q}$ fixes the $\mu_3$ coordinate, since $h$ is odd.
-On $\mu_5$ its exponent is $-2$ or $-3$ modulo five, according as
-$h\equiv1$ or $3\pmod4$; each has order four modulo five.  It therefore
-cycles the four nonidentity elements of $\mu_5$.  Together with
-$c\mapsto\omega c$, this connects all twelve elements of
-$C\setminus\mathbb F_4$.  The inversion relation (I) and (*) show that their twelve
-translates have the same $p$-power status, namely that of $z+4$.
-The three nonzero constants in $\mathbb F_4$ likewise have the common
-status of $z+1$.
-
-Suppose first that $\operatorname{ord}_p(2)=h$, so $q\equiv1\pmod p$.
-Choose a primitive fifth root $r\in C$.  The inversion relation (I) shows that the four character values
-$\chi(z+r^i)$, $1\leq i\leq4$, are equal; denote their common value by
-$b$, and put $a=\chi(z+1)$.  The exact factorization
-\[
- z^5+1=\prod_{i=0}^4(z+r^i)
-\]
-gives $\chi(z^5+1)=ab^4$.
-Since two generates $(\mathbb Z/(3h)\mathbb Z)^\times$, there is a
-$j$ with $0\leq j<2h$ and $2^j\equiv5\pmod{3h}$.
-Thus $z^5=z^{2^j}$ and
-\[
- b^4=a^{2^j-1}.
-\]
-If $a=1$, then $b=1$, because raising to the fourth power is invertible
-on $\mu_p$.  The previously proved orbit relations now make every
-$z+c$, $c\in C$, a $p$-th power.  These are exactly the first sixteen
-ordinal candidates, so $m_p\geq16$.  If $a\ne1$, then $m_p=1$.
-In fact the two nonzero-constant orbits always have the same status:
-$2^j\not\equiv1\pmod p$, since otherwise $h\mid j$ and
-$5\equiv1$ or $-1\pmod{3h}$, impossible for $3h\geq9$.
-
-Now suppose that $\operatorname{ord}_p(2)=2h$, so $q\equiv-1\pmod p$.
-Taking $c=1$ in (I) yields
-$\chi(z+1)=\chi(z+1)^{-1}$.  Since $p$ is odd, this value is one.
-The scaling relation makes all four candidates with $c\in\mathbb F_4$
-$p$-th powers.  If $\chi(z+4)\ne1$, then $m_p=4$; if it equals one,
-all twelve remaining candidates in $C$ are also powers, so $m_p\geq16$.
-\end{proof}
-
-The module \texttt{ExcessCubicGap.lean} checks the fifth-root translate
-product and the odd-order character transfer from that product to the
-four common values.  The Frobenius orbit calculation, defining-field
-specialization, and literal Conway identification remain paper-level.
-These identities give no failure of the predicted translate.  Enlarging
-the constant field also introduces more orbits; it does not automatically
-propagate the gap to every finite translate or settle absolute boundedness.
-
-\begin{theorem}[gaps for mixed cubic rows]
-\label{thm:mixed-cubic-gap}
-Let $k\geq1$, put $h=3^k$, and let $p$ be prime. Then
-\[
- \operatorname{ord}_p(2)=4h
- \quad\Longrightarrow\quad m_p=0\ \text{or}\ m_p\geq12,
-\]
-and
-\[
- \operatorname{ord}_p(2)=8h
- \quad\Longrightarrow\quad
- m_p\in\{0,2,8,10\}\ \text{or}\ m_p\geq16.
-\]
-In either family, every positive excess disproves the range-only assertion
-$m_p\in\{0,1,4\}$.
-\end{theorem}
-
-\begin{proof}
-Write $z=\kappa_h$, of degree $2h$, and identify finite integers with
-their nimbers. The component rule gives
-$\kappa_{4h}=z+4$ and $\kappa_{8h}=z+16$: the odd component does not
-supply the required power of two in the degree, and the finite component
-does not supply $h$.
-
-For residue degree $4h$, the inversion and scaling identities (I) and (*)
-in the preceding proof remain valid for the exact order-$p$ character of
-$\mathbb F_{2^{4h}}^\times$. Their orbit argument did not use
-$q\equiv\pm1\pmod p$: all twelve translates $z+d$ with
-$d\in\mathbb F_{16}\setminus\mathbb F_4$ have the same power status.
-These are exactly the first twelve ordinal candidates
-$[\kappa_{4h}+m]$, $0\leq m<12$, whose finite tails run from $4$ to
-$15$. Either the first succeeds or all twelve fail.
-
-For residue degree $8h$, put $\omega=2$, $b=4$, and $c=16$.
-The literal finite Conway relations are
-\[
- \omega^2+\omega=1,\qquad b^2+b=\omega,\qquad
- c^2+c=\omega b.
-\]
-They give, by squaring and substitution,
-\[
- c^4=c+b+1,\qquad c^{16}=c+1,\qquad c^{64}=c+b.
-\]
-For example, $(\omega b)^2=\omega^2b+1$, so
-$c^4+c=(\omega+\omega^2)b+1=b+1$; the other identities follow
-by applying the fourth-power Frobenius again.
-
-Let $\sigma$ be the $2h$-th absolute Frobenius of
-$\mathbb F_{2^{8h}}$. It fixes $z$ and $\omega$, sends $b$ to $b+1$,
-and sends $c$ to $c+d$, where $d=b$ or $b+1$, because
-$2h\equiv2$ or $6\pmod8$. On the first sixteen offsets, its affine
-action is
-\[
- \sigma(z+c+m)=z+c+T(m),\qquad T(m)=d+\sigma(m).
-\]
-In the binary basis $1,\omega,b,\omega b$ of $\mathbb F_{16}$,
-$\sigma(\omega b)=\omega b+\omega$. Thus the orbit sets of $T$ are,
-for either choice of $d$,
-\[
- \{0,1,4,5\},\quad \{2,3,6,7\},\quad
- \{8,9,14,15\},\quad \{10,11,12,13\}.
-\]
-Power status is invariant under Frobenius. For $m<16$, ordinary addition
-to the finite tail $16$ agrees with nim translation by $m$. The first
-successful candidate in an orbit must therefore be its least offset,
-respectively $0,2,8,10$. This proves the second assertion.
-\end{proof}
-
-The module \texttt{ExcessMixedGap.lean} checks the finite
-Artin--Schreier power identities, the binary affine action, its four orbit
-minima, and the first-failure transfer. Its finite orbit proofs use ordinary
-kernel reduction, not native evaluation. The literal component selection, Frobenius specialization, and
-ordinal-tail interpretation remain paper-level.
-
-\begin{proposition}[primitive support throughout a mixed finite block]
-\label{prop:mixed-cubic-support}
-Let $s\geq2$, $k\geq1$, $f=2^s3^k$, and $z=\kappa_{3^k}$.
-Put $C_s=\mathbb F_{2^{2^s}}$ and
-$L=\mathbb F_{2^f}$. For every $d\in C_s\setminus C_{s-1}$,
-the element $a=z+d$ generates $L$ and does not belong to
-\[
- H=\mathbb F_{2^{f/2}}^\times\mathbb F_{2^{f/3}}^\times,
-\]
-the product of all proper-subfield unit groups. Thus it has nonzero
-primitive support. This gives no full primary-order assertion at an
-individual row prime.
-\end{proposition}
-
-\begin{proof}
-Let $\tau$ be the $f/2$-th absolute Frobenius. It fixes $z$ and
-restricts to the nontrivial automorphism of $C_s/C_{s-1}$, so
-\[
- \tau(a)=a+\delta,\qquad
- \delta=\tau(d)+d\in C_{s-1}^\times.
-\]
-In particular $a\notin\mathbb F_{2^{f/2}}$. Also
-$d\in C_s\subset\mathbb F_{2^{f/3}}$, whereas $z$ does not belong to
-that subfield, since its degree has the full $3^k$ factor. Hence $a$
-belongs to neither maximal proper subfield and has degree $f$.
-
-If $a=uv$ with $u\in\mathbb F_{2^{f/2}}^\times$ and
-$v\in\mathbb F_{2^{f/3}}^\times$, then
-\[
- \frac{\tau(a)}a=\frac{\tau(v)}v
- \in\mathbb F_{2^{f/3}}.
-\]
-The left side is $1+\delta/a$, with nonzero
-$\delta\in C_{s-1}\subset\mathbb F_{2^{f/3}}$, forcing $a$ into
-that same subfield, a contradiction. This proves $a\notin H$.
-The index of $H$ is $\Phi_f(2)$, and every prime dividing this
-cyclotomic value has residue degree $f$: the only potential nonprimitive
-prime is $3$, whose order two cannot account for the factor $2^s$.
-The nonidentity quotient class therefore supplies the stated support.
-\end{proof}
-
-The proposition covers all ordinal candidates before the next finite-field
-boundary, since their finite tails run from
-$\kappa_{2^s}=2^{2^{s-1}}$ to $2^{2^s}-1$. A positive excess in either
-mixed family of Theorem~\ref{thm:mixed-cubic-gap} would consequently be a
-defect at a particular prime, not total cancellation of primitive support.
-No such defect or uniform upper bound is proved here.
+Fix $r\ne3$ and retain $b=b_r$, $x_a=x_{r,a}$, $y_a=x_a+1$ and
+$F_a=F_{r,a}$ from Section~\ref{sec:arms}. The order and packing
+calculations below also allow $r=3$ where stated. The target is full
+projective order at each current prime $p\ne r$
+(Proposition~\ref{prop:o-projective}).
 
 \subsection{Bottom-ancestor polynomials and order bounds}
 
@@ -2682,9 +2618,7 @@ at $x_a$ of the displayed binary polynomial, which is equivalent to
 divisibility by its minimal polynomial.
 \end{proof}
 
-This is a lossless selector-retaining reduction, not a proof of arm~$O$:
-the remaining assertion is that the displayed divisibility never occurs for
-the literal polynomial $P_r$ and every current factor $p$.
+Arm $O$ asks whether this divisibility ever occurs for the literal $P_r$.
 
 For a polynomial $B(T)=\sum_m b_mT^m$ and $0\leq j<n$, define its
 $j$-th $n$-section by
@@ -2977,14 +2911,7 @@ The preceding proposition gives $P_r\ne P_r^*$ unconditionally.
 Apply Proposition~\ref{prop:o-reciprocal}.
 \end{proof}
 
-The module \texttt{Excess.lean} checks the four-term Frobenius expansion
-used in Lemma~\ref{lem:o-affine-kummer} and the reciprocal sieve's
-coprime-factor degree-sum step.  The power-basis coefficient
-separation, finite-field specialization, and literal ordinal-minimum
-argument above remain paper-level proofs.
-
-The full Kummer orbit gives a second sieve which is substantially stronger
-when the tower level is large.
+\subsection{Packing and the smallest missing prime}
 
 \begin{proposition}[Kummer-ratio packing over minimal coefficient fields]
 \label{prop:o-ratio-packing}
@@ -3208,6 +3135,8 @@ a base-$2^{b_r}$ Wieferich prime, since $r^a\mid p-1$ and
 $(2^{b_r})^{r^a}\equiv1\pmod {p^2}$.
 \end{proof}
 
+\subsection{The residue symbol on the selected prime}
+
 Let $N_a=\operatorname{ord}(x_a)$.  The Kummer relation
 $x_a^r=x_{a-1}$ and the relative degree $r$ give
 $N_a=rN_{a-1}$.  Choose the roots and primes recursively:
@@ -3265,13 +3194,10 @@ field has trivial $p$-Kummer quotient.  Its norm receives no information
 about the new selected class.
 \end{proof}
 
-The word \emph{value} in the theorem is deliberate.  The element
-$1-\xi_{N_a}$ is a cyclotomic number and is an $S$-unit for the primes
-dividing $N_a$; it is a global unit exactly when $N_a$ is not a prime power.
-For example, in the $r=3$ chain one has $N_a=3^{a+1}$ and its absolute norm
-is $3$.  This distinction does not alter reduction modulo the selected prime
-over two or the relative norm identity, but any global Kummer formulation
-must retain the conductor primes in $S$ (or in the ray modulus).
+The value $1-\xi_{N_a}$ is an $S$-unit for the primes dividing $N_a$,
+and a global unit exactly when $N_a$ is not a prime power. For example
+$N_a=3^{a+1}$ gives absolute norm three. A global Kummer formulation
+must include the conductor primes in $S$ or the ray modulus.
 
 The selected symbol has an exact Jacobi--Fourier expansion.  Let
 $Q=|F_a|$, let $H=\langle x_a\rangle\subset F_a^\times$ have order $N_a$,
@@ -3310,8 +3236,7 @@ assertion, not merely a statement about decomposition or conductor.  Its
 ray character splits into a ramified local logarithm and an unramified
 ideal-class character evaluated at $[\mathfrak P_a]$.  Stickelberger
 annihilation reduces the latter to an explicit decomposition-invariant
-quotient, but does not make it vanish uniformly.  This is a genuine boundary:
-at the actual Conway conductor
+quotient, but does not make it vanish uniformly.  For example, at the Conway conductor
 $r=11$, $a=1$, $p=23$, one contributing Stickelberger scalar vanishes with
 exact $23$-adic valuation one.  The corresponding unramified degree-$23$
 class line is nontrivial, and every prime over two has nontrivial Artin symbol
@@ -3319,43 +3244,13 @@ on it, although the literal row still has $m_{23}=1$.  Thus successful rows
 need not have a zero unramified term; the open assertion is noncancellation in
 the actual selected sum.
 
-\section{The cubic arm: a selected Singer generator}\label{sec:c}
+\section{The cubic arm}\label{sec:c}
 
-Let $h=3^k$, $\zeta_k=\kappa_{3^k}$, and
-$\gamma_k=\zeta_k+\zeta_k^{-1}$.
+\subsection{From the Gaussian period to a norm-one generator}
 
-\begin{proposition}[half-angle reduction]\label{prop:c-half}
-The element $\zeta_k$ is a primitive $3^{k+1}$-st root of unity,
-\[
- \mathbb F_2(\zeta_k)=\mathbb F_{2^{2h}},
- \qquad
- \mathbb F_2(\gamma_k)=\mathbb F_{2^h}.
-\]
-Moreover,
-\[
- \operatorname{ord}(\zeta_k+1)
- =3^{k+1}\operatorname{ord}(\gamma_k),
-\]
-and the translates by $2$ and $3$ have the same order.  Hence the rows with
-$f(p)=3^k$ have excess one precisely when $\gamma_k$ has the full relevant
-primary order; over all levels this is equivalent to primitivity of every
-$\gamma_k$.
-\end{proposition}
-
-\begin{proof}
-The defining Kummer equation gives $\zeta_k^{3^k}=\kappa_2$, a primitive
-cube root.  The order of two modulo $3^{k+1}$ is $2h$, and the least exponent
-giving $\pm1$ is $h$, proving the field degrees.  If $s$ is the inverse of
-two modulo $3^{k+1}$, then
-\[
- \zeta_k+1=\zeta_k^s(\zeta_k^s+\zeta_k^{-s}),
- \qquad
- (\zeta_k^s+\zeta_k^{-s})^2=\gamma_k.
-\]
-The factors lie in the coprime circle and real parts of the unit group,
-giving the order identity.  Frobenius gives the other translates, and
-Proposition~\ref{prop:power} finishes the reduction.
-\end{proof}
+Write $h=3^k$, $\zeta_k=\kappa_{3^k}$ and
+$\gamma_k=\zeta_k+\zeta_k^{-1}$. Proposition~\ref{prop:c-half} reduces
+the cubic rows to primitivity of these Gaussian periods.
 
 The half-angle test also has a lossless group-algebra form that removes all
 denominators.  Put
@@ -3378,11 +3273,8 @@ every prime $\ell\mid 2^h-1$,
 \[
  J_h(X)\nmid B_{(2^h-1)/\ell}(X).
 \]
-Lucas's theorem makes the support of $B_d$ explicit from the binary digits of
-$d$, but it does not by itself prove these selected nondivisibilities.  The
-denominator-free equivalence above is also kernel-checked as
-\texttt{halfAngle\_pow\_eq\_one\_iff\_minpoly\_dvd}; it is a reduction of
-$C$, not a proof of $C$.
+Lucas's theorem gives the support of $B_d$ from the binary digits of $d$;
+the divisibility still depends on $J_h$.
 
 There is also an exact stable-polynomial formulation.  Put $P_0(X)=X$ and
 \[
@@ -3408,9 +3300,7 @@ $\gamma_{j-1}$ is an $\ell$-th power, while the displayed identity gives
 $[\gamma_j]+2[b_j]=0$ in the $\ell$-Kummer quotient.  Since $\ell$ is odd,
 $\gamma_j$ is an $\ell$-th power exactly when $b_j$ is.  Induction therefore
 shows that all $P_j$ with $j\geq1$ are primitive polynomials exactly when
-all $\gamma_j$ with $j\geq1$ are primitive.  Stability supplies the degrees;
-primitive preservation is the original selected-order problem, not a known
-solution of it.
+all $\gamma_j$ with $j\geq1$ are primitive.
 
 Put $q_k=2^{3^{k-1}}$ and
 \[
@@ -3461,9 +3351,9 @@ one has
   \qquad W(R(x))=W(x)^3,
   \qquad W(\eta_k)=\zeta_k^2.
 \]
-Thus the complete lower ancestry, not merely degree or trace, marks the
-orbit.  The displayed conjugacy exposes its cyclotomic phase but
-does not evaluate the multiplicative order of $\eta_k$.
+Thus $W$ identifies the Frobenius orbit prescribed by the complete lower ancestry.
+
+\subsection{Lower bounds for the selected order}
 
 \begin{proposition}[selected Singer sieve]\label{prop:sieve}
 Let $N=|U_k|$ and $h=3^k$.  Then
@@ -3485,9 +3375,6 @@ are distinct nonidentity elements of $\langle\eta_k\rangle$, giving the
 first bound.  If the full $\ell$-part is missing, the orbit lies in the
 subgroup of order $N/\ell$, which must contain all these quotients.
 \end{proof}
-
-The sieve is polynomial in $h$, while $N$ is exponential.  It proves a
-genuine selected large-factor range but not arm $C$.
 
 \begin{proposition}[intermediate-field cubic ratio packing]
 \label{prop:c-ratio-packing}
@@ -3603,13 +3490,8 @@ Finally, dividing the order bound by three costs only $\log_2 3$,
 which is absorbed into $O(\log h)$.
 \end{proof}
 
-The bound remains subexponential in $h$, while $N$ is exponential in $h$.
-It therefore leaves the smaller current prime factors unresolved.
-
-The cyclotomic selector also permits a complementary partition bound.  This
-is the usual low-degree collision argument for Gaussian periods, specialized
-to the composite conductor $3^{k+1}$ and therefore retaining the literal
-selected element rather than replacing it by an arbitrary normal generator.
+A second bound uses partitions and low-degree collisions at the composite
+conductor $3^{k+1}$.
 
 \begin{proposition}[selected norm-one partition bound]
 \label{prop:c-partition}
@@ -3746,9 +3628,7 @@ follows because a missing full $\ell$-part would force
 $\operatorname{ord}(\eta_k)\mid N/\ell$.
 \end{proof}
 
-There is a second, sharp consequence of the same selected formula.  It
-classifies the first possible one-sided relation rather than merely packing
-many pairwise-distinct powers.
+\subsection{Relations at a deficient prime}
 
 \begin{proposition}[sharp selected first-relation threshold]
 \label{prop:c-first-relation}
@@ -3887,9 +3767,7 @@ $\operatorname{ord}_h(2)=2H$, its minimal polynomial is $G$; the last
 divisibility criterion follows.
 \end{proof}
 
-The recurrence also admits a full symmetric composition law.  This explains
-why the forced norm-triple relation at exponent $N$ cannot simply be
-descended through $N=d\ell$.
+The power-sum recurrence propagates relations from $d$ to $N=d\ell$.
 
 \begin{proposition}[cubic power-state composition saturation]
 \label{prop:c-composition}
@@ -3964,10 +3842,7 @@ Finally, for $H=1$ the recurrence gives
 $\mathcal T_1=1$ and $\mathcal T_7=Y^2+Y+1=G$.
 \end{proof}
 
-The first infinitesimal neighborhood of the selected factor is also exact.
-It does not contradict failure; instead it shows that any failure is
-transverse and recovers the unique Kummer preimage already forced by the
-projective equation.
+The first derivative determines the multiplicity of the selected factor under a hypothetical failure.
 
 \begin{proposition}[selected cubic first-jet transversality]
 \label{prop:c-first-jet}
@@ -4214,13 +4089,9 @@ represented by a coboundary; the zero cohomology class does not say whether
 its representing root $\rho$ equals one.
 \end{proof}
 
-Together, the partition and first-relation bounds strengthen the polynomial
-Singer sieve to an exponential-in-$\sqrt h$ exclusion and a sharp
-weight-$2h$ exclusion for the actual norm-one coordinate.  They remain
-subexponential and do not classify relations above the norm triple, so they
-do not force primitivity.
+\subsection{The index in the real cyclotomic field}
 
-There is an exact number-field factorization of the remaining index.  Put
+Put
 $L=\mathbb Q(\zeta_{3^{k+1}})^+$ and
 $K=\mathbb Q(\zeta_{3^k})^+$, reduce global units $E_F$ and circular units
 $C_F$ modulo the inert prime over two, and write
@@ -4238,128 +4109,18 @@ Then
 The first factor is a relative principal $2$-ray kernel; the second divides
 the relative real class-number quotient.  Even class number one would leave
 the principal-ray factor.  This is not a formal possibility only: analogous
-prime-conductor periods can have inert two and class number one while their
-finite circular-unit reduction has nontrivial defect
-\cite{hoechsmann1995}.  Arm $C$ is exactly the assertion that both factors
-in the displayed index formula vanish at every level.
+prime-conductor periods can have inert two, class number one and a nontrivial
+defect in their finite circular-unit image
+\cite{hoechsmann1995}. Arm $C$ requires the displayed index to equal one
+at every level.
 
-\section{The exceptional arm: corrected norm and Capelli}\label{sec:d}
+\section{The exceptional arm}\label{sec:d}
 
-Let $h=3^k$, $q=2^h$, $\zeta=\zeta_k$, and
-$\omega=\zeta^h\in\mathbb F_4$.
+\subsection{Testing the corrected norm}
 
-\begin{proposition}[first possible translate]\label{prop:d-lower}
-If $f(p)=2\cdot3^k$, then $m_p\geq4$.
-\end{proposition}
-
-\begin{proof}
-Such a prime divides $2^h+1$ but neither $3^{k+1}$ nor $2^h-1$.  The
-half-angle decomposition in Proposition~\ref{prop:c-half} shows that each of
-$\zeta,\zeta+1,\zeta+2,\zeta+3$ has order prime to $p$.  All four are
-$p$-th powers in their defining fields, so the excess definition gives the
-claim.
-\end{proof}
-
-The translate by four lies in a compositum with $\mathbb F_{16}$.  The
-nontrivial relative Frobenius over $\mathbb F_4$ exchanges the nimbers $4$
-and $5$, which are the roots of $Y^2+Y+\omega$.
-
-\begin{proposition}[corrected norm]\label{prop:d-norm}
-In $\mathbb F_{2^{4h}}/\mathbb F_{2^{2h}}$,
-\[
- \operatorname N(\zeta+4)
- = (\zeta+4)(\zeta+5)
- = \zeta^2+\zeta+\omega=A_k.
-\]
-Moreover,
-\[
- \mathbb F_2(\zeta+4)=\mathbb F_{2^{4h}}.
-\]
-\end{proposition}
-
-\begin{proof}
-One has $4+5=1$ and $4\cdot5=\omega$.  Expanding the product gives the
-formula.
-
-Put $v=\zeta+4$ and suppose $v^{2^j}=v$.  Then
-\[
- c:=\zeta^{2^j}+\zeta=4^{2^j}+4
-\]
-belongs both to $\mathbb F_{2^{2h}}$ and to $\mathbb F_{16}$.  Since $h$ is
-odd, their intersection is $\mathbb F_4$, so
-$c\in\{0,1,\omega,\omega^2\}$.  If $c\ne0$, the Frobenius conjugate
-$\zeta^{2^j}=\zeta+c$ would have order
-$3^{k+1}\operatorname{ord}(\gamma_k)>3^{k+1}$ by
-Proposition~\ref{prop:c-half}, whereas every Frobenius conjugate of $\zeta$
-has order exactly $3^{k+1}$.  Hence $c=0$.  It follows simultaneously that
-$2h\mid j$ and $4\mid j$.  Their least common multiple is $4h$, so the
-Frobenius orbit of $v$ has size $4h$, proving the generation assertion.
-\end{proof}
-
-Define
-\[
- R_k(Y)=\operatorname{Res}_X
- \left(X^{2h}+X^h+1,\;Y+X^h+X^2+X\right).
-\]
-
-\begin{theorem}[exact exceptional target]\label{thm:d-target}
-The polynomial $R_k$ is the irreducible degree-$2h$ minimal polynomial of
-$A_k$.  The prime divisors of
-$\Psi_k=\Phi_{2\cdot3^k}(2)/3$ are exactly the primes
-$\ell\ne3$ with $\operatorname{ord}_\ell(2)=2h$, with their full
-valuations.  The following are equivalent:
-\begin{enumerate}
-\item every row with $f(\ell)=2\cdot3^k$ has $m_\ell=4$;
-\item $\Psi_k\mid\operatorname{ord}(M_k)$;
-\item $A_k$ is not an $\ell$-th power in $\mathbb F_{2^{2h}}$ for every
-      prime $\ell\mid\Psi_k$;
-\item $R_k(X^\ell)$ is irreducible over $\mathbb F_2$ for every prime
-      $\ell\mid\Psi_k$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-The element $\zeta$ has minimal polynomial $X^{2h}+X^h+1$.  To justify the
-degree of $A_k$, suppose $A_k^{2^j}=A_k$, put
-$t\equiv2^j\pmod{3h}$, and write $u=\zeta^t$.  If $j$ is even, then
-$\omega^t=\omega$ and
-\[
- (u+\zeta)(u+\zeta+1)=0,
-\]
-so $u$ is either $\zeta$ or $\zeta+1$.  If $j$ is odd, then
-$\omega^t=\omega^2$ and
-\[
- (u+\zeta+\omega)(u+\zeta+\omega^2)=0,
-\]
-so $u$ is either $\zeta+\omega$ or $\zeta+\omega^2$.  The three translated
-possibilities are impossible: Proposition~\ref{prop:c-half} gives each the
-same order as $\zeta+1$, namely
-$3^{k+1}\operatorname{ord}(\gamma_k)>3^{k+1}$; here
-$\operatorname{ord}(\gamma_k)>1$ because
-$\mathbb F_2(\gamma_k)=\mathbb F_{2^h}$ and $h>1$.  On the other hand, $u$ is a
-$3^{k+1}$-st root of unity.  Hence $u=\zeta$, so
-$2^j\equiv1\pmod{3h}$.  Since the order of two modulo $3h=3^{k+1}$ is
-$2h$, the Frobenius orbit of $A_k$ has size $2h$.  Thus $A_k$ has degree
-$2h$ and the displayed resultant is its minimal polynomial.
-
-The cyclotomic divisor criterion applied to
-$\Phi_{2\cdot3^k}(2)$ gives the stated prime support after removing its
-single factor of three.  Proposition~\ref{prop:d-lower} and the corrected
-norm, now taken from the actual defining field of $\zeta+4$, give
-\[
- m_\ell=4
- \quad\Longleftrightarrow\quad
- A_k\notin(\mathbb F_{2^{2h}}^{\times})^\ell.
-\]
-Raising to $q-1$ is invertible on the current $\ell$-Kummer quotient, so
-this is equivalent to the full $\ell$-primary part occurring in
-$\operatorname{ord}(M_k)$.  Finally, $\mu_\ell$ lies in the defining field;
-Kummer theory and Capelli's lemma identify nonpower with irreducibility of
-$R_k(X^\ell)$.
-\end{proof}
-
-The exceptional Euler test also has a lossless sparse form parallel to the
-three-block criterion in the cubic arm.
+Write $h=3^k$, $q=2^h$, $\zeta=\zeta_k$ and $\omega=\zeta^h$.
+Theorem~\ref{thm:d-target} reduces excess four to full primary order of
+$M_k$ at each prime $\ell\mid\Psi_k$.
 
 \begin{proposition}[sparse exceptional block criterion]
 \label{prop:d-block}
@@ -4456,8 +4217,7 @@ is immediate, and every quotient $X^m-1$ with $m\mid h$ factors through
 $X^h-1$.
 \end{proof}
 
-There is a second, complementary compression which shortens the binary
-product by one third before testing this palindromicity.
+The relative Frobenius gives a shorter product for the palindromicity test.
 
 \begin{proposition}[one-third Frobenius compression]
 \label{prop:d-one-third}
@@ -4619,9 +4379,7 @@ $P\ne\varepsilon_k$, as required.  The only earlier level has
 $\Psi_1=1$ and no current prime.
 \end{proof}
 
-The normalized phase has a substantially simpler Kummer representative.  It
-also has an exact cubic ancestry law, although that law is provably blind to
-the newly born primary coordinate.
+\subsection{The Cayley coordinate and its norm fibres}
 
 \begin{proposition}[exceptional Cayley coboundary and norm boundary]
 \label{prop:d-cayley}
@@ -4733,18 +4491,12 @@ countermodel to norm-only induction, not a counterexample on the literal
 Conway-selected ancestry.
 \end{proof}
 
-The parity-twisted exponent reduction does not by itself settle composite
-$\Psi_k$.  After putting $U=\varepsilon_k^{-1}P$, it says exactly that
-$U^{\Psi_k}=1$ and that arm~$D$ asks for
-$U^{\Psi_k/\ell}\ne1$ for every current prime $\ell$.  Thus it isolates the
-prime-to-three current coordinate but does not prove that every one of its
-prime factors occurs in $\operatorname{ord}(U)$.  Here the normalization uses
-$\Psi_k\equiv1\pmod3$ and $r\equiv1\pmod3$, the latter already following from
-$r\equiv1\pmod {2h}$.
+Writing $U=\varepsilon_k^{-1}P$ normalizes the parity-twisted test to
+$U^{\Psi_k}=1$ and $U^{\Psi_k/\ell}\ne1$ at each current prime. Here
+$\Psi_k\equiv1\pmod3$ and $r\equiv1\pmod{2h}$. The order of $U$ at
+composite $\Psi_k$ can be bounded by the packing method of the ordinary arm.
 
-The ordinary-arm ratio packing has an exceptional analogue, provided the
-multiplier roots of unity and the degree of the marked root are balanced by
-an intermediate constant field.
+\subsection{Bounds from packing and constant-field extension}
 
 \begin{proposition}[intermediate-field exceptional packing sieve]
 \label{prop:d-packing}
@@ -4911,16 +4663,10 @@ sufficiently large $k$; enlarging the implicit constant absorbs the finitely
 many smaller levels.
 \end{proof}
 
-This packing theorem is a genuine composite-$\Psi_k$ range, not a universal
-proof: its lower bound is exponential in $\sqrt h$, whereas $\Psi_k$ is
-exponential in $h$.  Logarithmic or Hasse
-derivatives do not add an intrinsic constraint in this finite etale quotient:
-$\mathbb F_2[X]/(J_h)$ has no nonzero $\mathbb F_2$-derivations, while the
-formal polynomial derivative does not descend because
-$J_h'=X^{h-1}$ is a unit modulo $J_h$.  A derivative argument would therefore
-need genuinely new lift or multiplicity information.  Proposition~
-\ref{prop:d-one-third} and Proposition~\ref{prop:d-packing} therefore prove
-the prime-complement case and a large-factor range, not universal arm~$D$.
+Packing gives a bound exponential in $\sqrt h$, while $\Psi_k$ grows
+exponentially in $h$. A derivative test would require a lift:
+$\mathbb F_2[X]/(J_h)$ is finite etale, and $J_h'=X^{h-1}$ is a unit in
+this quotient, so the polynomial derivative does not descend.
 
 \begin{proposition}[effective exceptional bound]\label{prop:d-bound}
 Let $k\geq2$, $h=3^k$, and let $\ell\mid\Psi_k$ be prime.  If $t$ is the
@@ -4953,15 +4699,20 @@ nimbers below $4^t$.  The displayed polynomial estimate follows from the
 minimal choice of $t$.
 \end{proof}
 
-This bound is level-dependent and does not prove absolute boundedness or the
-value four.
+\subsection{The exceptional ray-class index}
 
-The exceptional coordinate also has an exact circular-ray factorization.
-In the real field generated by roots of orders $3^{k+1}$ and $5$, let
-$\mathfrak P$ be the prime selected by $\zeta\mapsto\zeta_k$ and the
-conductor-five coordinate $\mapsto\omega$.  Let $E_L$ and $C_L$ be the
-global and circular units and let a subscript $\ell$ denote the primary
-projection after reduction.  Then
+Fix $k\geq2$ and a prime $\ell\mid\Psi_k$, so that
+$\operatorname{ord}_{\ell}(2)=2h$. All primary projections in this
+paragraph are restricted to these exceptional row primes.
+Set $N=5\cdot3^{k+1}$ and $L=\mathbb Q(\xi_N)^+$ for a primitive
+$N$-th root $\xi_N$. Choose the reduction over two sending $\xi_N$ to
+$t=\zeta_k/4$, which has order $N$, and denote its restriction to $L$
+by $\mathfrak P$. The real circular unit
+$(1-\xi_N)(1-\xi_N^{-1})$ reduces to
+$t+t^{-1}=(\zeta_k+4)^2/(4\zeta_k)$. The denominator has order prime to
+$\ell$. Write $E_L,C_L$ for the global and circular units and
+$k_{\mathfrak P,\ell}$ for the $\ell$-primary part of the residue unit
+group. With bars denoting reduction and subscripts primary projection,
 \[
  \overline C_{L,\ell}
  =\langle A_{k,\ell}\rangle
@@ -4980,7 +4731,12 @@ principal ray kernel.  The marked conductor-five cyclotomic unit is globally
 not an $\ell$-th power; the height theorem of Amoroso--Dvornicich gives this
 directly \cite{amorosodvornicich2000}.  Global nonpower does not determine
 its Frobenius at the selected prime.  Arm $D$ is exactly the assertion that
-both factors in the displayed ray-class index vanish.
+both factors in the displayed ray-class index equal one.
+For a mixed row prime with $\operatorname{ord}_{\ell}(2)=4h$, the
+norm value $A_k$ and its quotient $M_k$ instead have trivial $\ell$-primary
+projection, since they lie in $\mathbb F_{2^{2h}}$. The full-conductor
+value $\zeta_k+4$ retains the mixed-row question; the displayed equality
+with $\overline C_{L,\ell}$ is not an assertion about that component.
 
 The current $C$ and $D$ coordinates are orthogonal.  If
 $q_0=2^{h/3}$ and $q=q_0^3$, their norm-one tori have orders
@@ -5028,13 +4784,9 @@ $\mu_3\subset K_{\mathfrak q}$, the polynomial splits completely there and
 $\mathfrak q$ splits completely in $K(\sqrt[3]{u})$.
 \end{proof}
 
-Thus nontriviality of the Kummer line, one-dimensionality of its dual, and
-even uniqueness of the prime above two are compatible with zero marked
-pairing.  In the four arms, perfect duality reduces the target to
-nonvanishing of the Conway-selected prime class; it does not prove that
-nonvanishing.
+The example exhibits a trivial marked Frobenius value on a nontrivial Kummer line.
 
-\section{Nim reciprocity saturation and marked holonomy}
+\section{Reciprocity and the marked Frobenius action}
 \label{sec:nim-reciprocity}
 
 The residue-symbol reductions suggest using reciprocity to evaluate the
@@ -5078,26 +4830,14 @@ third, conjugation by the translation $x\mapsto x+a$ changes $t$ to
 $t+(1-q)a$; taking $a=t/(q-1)$ makes this zero.
 \end{proof}
 
-Thus norm products, weighted Stickelberger words, and Gauss or Jacobi
-transforms either erase or re-encode one phase.  A class function on the
-single fixed-multiplier affine coset is blinder still: it forgets the
-translation coordinate in part~3.  None of these operations independently
-evaluates the selected phase.
+For $f(\ell)\nmid d$ the group $\mathbb F_{2^d}^\times$ has order
+prime to $\ell$. Every product of contributions from such strict
+ancestors has trivial $\ell$-Kummer class. At the other end, the next
+component has radicand $\alpha_\ell=[\kappa_{f(\ell)}+m_\ell]$.
+Its irreducibility certifies the winning translate only after that
+translate has been identified.
 
-Ordinary cross-arm multiplicative words face the same boundary.  If a strict
-ancestor lies in a field $\mathbb F_{2^d}$ with $f(\ell)\nmid d$, exactness
-of the residue degree gives
-$\ell\nmid2^d-1$; the $\ell$-power map is therefore an automorphism on that
-ancestor group and its $\ell$-Kummer image is trivial.  Thus every cross-arm
-word built from strict lower-level coordinates in such degrees separates its
-coprime-primary torsion.  Nor does the next $\ell$-component give an induction:
-its defining radicand is
-$\alpha_\ell=\kappa_{f(\ell)}+m_\ell$, so irreducibility proves only that the
-actual winning translate is a non-$\ell$-th power.  Using that fact to identify
-$m_\ell$ with the conjectural $0$, $1$, or $4$ would already assume the target.
-
-The intrinsic coordinate is a full Frobenius-orbit holonomy, not a one-step
-affine translation.  Let $\beta\in\mathbb F_{2^E}^\times$ be the selected
+To recover the full Frobenius action, let $\beta\in\mathbb F_{2^E}^\times$ be the selected
 element, put $s=\beta^{(2^E-1)/\ell}$, choose $\alpha^\ell=\beta$ in an
 algebraic closure, fix a primitive $\zeta\in\mu_\ell$, and let
 $\varphi(z)=z^2$.  Then
@@ -5159,24 +4899,10 @@ and the path holonomies satisfy
  U_n=\lambda T_n+b_n-2^n b_0.
 \]
 On a closed $E$-cycle the endpoint term telescopes, so $U=\lambda T$.
-Consequently an affine recursion from a strict ancestor with trivial
-$\ell$-holonomy cannot prove a nonzero current phase; a successful relation
-must contain a genuinely non-affine or independently nonzero closing source.
+An affine recursion from an ancestor of trivial $\ell$-holonomy can
+therefore give a nonzero phase only with an independent closing term.
 
-A successful nim-reciprocity proof must therefore retain and independently
-evaluate the marked holonomy $T$, equivalently $s$, along the literal Conway
-ancestry.  Constructing the holonomy from the selected phase is an exact
-reformulation, not yet its evaluation.
-
-\section{Boundedness and the remaining theorem}\label{sec:bounded}
-
-Lenstra asked whether the finite excesses are absolutely bounded
-\cite{lenstra1977}.  The disproof of Conjecture~\ref{conj:rule} does not
-answer that question, or even show that an excess lies outside $\{0,1,4\}$.
-Theorems~\ref{thm:five-tower-gap} and \ref{thm:cubic-palette-gap} give
-separate sufficient routes: a failed first translate at residue degree
-$4\cdot5^a$ or $3^k$, or a failed fourth translate at degree $2\cdot3^k$,
-has excess at least sixteen.  Existence of such a failure remains open.
+\section{Boundedness and open questions}\label{sec:bounded}
 
 For $a\geq0$, put $B_a=2^{2^a}$ and let $C_a=\mathbb F_{B_a}$, the
 finite nimbers below $B_a$.  For an odd prime $p$, put
@@ -5184,7 +4910,7 @@ $x_p=\kappa_{f(p)}=[\lambda_p+k_p]$ as above and
 $L_{p,a}=\mathbb F_2(x_p)C_a$.
 
 \begin{proposition}[finite-line criterion]\label{prop:bounded}
-For every $p$ and $a$,
+For every odd prime $p$ and every $a\geq0$,
 \[
  m_p<B_a-(k_p\bmod B_a)
  \quad\Longleftrightarrow\quad
@@ -5227,137 +4953,75 @@ $m_p$, choose $a$ with $B_a/2>\sup_p m_p$.  The exact threshold then
 guarantees a successful line for every $p$.
 \end{proof}
 
-No fixed finite affine line is known to work for every prime.  The remaining
-selected-order questions include the singleton-even Conway--Fermat equalities
-$\delta_n=F_n$ and assertions $O,C,D$ of Theorem~\ref{thm:arms}.  Their
-coordinates retain the literal Conway ancestry.  The false universal
-multicomponent assertion $Z$ must instead be replaced by a description of its
-failure set and of the first nonpower translate there.  The family in
-Theorem~\ref{thm:equal-norm-counterexample} determines neither those excess
-values nor the least counterexample prime.
+Three questions remain.
+\begin{itemize}
+\item At a fixed synchronized degree $E_t$, determine the first nonpower
+for each row prime. Theorem~\ref{thm:equal-norm-two-factors} gives support
+in both coprime factors after every nonzero common-base translation.
+\item Across all degrees, decide the singleton-even, ordinary, cubic and
+exceptional order tests, and characterize the multicomponent rows with
+positive excess. Any positive excess in the mixed families of
+Theorem~\ref{thm:mixed-cubic-gap}, or a failed predicted translate in
+Theorems~\ref{thm:five-tower-gap} and~\ref{thm:cubic-palette-gap}, would
+give an excess outside $\{0,1,4\}$.
+\item For absolute boundedness, exhibit one $a$ for which
+Proposition~\ref{prop:bounded} works at every prime, or show that each
+finite line misses some prime. Neither an excess outside $\{0,1,4\}$ nor
+an unbounded sequence has been established.
+\end{itemize}
 
-\section{Authority and verification}\label{sec:verification}
+\section{Proofs, formalization and finite evidence}\label{sec:verification}
 
-The claims in this paper have six distinct sources.  Table~\ref{tab:status}
-is part of the theorem statement: in particular, a finite calculation or a
-Lean definition of a target is never used as evidence for a universal claim.
+The disproof uses the Conway--Lenstra component formulas and standard
+finite-field theory. The seed calculation, selected components, subfield
+factorization and primitive-prime argument together prove
+Corollary~\ref{cor:rule-false}. Table~\ref{tab:status} records the scope of
+the supporting calculations.
 
 \begin{table}[ht]
 \centering
 \small
-\begin{tabular}{p{0.19\textwidth}p{0.72\textwidth}}
+\begin{tabular}{p{0.21\textwidth}p{0.69\textwidth}}
 \hline
-Status & Content \\
+Evidence & Scope \\
 \hline
-Cited input & Conway--Lenstra tower and component formulas, standard finite-field and
-Capelli theory, and the cited cyclotomic, class-field, function-field, and
-order results.  These are not reproved in Lean. \\
-Proved here & The disproof and infinite synchronized
-zero-arm counterexample family; nonzero-translate primitive support in both coprime factors; the three- and five-power and mixed cubic excess gaps;
-primitive support throughout mixed finite blocks; unconditional nonreciprocity of literal bottom polynomials away from three; the four-arm equivalence; the exact selected coordinates and
-order criteria; the primitive-support, packet-degree, Wiedemann-sibling,
-supersingular, Singer
-and selected norm-one ratio-packing and partition and single-section first-relation bounds,
-corrected-norm, ordinary section, reciprocal-doubling, and unconditional
-intermediate-field Kummer-ratio selected-order bounds,
-exceptional palindromicity, one-third compression, intermediate-field packing,
-prime-complement exceptional case, ray-index, boundedness, and
-reciprocity-saturation results stated above. \\
-Ordinary kernel-checked Lean & Algebra without native evaluation: the
-equal-half-norm identity, norm synchronization and power transfer, odd-binomial translation
-separation, bounded cubic and quartic exponent collisions, synchronization and primitive-prime existence, the five-power character-orbit lemmas,
-the fifth-root translate product and cubic character transfer,
-the mixed cubic Artin--Schreier identities, affine action and orbit minima,
-the algebraic Kummer interface, full-primary
-power tests, selected cubic and
-exceptional identities, low-degree minimal-polynomial collision and
-normalized rational-packing injection and the cubic factor-of-three
-order bridge, cubical
-reductions, packet and Fibonacci identities, and marked-holonomy calculus.
-These proofs may still use Lean's standard
-logical dependencies \texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound}. \\
-Native evaluation & Named finite arithmetic propositions proved
-with \texttt{native\_decide}.  Lean's axiom report records the generated
-\texttt{\_native.native\_decide.ax\_1\_1} for these declarations, so they
-are exact replayable finite calculations, not ordinary kernel reductions. \\
-External evidence & Source-backed rows, Python certificates, and
-explicit countermodels to overstrong intermediate lemmas.  These establish
-only their stated finite instances. \\
-Open & Assertions $O,C,D$, the singleton-even Conway--Fermat question,
-exact excesses in the counterexample family, the range-only assertion
-$m_p\in\{0,1,4\}$, and absolute boundedness of $m_p$. \\
+Lean kernel proofs & Seed expansions and minor reductions, equal half-norms,
+degree separation, prime existence, translate-support collisions and
+character-orbit identities. For the four arms, Lean checks the stated
+power and norm identities, polynomial and packing lemmas, and holonomy
+calculus. \\
+Finite evaluation & Named \texttt{native\_decide} certificates use
+generated native-evaluation axioms. Source-backed tables, external
+finite-field certificates and generic-field countermodels concern their
+specified instances. \\
+Paper proofs & Literal Conway specialization and finite-field synthesis
+of the disproof, the translate-support and gap theorems, the four-arm and
+finite-line equivalences, and the order bounds with the specializations
+given in their proofs. \\
 \hline
 \end{tabular}
-\caption{Claim authority for the finite-excess paper.}
-\label{tab:status}
+\caption{Scope of the proofs and checks.}\label{tab:status}
 \end{table}
 
-The Lean~4 \cite{demouraullrich2021} development is exposed by the import-only
-entry point
-\texttt{Ogdoad.Papers.}\allowbreak\texttt{Excess} and uses Mathlib
-\cite{mathlib2020}.  Its certificate namespaces share the single evaluator
-\texttt{Ogdoad.Certificate.}\allowbreak\texttt{BinaryPolynomial}; the
-moduli, field elements, and propositions remain local to the certificate they
-identify.  The identifier \texttt{DPrimeTarget}, like the analogous selected
-targets, merely defines an open proposition.  It is neither an axiom nor a
-theorem.  The formalization checks algebraic ingredients of the reductions and
-disproof.  It does not formalize Conway's ordinal field or the complete
-finite-field and component-selection synthesis; the disproof in
-Section~\ref{sec:counterexample} is a paper theorem with kernel-checked
-components, not one end-to-end Lean theorem.
+The formal entry point \texttt{Ogdoad.Papers.Excess} uses Lean~4
+\cite{demouraullrich2021} and Mathlib \cite{mathlib2020}.
+The kernel proofs may use \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. Definitions such as \texttt{DPrimeTarget} state the
+open propositions. The formal project does not construct Conway's ordinal
+field; its README maps the individual theorems and native certificates.
 
-The maintained finite record is as follows.
-\begin{itemize}
-\item The $126$ values for odd primes $3\leq p\leq709$ are source-backed by
-      OEIS A380496 \cite{oeisA380496}; they are data, not an induction.
-\item The rows $m_{359}=m_{719}=m_{727}=1$ have separate exact local
-      finite-field certificates.
-\item In the cubic arm, $C_1,C_2,C_3$ have exact order proofs and
-      $C_4,C_5$ have complete finite certificates; $C_6$ retains a
-      source-assisted factorization boundary.
-\item In the exceptional arm, $D'_2,D'_3$ follow analytically and
-      $D'_4,D'_5$ have complete finite certificates; $D'_6$ retains a
-      source-assisted primality boundary.
-\item Two-block tensor arguments prove the multicomponent zero arm at
-      $h=12,15,24,36,40$.  They are theorem-level finite cases, not a
-      universal generation theorem.
-\end{itemize}
-
-An explicit countermodel in a non-Conway field can refute a proposed proof
-from trace, norm, conductor, or factor shape.  It is not a counterexample to
-the $0/1/4$ rule unless it occurs on the literal recursively selected Conway
-ancestry.
+OEIS A380496 supplies the $126$ odd-prime rows through $709$
+\cite{oeisA380496}. Separate local certificates give
+$m_{359}=m_{719}=m_{727}=1$. Two-block tensor arguments prove the zero
+prediction at $h=12,15,24,36,40$. For the cubic and exceptional tests,
+$C_1,C_2,C_3$ have exact order proofs and $D'_2,D'_3$ follow
+analytically. The levels $C_4,C_5,D'_4,D'_5$ have finite certificates. At level six the
+factorization for $C_6$ and the primality input for $D'_6$ are
+source-assisted.
 
 \paragraph{Acknowledgment.}
 Claude Opus 5.5 independently reviewed the synchronized-tower disproof and
 checked its Conway inputs against Lenstra's original paper.
-
-\section{Conclusion}
-
-The proposed piecewise $0/1/4$ rule is false.  Two actual Conway towers share
-the radicand $\kappa_9+4$; compatible high levels have equal quadratic norms,
-and their selected sum loses every primitive multiplicative-order factor.
-The sum still generates its full field, so the construction respects the
-literal component selector.  This produces infinitely many failed zero-arm
-rows without searching for or factoring any counterexample prime.
-
-Every nonzero common-base translate recovers primitive support in both
-coprime factors of the half-field torus order.  The total cancellation at
-zero is therefore isolated on this affine line.  The remaining question is
-the full primary order at each individual row prime, which aggregate
-nonvanishing does not determine.
-
-The ordinary, cubic, exceptional, and singleton-even questions remain open.
-So do the exact excesses in the new family, the assertion that all excesses
-belong to $\{0,1,4\}$, and Lenstra's absolute boundedness question.  The
-mixed rows of residue degree $4\cdot3^k$ or $8\cdot3^k$ give further
-targets: any positive excess there violates the range-only assertion,
-although every candidate in the initial finite block has nonzero primitive
-support. No individual prime defect in those families is established.
-The
-four-arm reduction and the remaining arithmetic bounds describe those
-separate questions; they do not restore the disproved multicomponent rule.
 
 \bibliographystyle{plain}
 \bibliography{excess}

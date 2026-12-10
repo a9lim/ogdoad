@@ -132,36 +132,18 @@ The Weyl suites are organized by layer:
 
 ## Lean boundary
 
-The standalone `formal/` project contains no `sorry`, `admit`, or custom
-`axiom`. `Excess.lean` and five FIFO route-limit modules prove named finite
-propositions with `native_decide`; those declarations additionally depend on
-Lean's generated native-decision axiom. Lean proves named finite constructions
-and algebraic reductions. The excess disproof has kernel-checked equal-norm,
-translation-rigidity, norm-synchronization, and primitive-prime components; its
-finite-field and literal Conway synthesis is a paper theorem. Lean does not
-prove `FifoLinkingTheorem` or any theorem merely by defining its proposition. The
-theorem map is [`../formal/README.md`](../formal/README.md).
+The [theorem map](../formal/README.md) identifies the declarations behind
+each paper, their hypotheses and the remaining paper-level steps. In the
+three open problems, Lean checks FIFO public-policy duality and the local
+strategy reductions, algebraic ingredients of the nim-excess disproof and
+gaps, and misère transition-table and heap-record theorems. The arbitrary
+FIFO strategy, exact excess range and unrestricted octal synthesis remain
+open. The Grundy prefix presentations are paper proofs.
 
-The nonzero-translate support theorems additionally use kernel-checked cubic
-and quartic exponent collision and coefficient-proportionality lemmas. Their finite-field
-tensor and rational-function arguments remain paper-level, and aggregate
-primitive support is distinct from a full primary order test at each prime.
-The five-power excess gap uses kernel-checked transformation and
-eigencharacter identities; its cycle count and literal finite-field
-specialization remain paper-level.
-The cubic gaps additionally use the checked fifth-root product and
-odd-order character transfer. Their Frobenius orbits and literal
-finite-field specialization remain paper-level.
-The mixed cubic gaps use checked finite Artin--Schreier power identities,
-binary affine action, four orbit minima, and first-failure transfer. The
-finite orbit proofs use ordinary kernel `decide`. Their literal component selection, Frobenius
-specialization, and ordinal-tail interpretation remain paper-level, as does
-the subfield-quotient proof of nonzero primitive support throughout the
-initial finite block. These results establish no positive excess in a mixed
-cubic row.
-The nonreciprocity of literal bottom polynomials away from three uses the
-checked Frobenius expansion and coprime-factor degree sum; the coefficient
-separation and ordinal-minimum argument remain paper-level.
+The project contains no `sorry`, `admit` or custom `axiom`. Named finite
+certificates in `Excess` and five FIFO modules use `native_decide`, which
+adds a generated native-decision axiom for those declarations. The mixed
+cubic orbit calculations use ordinary kernel `decide`.
 
 ## Maintained experiments
 
@@ -197,7 +179,7 @@ Each script supports only the claims in its module docstring.
     engine and Peeters' records.
   - Also included: their row results past 727, Peeters' records as data, and
     parked design, review and random-model notes.
-  - Rows are finite data; the notes' theorems are not yet in the paper.
+  - The [experiment guide](../experiments/excess_search/README.md) identifies the finite row sets, the model assumptions, and the correspondence with the paper.
 - `certificates/`: versioned binary payloads for the certificate verifiers,
   documented in its README.
 
