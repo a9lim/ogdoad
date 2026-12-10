@@ -634,24 +634,47 @@ constancy and proving the theorem.
 
 \begin{corollary}[a first-translate or Wieferich alternative]
 \label{cor:equal-norm-first-translate}
-At every synchronized degree $E$, either some prime $p$ with
-$\operatorname{ord}_p(2)=E$ has $m_p=1$, or there is a prime of that
-residue degree satisfying $p^2\mid2^{p-1}-1$.
+At a synchronized degree $E$, put $L=\mathbb F_{2^E}$ and let $d$ be the
+order of the class $(\kappa_E+1)H_E$ in $L^\times/H_E$.  Then $d>1$, and
+every prime divisor of $d$ has residue degree $E$.  Either some prime
+$p\mid d$ has $m_p=1$, or
+\[
+ d\ \Bigm|\ \frac{2^E-1}{\operatorname{rad}(2^E-1)},
+\]
+where $\operatorname{rad}(n)$ is the product of the distinct primes
+dividing $n$.  In the second case every prime $p\mid d$ satisfies
+$p^2\mid2^{p-1}-1$.
 \end{corollary}
 
 \begin{proof}
-Apply the theorem to $c=1$.  The nonidentity class
-$(\kappa_E+1)H_E$ has order divisible by some prime $p$ of residue
-degree $E$, by Lemma~\ref{lem:equal-norm-primitive} and the index
-$[L^\times:H_E]=\Phi_E(2)$.  The finite tail of $\kappa_E$ is zero,
-so its ordinal first translate is its nim sum with $1$.
-This translate has degree $E$, since every proper-subfield unit lies in
-$H_E$.
-If $m_p\ne1$, the already-proved $m_p>0$ means that this first translate
-is still a $p$-th power.  Its positive $p$-primary order is then strictly
-smaller than that of $L^\times$, forcing $p^2\mid2^E-1$.
-Since $E\mid p-1$, this implies $p^2\mid2^{p-1}-1$.
+Theorem~\ref{thm:equal-norm-translates} with $c=1$ gives $d>1$.  The group
+$H_E$ has order $\operatorname{lcm}_q(2^{E/q}-1)$ over the primes
+$q\mid E$, and comparing valuations prime by prime gives the index
+$[L^\times:H_E]=\Phi_E(2)$.  Thus $d\mid\Phi_E(2)$, and
+Lemma~\ref{lem:equal-norm-primitive} gives every prime divisor of $d$
+residue degree $E$.  The finite tail of $\kappa_E$ is zero, so its ordinal
+first translate is its nim sum with $1$.  This translate generates the
+same field $L$ as $\kappa_E$.
+
+Let $p\mid d$ and put $e=v_p(2^E-1)$.  If $m_p\ne1$, the already-proved
+$m_p>0$ means that $\kappa_E+1$ is still a $p$-th power in $L$, so the
+$p$-part of its order divides $p^{e-1}$.  The order of a class divides the
+order of the element, whence $v_p(d)\leq e-1$.  If no prime divisor of $d$
+has excess one, this holds at each of them and
+\[
+ d\ \Bigm|\ \prod_{p\mid d}p^{\,v_p(2^E-1)-1}
+  \ \Bigm|\ \frac{2^E-1}{\operatorname{rad}(2^E-1)}.
+\]
+Then $1\leq v_p(d)\leq e-1$ gives $p^2\mid2^E-1$, and $E\mid p-1$ gives
+$p^2\mid2^{p-1}-1$.
 \end{proof}
+
+The quotient $(2^E-1)/\operatorname{rad}(2^E-1)$ is carried by the
+repeated prime factors of $2^E-1$.  Under the $abc$ conjecture, applied to
+$1+(2^E-1)=2^E$, it is $2^{o(E)}$; compare \cite{silverman1988}.  The
+second case would then confine the first-translate class to subexponential
+order, whereas the index $\Phi_E(2)$ is exponential in $E$.
+Theorem~\ref{thm:equal-norm-translates} proves only $d>1$.
 
 \begin{theorem}[primitive support in both coprime factors]
 \label{thm:equal-norm-two-factors}

@@ -72,8 +72,11 @@ half-norms put the selected sum in the product of proper-subfield unit
 groups, even though it generates the full field. Nonzero translates by the
 common base field recover primitive support in both coprime factors studied
 in the paper. The first translate with full primary order at a given row
-prime remains unknown. At each synchronized degree, either some row has
-excess one or a base-2 Wieferich prime has that residue degree.
+prime remains unknown. At each synchronized degree $E$, either some row has
+excess one, or the order of the first translate's class modulo
+proper-subfield units divides $(2^E-1)/\operatorname{rad}(2^E-1)$. Every
+prime dividing that order is then a base-2 Wieferich prime of residue
+degree $E$, and under $abc$ the order would be $2^{o(E)}$.
 
 The other cases reduce to order tests on particular elements. Write
 $F_{r,a}=\mathbb F_{2^{r^a b_r}}$, where $b_r$ is the degree of the radicand
