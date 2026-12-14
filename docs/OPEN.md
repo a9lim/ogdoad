@@ -76,7 +76,10 @@ prime remains unknown. At each synchronized degree $E$, either some row has
 excess one, or the order of the first translate's class modulo
 proper-subfield units divides $(2^E-1)/\operatorname{rad}(2^E-1)$. Every
 prime dividing that order is then a base-2 Wieferich prime of residue
-degree $E$, and under $abc$ the order would be $2^{o(E)}$.
+degree $E$, and the order is $2^{o(E)}$ by the $abc$ inequality, whose
+explicit form has a kernel-checked Lean proof. A lower bound $2^{\eta E+1}$
+on that order for one fixed $\eta$ would give rows of excess one at every
+large synchronized degree.
 
 The other cases reduce to order tests on particular elements. Write
 $F_{r,a}=\mathbb F_{2^{r^a b_r}}$, where $b_r$ is the degree of the radicand

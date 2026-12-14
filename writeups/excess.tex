@@ -670,11 +670,21 @@ $p^2\mid2^{p-1}-1$.
 \end{proof}
 
 The quotient $(2^E-1)/\operatorname{rad}(2^E-1)$ is carried by the
-repeated prime factors of $2^E-1$.  Under the $abc$ conjecture, applied to
-$1+(2^E-1)=2^E$, it is $2^{o(E)}$; compare \cite{silverman1988}.  The
-second case would then confine the first-translate class to subexponential
+repeated prime factors of $2^E-1$.  The $abc$ inequality, applied to
+$1+(2^E-1)=2^E$, makes it $2^{o(E)}$; compare \cite{silverman1988}.  An
+explicit form of that inequality has a kernel-checked Lean proof
+\cite{openaiabc2026,sutherlandabc2026}: for $0<\eta<1/2$ one has
+$\operatorname{rad}(abc)>c^{1-\eta}$ once $\log c$ exceeds a threshold that
+is a tower of exponentials in $1/\eta$.  Granting it, every sufficiently
+large synchronized degree satisfies
+\[
+ \frac{2^E-1}{\operatorname{rad}(2^E-1)}<2^{\eta E+1},
+\]
+so the second case confines the first-translate class to subexponential
 order, whereas the index $\Phi_E(2)$ is exponential in $E$.
-Theorem~\ref{thm:equal-norm-translates} proves only $d>1$.
+Theorem~\ref{thm:equal-norm-translates} proves only $d>1$.  A lower bound
+$d\geq2^{\eta E+1}$ for one fixed $\eta$ would therefore give rows of
+excess one at every large synchronized degree.
 
 \begin{theorem}[primitive support in both coprime factors]
 \label{thm:equal-norm-two-factors}
