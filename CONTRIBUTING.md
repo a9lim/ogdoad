@@ -7,8 +7,7 @@ independent oracle, not on a "looks right" basis.
 ## Read the working notes first
 
 [`AGENTS.md`](AGENTS.md) is the map of the five public pillars (`scalar/`,
-`clifford/`, `forms/`, `games/`, `weyl/`), the PyO3 bindings, the `grundy/`
-language, and the Lean project. Each pillar has a short local `AGENTS.md`
+`clifford/`, `forms/`, `games/`, `weyl/`), the `grundy/` language, and the Lean project. Each pillar has a short local `AGENTS.md`
 with its module map and invariants. Read [`docs/OPEN.md`](docs/OPEN.md)
 before changing a research claim or an open-problem probe.
 
@@ -17,9 +16,8 @@ before changing a research claim or an open-problem probe.
 The full list lives in `AGENTS.md` and the pillar notes; these are the ones a
 first contribution most often trips over.
 
-- **The math core is pure Rust and generic over `Scalar`.** PyO3 lives behind
-  the `python` feature: never `use pyo3` outside `src/py/`, never make it a
-  default dependency. That is what keeps `cargo test` from linking libpython.
+- **The library is pure Rust and generic over `Scalar`,** with no runtime
+  dependencies.
 - **A metric keeps `q`, `b`, and the optional `a` distinct.** In
   characteristic two the polar form `b` is alternating while `q[i]` can be
   nonzero; collapsing them makes every characteristic-two algebra the wrong
@@ -49,18 +47,10 @@ cargo clippy -p ogdoad --all-targets -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps -p ogdoad
 ```
 
-Changes to `grundy/`, `src/py/` (or a core API it calls), Lean, or a paper
-have their own gates in [`docs/VERIFY.md`](docs/VERIFY.md). `cargo test` does
-**not** compile the `python` feature, so binding changes always need the
-Python gate. After touching `clifford/`, `scalar/big/surreal/`, or their
-bindings, also rebuild the extension and run the Python tour, which checks
-canonical displays such as `e0∧e1`, `*n`, and CNF:
-
-```sh
-python -m maturin build --profile dev -i python
-python -m pip install --force-reinstall --no-deps target/wheels/ogdoad-*.whl
-python demo.py
-```
+Changes to `grundy/`, Lean, or a paper have their own gates in
+[`docs/VERIFY.md`](docs/VERIFY.md). `cargo run --example tour` prints the
+canonical displays, such as `e0∧e1`, `*n`, and CNF; read it after touching
+rendering.
 
 ## Claim levels
 
@@ -71,11 +61,11 @@ open label.
 
 ## Releasing
 
-The version in `Cargo.toml` is the single source of truth; `pyproject.toml`
-and the maturin build inherit it. A push to `main` whose version has no tag
-yet runs the release workflow: it publishes to crates.io and PyPI through
-OIDC trusted publishing, then tags `vX.Y.Z` and cuts a GitHub release. Each
-target is probed independently, so a partially failed run resumes cleanly.
+The version in `Cargo.toml` is the single source of truth. A push to `main`
+whose version has no tag yet runs the release workflow: it publishes to
+crates.io through OIDC trusted publishing, then tags `vX.Y.Z` and cuts a GitHub
+release. Each step is probed independently, so a partially failed run resumes
+cleanly.
 The unpublished `grundy/` workspace member (`publish = false`) is outside the
 pipeline.
 

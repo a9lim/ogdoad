@@ -77,8 +77,7 @@ convention):
 - `Record` for static catalogue entries;
 - `Signature` and `Isotropy` for those literal structures.
 
-Public reports implement canonical `Display`, and Python `repr` delegates to
-it. Preserve honesty markers such as radical anisotropy,
+Public reports implement canonical `Display`. Preserve honesty markers such as radical anisotropy,
 complement-dependent characteristic-two data, `mass_closed`, and bounded
 searches that return `None`.
 

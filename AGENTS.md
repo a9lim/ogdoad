@@ -17,7 +17,6 @@ Before changing a subsystem, read its local instructions:
 | integral forms and lattices | `src/forms/integral/AGENTS.md` |
 | games | `src/games/AGENTS.md` |
 | Weyl algebras | `src/weyl/AGENTS.md` |
-| Python bindings | `src/py/AGENTS.md` |
 | shared linear algebra | `src/linalg/AGENTS.md` |
 | ruleset language | `grundy/docs/spec.md` and `grundy/docs/implementation.md` |
 | Lean | `formal/README.md` |
@@ -28,7 +27,7 @@ changelogs.
 
 ## Architecture
 
-Ogdoad is a pure-Rust math core with optional PyO3 bindings. The five public
+Ogdoad is a pure-Rust math library with no dependencies. The five public
 pillars are `scalar`, `clifford`, `forms`, `games`, and `weyl`; `linalg` is
 crate-private. Their public modules re-export children shallowly.
 
@@ -42,8 +41,6 @@ crate-private. Their public modules re-export children shallowly.
   forms; it shares scalar and symplectic-form infrastructure without reusing
   the finite Clifford blade representation, which it consumes only in the
   characteristic-two central-fibre bridge.
-- `py/` monomorphizes selected Rust backends; PyO3 is never part of the default
-  build.
 - `grundy/` is an unpublished workspace crate depending only on Ogdoad's public
   API.
 - `formal/` is a separately pinned Lean project. It proves named components
@@ -69,9 +66,7 @@ crate-private. Their public modules re-export children shallowly.
    silent defaults.
 5. **Fixed-width mathematical payloads are `u128`/`i128`.** `usize` is for
    dimensions, indices, in-memory counts, and ABI hooks.
-6. **Per-backend Python types do not mix.** Do not add a runtime-tagged
-   any-scalar escape hatch.
-7. **Weyl PBW exponents are not Clifford blades.** Weyl algebras are
+6. **Weyl PBW exponents are not Clifford blades.** Weyl algebras are
    infinite-dimensional and use checked `u128` multidegrees. Positive-
    characteristic centers and non-faithful polynomial actions remain explicit.
 
@@ -80,7 +75,7 @@ crate-private. Their public modules re-export children shallowly.
 Use four levels:
 
 - **standard/cited:** an external theorem with an academic citation;
-- **implemented and tested:** a property exercised by Rust/Python tests or an
+- **implemented and tested:** a property exercised by tests or an
   exact certificate;
 - **proved here:** a paper theorem, with the Lean boundary stated separately;
 - **open:** an explicit conjecture or constructive/classification problem in
@@ -110,8 +105,7 @@ measurement are engineering work in `docs/ROADMAP.md`.
 ## Code conventions
 
 - Rust 2021; AGPL-3.0-or-later.
-- Keep the generic core dependency-light and pure Rust. `pyo3` may appear only
-  under `src/py/` and behind the `python` feature.
+- Keep the library pure Rust and free of runtime dependencies.
 - Prefer the existing trait layer (`Scalar`, exactness markers, `Valued`,
   `ResidueField`, `FieldExtension`) to backend-specific branches.
 - Concrete scalar operators are convenience APIs; generic engine code uses
@@ -146,15 +140,6 @@ Additional gates:
   cargo test -p grundy
   cargo clippy -p grundy --all-targets -- -D warnings
   RUSTDOCFLAGS="-D warnings" cargo doc --no-deps -p grundy
-  ```
-
-- after changing `src/py/` or a core API it calls:
-
-  ```sh
-  cargo check -p ogdoad --features python
-  cargo clippy -p ogdoad --features python --all-targets -- -D warnings
-  python scripts/generate_stubs.py --check
-  python -m unittest discover -s tests/python
   ```
 
 - after changing Lean or a load-bearing proof claim:

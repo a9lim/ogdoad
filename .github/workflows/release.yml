@@ -14,16 +14,15 @@ permissions:
   contents: read
 
 jobs:
-  # The gate. Cargo.toml is the version source of truth; pyproject and maturin
-  # inherit it. Each publish target is probed independently so a partial-failure
-  # run can resume without republishing a completed sibling artifact.
+  # The gate. Cargo.toml is the version source of truth. The crate and the
+  # GitHub release are probed independently, so a partial-failure run can resume
+  # without republishing the crate.
   guard:
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.v.outputs.version }}
       should_release: ${{ steps.state.outputs.should_release }}
       crates_published: ${{ steps.state.outputs.crates_published }}
-      pypi_published: ${{ steps.state.outputs.pypi_published }}
       released: ${{ steps.state.outputs.released }}
     steps:
       - uses: actions/checkout@v7
@@ -46,18 +45,12 @@ jobs:
           else
             echo "should_release=true" >> "$GITHUB_OUTPUT"
           fi
-          # crates.io / PyPI / GH release each checked independently for resume.
+          # crates.io and the GH release are checked independently for resume.
           crates_code="$(curl -s -o /dev/null -w '%{http_code}' -A 'ogdoad-release-ci' "https://crates.io/api/v1/crates/ogdoad/$VERSION")"
           if [ "$crates_code" = "200" ]; then
             echo "crates_published=true" >> "$GITHUB_OUTPUT"
           else
             echo "crates_published=false" >> "$GITHUB_OUTPUT"
-          fi
-          pypi_code="$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/ogdoad/$VERSION/json")"
-          if [ "$pypi_code" = "200" ]; then
-            echo "pypi_published=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "pypi_published=false" >> "$GITHUB_OUTPUT"
           fi
           if gh release view "v$VERSION" >/dev/null 2>&1; then
             echo "released=true" >> "$GITHUB_OUTPUT"
@@ -67,8 +60,8 @@ jobs:
 
   # crates.io via trusted publishing: rust-lang/crates-io-auth-action exchanges
   # the workflow's OIDC identity for a short-lived registry token, so there is no
-  # CARGO_REGISTRY_TOKEN secret to manage. cargo publish verifies a default-
-  # feature (pure-Rust, no PyO3) build before upload.
+  # CARGO_REGISTRY_TOKEN secret to manage. cargo publish verifies a build of the
+  # packaged crate before upload.
   crates-io:
     needs: guard
     if: needs.guard.outputs.should_release == 'true' && needs.guard.outputs.crates_published == 'false'
@@ -89,88 +82,12 @@ jobs:
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
 
-  # Cross-platform abi3 wheels. abi3-py39 means one wheel per platform covers
-  # every CPython >= 3.9, so there is no Python-version axis — just the platform
-  # axis. Mainstream targets only (glibc + musl x86_64/aarch64, win x64, macOS
-  # intel + arm); the exotic Linux arches maturin can emit (x86, armv7, s390x,
-  # ppc64le) are intentionally omitted to keep releases fast and non-flaky.
-  wheels:
-    needs: guard
-    if: needs.guard.outputs.should_release == 'true' && needs.guard.outputs.pypi_published == 'false'
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { runner: ubuntu-latest, target: x86_64, manylinux: auto }
-          - { runner: ubuntu-latest, target: aarch64, manylinux: auto }
-          - { runner: ubuntu-latest, target: x86_64, manylinux: musllinux_1_2 }
-          - { runner: ubuntu-latest, target: aarch64, manylinux: musllinux_1_2 }
-          - { runner: windows-latest, target: x64, manylinux: auto }
-          - { runner: macos-15-intel, target: x86_64, manylinux: auto }
-          - { runner: macos-latest, target: aarch64, manylinux: auto }
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.9"
-      - name: Build the abi3 wheel
-        uses: PyO3/maturin-action@v1
-        with:
-          target: ${{ matrix.target }}
-          args: --release --out dist
-          manylinux: ${{ matrix.manylinux }}
-          sccache: true
-      - uses: actions/upload-artifact@v7
-        with:
-          name: dist-${{ matrix.runner }}-${{ matrix.target }}-${{ matrix.manylinux }}
-          path: dist
-
-  sdist:
-    needs: guard
-    if: needs.guard.outputs.should_release == 'true' && needs.guard.outputs.pypi_published == 'false'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: Build the sdist
-        uses: PyO3/maturin-action@v1
-        with:
-          command: sdist
-          args: --out dist
-      - uses: actions/upload-artifact@v7
-        with:
-          name: dist-sdist
-          path: dist
-
-  # PyPI via trusted publishing (OIDC) — no API token. Gathers every wheel +
-  # the sdist into one dist/ and uploads them as a set; if any wheel target
-  # failed the default success-gate on `needs` blocks a partial upload.
-  pypi:
-    needs: [guard, wheels, sdist]
-    if: needs.guard.outputs.should_release == 'true' && needs.guard.outputs.pypi_published == 'false'
-    runs-on: ubuntu-latest
-    environment: pypi
-    permissions:
-      id-token: write
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: dist-*
-          merge-multiple: true
-          path: dist
-      - name: Publish to PyPI (trusted publishing / OIDC)
-        uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          packages-dir: dist
-
   # Tag + GitHub release with auto-generated notes. `!cancelled() && !failure()`
-  # lifts the implicit success-gate so this still runs when crates-io / pypi were
-  # SKIPPED (already published on a prior attempt) — but not when either FAILED.
-  # No artifacts are attached here: the wheels live on PyPI, the crate on
-  # crates.io, so this job stays decoupled from the wheel build and can finish a
-  # resume on its own.
+  # lifts the implicit success-gate so this still runs when crates-io was SKIPPED
+  # (already published on a prior attempt) — but not when it FAILED. No artifacts
+  # are attached: the crate lives on crates.io.
   github-release:
-    needs: [guard, crates-io, pypi]
+    needs: [guard, crates-io]
     if: ${{ !cancelled() && !failure() && needs.guard.outputs.should_release == 'true' && needs.guard.outputs.released == 'false' }}
     runs-on: ubuntu-latest
     permissions:

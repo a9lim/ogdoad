@@ -13,15 +13,14 @@ description = "Clifford and Weyl algebras, quadratic forms, and games over exact
 license = "AGPL-3.0-or-later"
 authors = ["a9lim <mx@a9l.im>"]
 repository = "https://github.com/a9lim/ogdoad"
-homepage = "https://github.com/a9lim/ogdoad"
 documentation = "https://docs.rs/ogdoad"
 readme = "README.md"
 keywords = ["clifford-algebra", "weyl-algebra", "surreal-numbers", "quadratic-forms", "game-theory"]
 categories = ["mathematics", "science"]
 # Keep the published crate to its compilable Rust surface, public examples and
 # tests, package metadata, and the instruction files colocated with the source.
-# Research experiments, Lean developments, papers, project infrastructure, and
-# Python-distribution inputs remain in the repository but outside the `.crate`.
+# Research experiments, Lean developments, papers, and project infrastructure
+# remain in the repository but outside the `.crate`.
 include = [
     "/src/**",
     "/benches/**",
@@ -31,16 +30,6 @@ include = [
     "/LICENSE",
     "/AGENTS.md",
 ]
-
-# docs.rs builds the default, pure-Rust feature set. The `python` feature pulls
-# in PyO3's extension-module linkage, which a docs build neither needs nor wants.
-[package.metadata.docs.rs]
-no-default-features = false
-
-[lib]
-name = "ogdoad"
-# cdylib for the Python extension module; rlib for `cargo test` and examples.
-crate-type = ["cdylib", "rlib"]
 
 [[bench]]
 name = "data_structures"
@@ -53,16 +42,6 @@ harness = false
 [[bench]]
 name = "major_speedups"
 harness = false
-
-[dependencies]
-# PyO3 is optional and only pulled in for the Python build. Gating it behind
-# the `python` feature keeps `cargo test` pure-Rust (no libpython linkage),
-# so the math core stays verifiable without the Python toolchain in the loop.
-pyo3 = { version = "0.29", features = ["abi3-py39"], optional = true }
-
-[features]
-default = []
-python = ["dep:pyo3", "pyo3/extension-module"]
 
 [dev-dependencies]
 # Property-based testing of the Scalar ring axioms across every backend.

@@ -289,7 +289,7 @@ impl Quotient {
         self.signatures.get(element_index).map(Vec::as_slice)
     }
 
-    /// Python-visible rendering alias.
+    /// The canonical one-line rendering.
     pub fn display(&self) -> String {
         self.to_string()
     }

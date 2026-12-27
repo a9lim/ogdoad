@@ -354,8 +354,7 @@ mod tests {
     }
 
     #[test]
-    fn real_witt_decomp_display_matches_bound_python_repr() {
-        // Byte-matches the hand-rolled PyRealWittDecomp::__repr__ in src/py/forms.rs.
+    fn real_witt_decomp_display_is_canonical() {
         let d = RealWittDecomp {
             witt_index: 2,
             anisotropic_pos: 1,
@@ -401,8 +400,7 @@ mod tests {
     }
 
     #[test]
-    fn odd_witt_decomp_display_matches_bound_python_repr() {
-        // Byte-matches the hand-rolled PyOddWittDecomp::__repr__ in src/py/forms.rs.
+    fn odd_witt_decomp_display_is_canonical() {
         let d = OddWittDecomp {
             p: 5,
             field_order: 25,

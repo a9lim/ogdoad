@@ -2,8 +2,8 @@
 
 ## Threat model
 
-ogdoad is a pure computational library: a Rust crate and an abi3 Python
-extension built from it. Its attack surface is deliberately small.
+ogdoad is a pure computational Rust library. Its attack surface is deliberately
+small.
 
 - **No network, daemon, or persistence.** It computes in-process and returns;
   there is no listener or IPC.
@@ -12,11 +12,8 @@ extension built from it. Its attack surface is deliberately small.
 - **No untrusted deserialization.** serde is not a dependency; the
   invariant-carrying types would need custom deserialization rather than a
   derive, so there is no parser to feed a hostile blob to.
-- **No `unsafe`.** The crate contains no `unsafe` code, core and bindings
-  alike; the only FFI is what the PyO3 proc-macros generate.
-- **No world-mixing.** The Python layer monomorphizes each backend: arithmetic
-  across scalar worlds raises `TypeError`, and cross-world equality compares
-  unequal.
+- **No `unsafe`.** The crate contains no `unsafe` code, no FFI, and no
+  dependencies.
 
 ## The realistic surface: panics on out-of-domain input
 
@@ -33,10 +30,6 @@ A few operations panic by design instead of returning a wrong answer:
   dimensions or out-of-range indices (checked APIs return errors), as do a few
   documented preconditions such as `Cga::new` and `reverse` on a
   characteristic-two general-bilinear metric.
-
-In Python, validated arguments raise `ValueError`, panics at a guarded scalar
-boundary are converted to `ValueError`, and any other panic surfaces as
-`pyo3_runtime.PanicException`, which derives from `BaseException`.
 
 A panic unwinds; it is not memory corruption. If you wrap ogdoad in a
 **service that accepts untrusted input**, an adversarial parameter can still

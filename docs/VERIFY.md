@@ -21,12 +21,12 @@ cargo clippy -p ogdoad --all-targets -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps -p ogdoad
 ```
 
-`cargo test` includes the runnable examples in the API documentation. The
+`cargo test` includes the runnable examples in the README and the API
+documentation. The
 workspace's `default-members` make bare Cargo commands at the root select the
-same core package. CI runs this gate on pushes to `main` and `dev`, the core
-tests again in the release profile the wheels ship with, feature-enabled
-Clippy, and the built-wheel, Python test-suite, and stub checks; `grundy/`,
-Lean, and the papers are opt-in.
+same core package. CI runs this gate on pushes to `main` and `dev`, and the
+core tests again in the release profile; `grundy/`, Lean, and the papers are
+opt-in.
 
 ## Sidecar gates
 
@@ -38,24 +38,6 @@ cargo test -p grundy
 cargo clippy -p grundy --all-targets -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps -p grundy
 ```
-
-For `src/py/` or a core API it calls:
-
-```sh
-cargo check -p ogdoad --features python
-cargo clippy -p ogdoad --features python --all-targets -- -D warnings
-python scripts/generate_stubs.py --check
-python -m unittest discover -s tests/python
-```
-
-The stub check imports the *installed* extension and compares it byte for
-byte with `ogdoad.pyi`, so it is meaningful only after rebuilding and
-installing the wheel (see `CONTRIBUTING.md`). The `tests/python` suite uses only
-the standard library and tests the installed extension the same way: binding
-laws and contracts per scalar world, the Clifford, forms, games, and Weyl
-surfaces, stub-versus-runtime drift, the README and `demo.py` examples, and
-child-process probes for inputs that must raise rather than crash. Known
-defects are pinned as `expectedFailure` tests that name the defect.
 
 For Lean or a load-bearing proof claim:
 
@@ -100,6 +82,12 @@ The Clifford tests `associativity_*` and
 `general_product_reproduces_reduce_word_when_a_empty` in
 `src/clifford/engine.rs` are the product oracles. New generic operations add a
 focused test before broad suite verification.
+
+`tests/backend_laws.rs` runs one fixed set of Clifford, divided-power,
+linear-map, and conformal laws over every family of scalar backend.
+`tests/deep_games.rs` holds the ignored probe for `Game` values nested past the
+native stack; it aborts until the matching [`ROADMAP.md`](ROADMAP.md) row is
+done.
 
 The Weyl suites are organized by layer:
 
@@ -147,14 +135,19 @@ cubic orbit calculations use ordinary kernel `decide`.
 
 ## Maintained experiments
 
-Each script supports only the claims in its module docstring.
+Each experiment supports only the claims in its module documentation. Two run
+on the library, as Cargo examples:
+
+- `gold_form.rs`: Gold forms built from literal mex products, their rank and
+  Arf invariants, and agreement with the library's Gold constructor.
+- `norton_descent.rs`: finite checks of the thermic Norton descent, its layer
+  law, and its nonnumeric counterexamples.
+
+The rest are standalone Python scripts in `experiments/`, independent of the
+library; `ruff.toml` holds their lint settings.
 
 - `linking_game.py`, `echo_solver.py`: the FIFO executable oracle, exact
   minimax, and cross-checks.
-- `gold_form_from_games.py`, `trace_form_arf.py`, `under_descent.py`: checks
-  of the Gold and thermic constructions through the built `ogdoad` Python
-  module (`trace_form_arf.py` reads Arf invariants with Ogdoad's own
-  classifier; `common.py` is its helper).
 - `ordinal_excess_probe.py`, `cyclotomic_3k_family.py`,
   `exception_column_m4.py`, `fermat_selected_screen.py`: bounded excess
   screens. The Fermat screen runs on Conway's tower or, with
@@ -189,6 +182,6 @@ Named finite objects and source-backed arithmetic tables remain data when
 recomputing them is meaningless or prohibitively expensive: nimber-order
 factors, finite Lenstra rows and certificates, named code and lattice
 catalogues, ADE and Niemeier data, real Clifford and Brauer--Wall cases,
-finite loopy values, and Python dispatch cells. Matrix reductions, blade
+and finite loopy values. Matrix reductions, blade
 signs, Hilbert factors, and closed-form coefficients stay computed rather than
 copied into tables.

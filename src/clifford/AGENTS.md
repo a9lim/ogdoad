@@ -81,5 +81,4 @@ cargo test -p ogdoad
 cargo clippy -p ogdoad --all-targets -- -D warnings
 ```
 
-If a public operation or rendering changes, also build the Python feature,
-regenerate/check stubs, and run `demo.py`.
+If a rendering changes, also read the output of `cargo run --example tour`.

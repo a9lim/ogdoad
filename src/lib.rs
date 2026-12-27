@@ -1,8 +1,7 @@
 //! Clifford and Weyl algebras, quadratic forms, arithmetic, and combinatorial games.
 //!
-//! The pure-Rust core is generic over [`scalar::Scalar`]. Optional PyO3
-//! bindings are available behind the `python` feature. The public API has five
-//! pillars:
+//! Everything is pure Rust, without dependencies, and generic over
+//! [`scalar::Scalar`]. The public API has five pillars:
 //!
 //! - [`scalar`] provides exact, finite, valued, global, surreal, and ordinal
 //!   coefficient models.
@@ -38,5 +37,7 @@ pub(crate) mod linalg;
 pub mod scalar;
 pub mod weyl;
 
-#[cfg(feature = "python")]
-mod py;
+/// Compiles and runs the `README.md` example with the other doctests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;

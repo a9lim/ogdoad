@@ -24,9 +24,8 @@ jobs:
       - run: cargo fmt -p ogdoad --check
 
   clippy:
-    # Lint the published core and, separately, its optional Python surface.
-    # The unpublished grundy language is an opt-in sidecar rather than a core
-    # CI gate.
+    # Lint the published core. The unpublished grundy language is an opt-in
+    # sidecar rather than a core CI gate.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -35,13 +34,12 @@ jobs:
           components: clippy
       - uses: Swatinem/rust-cache@v2
       - run: cargo clippy -p ogdoad --all-targets -- -D warnings
-      - run: cargo clippy -p ogdoad --features python --all-targets -- -D warnings
 
   test:
-    # The math core is pure Rust and the source of truth (AGENTS.md): no Python
-    # in the loop. Run it on both platforms ogdoad is developed on. The property
-    # suites (scalar_axioms / clifford_axioms) fuzz the ring + geometric-product
-    # axioms here too.
+    # The source of truth, on both platforms ogdoad is developed on. The
+    # property suites (scalar_axioms / clifford_axioms) fuzz the ring and
+    # geometric-product axioms here, and backend_laws runs the engine over every
+    # scalar family.
     strategy:
       fail-fast: false
       matrix:
@@ -54,9 +52,9 @@ jobs:
       - run: cargo test -p ogdoad
 
   test-release:
-    # The published wheels are release builds, where `debug_assert!` and integer
-    # overflow checks are off. Run the core suite in that profile too, so a
-    # behaviour that only holds in debug builds cannot pass unnoticed.
+    # `debug_assert!` and integer overflow checks are off in release builds. Run
+    # the core suite in that profile too, so a behaviour that only holds in debug
+    # builds cannot pass unnoticed.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -77,52 +75,3 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo doc --no-deps -p ogdoad
-
-  python:
-    # Build the sdist and reconstruct the abi3 wheel from it, then install the
-    # wheel and run the demo tour. This keeps the source package honest as well
-    # as exercising Display paths (blade / nimber / surreal rendering) that do
-    # not surface in `cargo test`.
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.9"
-      - name: Build the sdist and abi3 wheel from it
-        uses: PyO3/maturin-action@v1
-        with:
-          command: build
-          args: --release --sdist --out dist
-          sccache: true
-          manylinux: auto
-      - name: Install the wheel and run the demo tour
-        run: |
-          pip install --find-links dist --no-index ogdoad
-          python demo.py
-      - name: Run the Python test suite
-        run: python -m unittest discover -s tests/python
-      - name: Check the installed typing payload
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-
-          import ogdoad
-
-          package = Path(ogdoad.__file__).parent
-          missing = [
-              name
-              for name in ("__init__.pyi", "py.typed")
-              if not (package / name).is_file()
-          ]
-          if missing:
-              raise SystemExit(f"wheel is missing typing files: {', '.join(missing)}")
-          PY
-      - name: Check the committed type stubs are up to date
-        # ogdoad.pyi is @generated from the built module by scripts/generate_stubs.py.
-        # If a binding was added/renamed without regenerating, the committed stub is
-        # stale — fail here rather than ship a wrong .pyi. The generator output is
-        # fully sorted, so it is byte-stable across Python versions.
-        run: python scripts/generate_stubs.py --check
