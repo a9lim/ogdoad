@@ -30,7 +30,7 @@ which consumer currently uses it. `mod.rs` re-exports the public surface.
   `Rational` are exact inside an `i128` carrier and panic when a result leaves
   it; `Rational::checked_add` and `checked_mul` return `None` instead.
 - `Qp`, `Qq`, `Laurent`, `Ramified`, `Gauss`, `Adele`, and runtime `LocalQp`
-  are represented precision models. Do not claim exact associativity across
+  are represented precision models. Associativity is not exact across
   truncation or cancellation boundaries.
 - `LocalQp` has runtime prime/precision data and therefore does not implement
   the compile-time `Scalar` interface.
@@ -44,13 +44,13 @@ which consumer currently uses it. `mod.rs` re-exports the public surface.
 
 ## Invariants
 
-- Keep `Scalar` borrow-based. Do not make `Add`, `Mul`, or related owned
-  operators supertraits: method shadowing changes generic resolution and adds
-  unnecessary clones.
+- `Scalar` is borrow-based. Making `Add`, `Mul`, or related owned operators
+  supertraits would change generic resolution through method shadowing and
+  add unnecessary clones.
 - Capability traits (`ExactRoots`, `SeriesRoots`, `Ordered`, `Valued`,
   `ResidueField`, `FieldExtension`) remain opt-in. A scalar need not support
   every capability.
-- Generic signs use `Scalar::neg`; never branch on characteristic.
+- Generic signs use `Scalar::neg` rather than branching on characteristic.
 - `Tropical<C>` is a `Semiring`, not a `Scalar`, because tropical addition has
   no inverse. `MaxPlus` and `MinPlus` are distinct types.
 - The common surreal/ordinal CNF code is a canonicalization function, not a
@@ -79,7 +79,7 @@ which consumer currently uses it. `mod.rs` re-exports the public surface.
 - `RationalFunction` is exact and global, so it is not itself `Valued`; place
   valuations are supplied separately. `Gauss` is a valued transcendental
   extension and is a precision model.
-- Preserve source/certificate boundaries in ordinal excess tables. A table row
+- Ordinal excess tables keep source and certificate apart. A table row
   extends the implemented window; it does not prove the universal excess rule.
 
 ## Verification

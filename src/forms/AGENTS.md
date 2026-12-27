@@ -2,7 +2,7 @@
 
 This pillar classifies quadratic and related forms. Its primary axis is the
 characteristic trichotomy; valuation, global, and integral shelves cut across
-that axis. Read `docs/OPEN.md` before changing a claim used by a live paper.
+that axis. A claim a live paper uses has its status in `docs/OPEN.md`.
 
 ## Map
 
@@ -30,18 +30,20 @@ crate-private; generic finite-field polynomial factorization belongs beside
 
 ## Classification contract
 
-- The façade reports why a metric is outside a classifier's domain. Preserve
+- The façade reports why a metric is outside a classifier's domain.
   `GeneralBilinearMetric`, `SingularForm`, `UnsupportedFieldOrWindow`, and
-  `DiagonalizerFailure` distinctions.
+  `DiagonalizerFailure` are distinct reasons, and a caller can act differently
+  on each.
 - Characteristic zero and odd characteristic may diagonalize non-diagonal
   polar forms. In characteristic two, nonsingular alternating polar forms are
-  not diagonalizable; use symplectic reduction on the full `(q,b)` metric.
+  not diagonalizable; symplectic reduction on the full `(q,b)` metric is what
+  classifies them.
 - A degenerate characteristic-two form is not determined by the Arf invariant
-  of a chosen nonsingular complement. Keep polar rank, radical dimension, and
-  the restriction of `Q` to the radical explicit.
-- Brauer--Wall functions have backend-specific singular-domain contracts. Do
-  not silently make characteristic-two nonsingular-only APIs imitate
-  characteristic-zero radical projection.
+  of a chosen nonsingular complement, so polar rank, radical dimension, and
+  the restriction of `Q` to the radical stay explicit.
+- Brauer--Wall functions have backend-specific singular-domain contracts. A
+  characteristic-two nonsingular-only API that silently imitated
+  characteristic-zero radical projection would answer a question it can't.
 - `Nimber`, supported `Fpn<2,N>`, and supported finite ordinal windows are
   finite-field classifiers. Full `On_2` statements occur only after scalar
   extension in the mathematical paper.
@@ -54,7 +56,8 @@ crate-private; generic finite-field polynomial factorization belongs beside
   `double_f2` is the explicit bridge.
 - `Brauer2Class` is the ungraded two-torsion Brauer class.
   `RationalBrauerWallClass` adds grading data.
-  `BrauerClass` is the full `Q/Z` local invariant. Do not merge these types.
+  `BrauerClass` is the full `Q/Z` local invariant. They are three different
+  invariants, which is why they stay three types.
 - The tame symbol uses valuation plus angular component and returns `None`
   unless `n` divides the residue unit group's order. Wild norm-residue symbols
   are deliberately deferred (`docs/ROADMAP.md`).
@@ -68,7 +71,7 @@ crate-private; generic finite-field polynomial factorization belongs beside
 
 ## Reports and rendering
 
-Use these suffixes for new public types (some older report types predate the
+Public types take these suffixes (some older report types predate the
 convention):
 
 - `Class` for an element of a classifying group/set with a law;
@@ -77,9 +80,9 @@ convention):
 - `Record` for static catalogue entries;
 - `Signature` and `Isotropy` for those literal structures.
 
-Public reports implement canonical `Display`. Preserve honesty markers such as radical anisotropy,
+Public reports implement canonical `Display`, honesty markers included: radical anisotropy,
 complement-dependent characteristic-two data, `mass_closed`, and bounded
-searches that return `None`.
+searches that return `None` are how a report says where its answer is partial.
 
 ## Claim boundaries
 
@@ -100,5 +103,5 @@ searches that return `None`.
 ## Verification
 
 Run tests for the affected characteristic and bridge, then the core gate.
-For claim-bearing changes, also build Lean and all affected papers. Preserve
-the public `u128`/`i128` payload convention.
+For claim-bearing changes, also build Lean and all affected papers. The public
+`u128`/`i128` payload convention holds here as everywhere.

@@ -1,7 +1,8 @@
 # `src/clifford/` editing guide
 
 This pillar owns the generic multivector engine and metric-dependent geometric
-algebra. It must remain pure Rust and generic over `Scalar`.
+algebra. It is pure Rust and generic over `Scalar`, which is what lets every scalar
+world use it.
 
 ## Map
 
@@ -43,7 +44,7 @@ algebra. Build metrics through `Metric::new`, `diagonal`, `grassmann`, or
   use operators (`+`, `-`, unary `-`, `&`).
 - Metric-dependent operations live on `CliffordAlgebra<S>`:
   `alg.mul`, contractions, reverse/conjugation, duals, inverses, and powers.
-- Use `alg.pow(&x, n)` for geometric powers. Scalar power and multivector power
+- `alg.pow(&x, n)` is the geometric power. Scalar power and multivector power
   are separate APIs.
 
 ## Invariants and deliberate boundaries
@@ -54,7 +55,7 @@ algebra. Build metrics through `Metric::new`, `diagonal`, `grassmann`, or
   precondition (spinor idempotents, CGA, divided-power embeddings, `reverse`
   on a general-bilinear metric).
 - Orthogonal characteristic-two generators commute when `b` is zero. Set a
-  nonzero polar entry to obtain a noncommutative example.
+  nonzero polar entry is what gives a noncommutative example.
 - General-bilinear characteristic-zero classification transports through the
   antisymmetric gauge. Characteristic two rejects nonzero `a` where that
   transport is unavailable.
@@ -62,12 +63,13 @@ algebra. Build metrics through `Metric::new`, `diagonal`, `grassmann`, or
   inverse. `multivector_inverse` is the general unit-pivot solve: it inverts
   non-versors such as `1 + e0` with `e0^2 = -1`, but a versor whose norm is a
   non-monomial surreal defeats both.
-- Characteristic-two spinors do not use `1/2(1+w)`. Preserve the blade-idempotent
-  path and regular-representation fallback.
+- Characteristic-two spinors do not use `1/2(1+w)`, since 2 is not invertible
+  there; they go through the blade-idempotent path, with the
+  regular-representation fallback.
 - `divided_power.rs` is a parallel algebra, not a view of the exterior/blade
   engine.
 - `Ordinal` products inherit the scalar layer's checked Kummer boundary.
-- Keep basis dimensions and masks within the existing width contract.
+- Basis dimensions and masks are bounded by the existing width contract.
 
 ## Verification
 

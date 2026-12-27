@@ -59,8 +59,10 @@ z_i z_j - z_j z_i = omega[i][j].
 Multiplication returns canonical PBW order. The general normalizer groups
 contractions, so its work follows the available contraction degree rather than
 a possibly enormous appended exponent. Integer coefficients enter a scalar
-world only through its canonical integer embedding; never cast an exponent to a
-backend representation and never divide by a factorial in generic code.
+world only through its canonical integer embedding. Generic code neither casts an
+exponent to a backend representation nor divides by a factorial: in positive
+characteristic a factorial can be zero, and an exponent cast into the scalar world
+loses its value.
 
 ## What each layer certifies
 
@@ -115,8 +117,8 @@ certificate upgrades it to split.
 ## Boundaries
 
 - Elements have finite PBW support, but the algebra is infinite-dimensional.
-  Do not add a full-basis enumeration or a finite regular-representation
-  inverse.
+  A full-basis enumeration or a finite regular-representation inverse would
+  have nothing finite to work over.
 - Positive characteristic is first-class. In characteristic `p`, standard
   `x_i^p` and `d_i^p` are central, and the ordinary polynomial action is not
   faithful.
@@ -129,9 +131,9 @@ certificate upgrades it to split.
 - Darboux witnesses are field-gated through `ExactFieldScalar`. Generic ring
   backends may still use the PBW algebra, maps whose relations check, and the
   unit-pivot invariant classifier.
-- An anti-automorphism reverses PBW substitution order. Do not represent formal
-  adjoint as an ordinary homomorphism because its generator images are
-  affine-linear.
+- An anti-automorphism reverses PBW substitution order, so formal adjoint,
+  whose generator images are affine-linear, is a `WeylAntiAutomorphism` and
+  not an ordinary homomorphism.
 - `u128` exponent overflow is an explicit `WeylError`, with panicking
   convenience wrappers only where a checked method is also public.
 - Expanding operations have `*_with_budget` variants taking term and work

@@ -29,20 +29,22 @@ documented tolerances.
 - Integral Gram matrices are symmetric and dimension-checked at construction.
 - Scaling conventions in Constructions A/B/D are part of the API. Construction
   A returns `None` exactly when the scaled Gram is not integral; B and D also
-  require doubly-even or properly nested binary inputs. Never round.
+  require doubly-even or properly nested binary inputs. Nothing is rounded: a
+  rounded Gram matrix is a different lattice.
 - Discriminant-form arithmetic and algebraic phase classification are exact.
   Complex Gauss sums and `Complex64` Weil matrices are numerical realizations
   with explicit tolerances. The Weil `S` prefactor uses the conjugate positive
   Milgram phase, and verification checks the metaplectic relations rather than
   the false shortcut `S^4 = I`.
-- Odd lattices require the oddity correction. Do not apply the even-lattice
-  Milgram formula unchanged.
+- Odd lattices require the oddity correction; the even-lattice Milgram
+  formula, unchanged, is wrong for them.
 - Canonical 2-adic symbols require train, compartment, sign-walking, and oddity
-  normalization. Preserve equivalent-symbol tests when editing reduction.
+  normalization. The equivalent-symbol tests are the check on reduction.
 - Kneser neighbors must validate denominators and isotropic lines before
   constructing an integral Gram matrix.
-- Catalogue data are standard/source-backed inputs. Separate catalogue checks
-  from generated theorem claims.
+- Catalogue data are standard/source-backed inputs. Catalogue checks stay
+  apart from generated theorem claims, since they are evidence of a different
+  level (root `AGENTS.md`, "Claim levels").
 - Automorphism-group orders, discriminants, and other fixed-width
   mathematical data use `u128`/`i128`; in-memory cardinalities such as kissing
   numbers and minimum distances may be `usize`.
@@ -57,10 +59,11 @@ documented tolerances.
   witnesses rather than asserting an isomorphism from matching headline
   invariants alone.
 - Rank-24 Niemeier statements may be catalogue-backed even when lower-rank
-  genera have explicit neighbor enumeration. State that distinction.
+  genera have explicit neighbor enumeration, and that distinction is stated
+  where they appear.
 
 ## Verification
 
-Use focused determinant, parity, theta, mass, and Weil-relation tests for the
+Focused determinant, parity, theta, mass, and Weil-relation tests cover the
 changed object, then `cargo test -p ogdoad` and core Clippy. New catalogue rows
 need a cited source and a test of every consumed field.

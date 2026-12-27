@@ -31,7 +31,8 @@ ring element.
 - `Game` is an acyclic `Arc` tree. Cyclic positions belong in `LoopyGraph` or
   `LoopyPartizanGraph`; thermography is finite short-game machinery.
 - `NumberGame` and `NimberGame` expose genuine field-like subclasses with their
-  own arithmetic. Do not generalize their multiplication to arbitrary games.
+  own arithmetic. Their multiplication doesn't extend to arbitrary games,
+  which form only an abelian group.
 - `GameClifford::with_quadratic_data` validates data on a chosen finitely
   generated subgroup: every supplied relation must be null in the game group
   and polar-radical. It does not provide ambient-coherent nonzero torsion data;
@@ -42,11 +43,12 @@ ring element.
 - Canonical `Display` is the public rendering. `structural_string` fingerprints
   a supplied tree; `canonical_string` reduces first and is a value key.
 - `nim_mul_mex` is the exponential game-definition oracle for small values.
-  Use algebraic nim multiplication for computation.
+  Computation goes through algebraic nim multiplication.
 - `nim_moves(&Vec<u128>)` intentionally matches a generic `Fn(&P)` signature.
 - Outcome certificates label every turn-state with a verdict, rank, and chosen
   move under normal or misère play; `verify_outcome_certificate` checks local
-  conditions only and must stay independent of the solver.
+  conditions only and is independent of the solver, which is what lets it
+  catch the solver's mistakes.
 - Guy--Smith certificates recompute their exact finite Grundy prefix and prove
   the supplied eventual period, not period discovery or minimality. They are
   normal-play certificates and do not certify a misere quotient.
@@ -58,13 +60,13 @@ ring element.
   anything outside that range is `ArenaError::NumberOutOfRange`, never a panic
   or an approximation. Its private dyadic arithmetic is checked against
   `Rational` and `Surreal` oracles.
-- Atomic weight's integer branch compares raw option games; do not replace it
-  by a maximum of rounded option weights.
+- Atomic weight's integer branch compares raw option games; a maximum of
+  rounded option weights is a different computation.
 - `Pl` thermograph walls do not implement `Semiring` because they lack a
   representable infinite identity. Law tests belong to `Tropical<MaxPlus>` and
   `Tropical<MinPlus>`.
-- Preserve the shared cooling tail between direct and tropical thermography;
-  golden tests pin equality.
+- Direct and tropical thermography share one cooling tail, and golden tests
+  pin their equality.
 
 ## Research boundaries
 
@@ -87,6 +89,6 @@ ring element.
 ## Verification
 
 Run focused game-law/golden tests and `cargo test -p ogdoad`. For changes to a
-paper theorem, also build the relevant Lean module and paper. New bounded search
-code must expose its budget and distinguish exhaustion from a mathematical
-negative result.
+paper theorem, also build the relevant Lean module and paper. Bounded search
+code exposes its budget and tells exhaustion apart from a mathematical negative
+result, since conflating them turns a timeout into a false theorem.
