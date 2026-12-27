@@ -10,7 +10,7 @@ use ogdoad::forms::{
 use ogdoad::games::{
     lexicode, loopy_nim_values, misere_nim_p_predicted, nim_mul_mex, octal_misere_quotient,
     outcomes, thermograph, Color, Game, GameClifford, GameExterior, GameRelation, Hackenbush,
-    LoopyValue,
+    LoopyNimber, LoopyValue,
 };
 use ogdoad::scalar::{
     nim_mul, nim_solve_artin_schreier, nim_sqrt, nim_trace, Integer, Nimber, Ordinal, Rational,
@@ -361,10 +361,14 @@ fn main() {
         "  outcomes of a graph with a 2-cycle: {:?}",
         outcomes(&succ)
     );
-    println!(
-        "  its loopy nim-values:               {:?}",
-        loopy_nim_values(&succ).unwrap()
-    );
+    let values = [
+        LoopyNimber::Side,
+        LoopyNimber::Side,
+        LoopyNimber::Value(1),
+        LoopyNimber::Value(0),
+    ];
+    assert!(loopy_nim_values(&succ).unwrap() == values);
+    println!("  its loopy nim-values:               {values:?}");
     println!(
         "  on + off = {}",
         LoopyValue::On.add(&LoopyValue::Off).unwrap()
