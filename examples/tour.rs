@@ -1,15 +1,21 @@
 //! A quick tour of ogdoad's verified core. Run with:
 //!   cargo run --example tour
 
-use ogdoad::clifford::{spinor_rep, CliffordAlgebra, Metric};
-use ogdoad::forms::classify_surreal;
-use ogdoad::forms::WittClass;
-use ogdoad::forms::{dickson_matrix, dickson_of_versor};
-use ogdoad::games::{Game, GameClifford, GameExterior, GameRelation};
-use ogdoad::scalar::Surcomplex;
-use ogdoad::scalar::Surreal;
-use ogdoad::scalar::{nim_solve_artin_schreier, nim_sqrt, nim_trace, Nimber};
-use ogdoad::scalar::{Integer, Rational, Scalar};
+use ogdoad::clifford::{spinor_rep, Cga, CliffordAlgebra, Metric};
+use ogdoad::forms::{
+    a_n, arf_nimber, classify_surreal, coxeter_number, dickson_matrix, dickson_of_versor, e_8,
+    extended_hamming_code, isotropy_over_adeles, mass_even_unimodular,
+    try_hilbert_reciprocity_product, WittClass, LEECH_AUT_ORDER,
+};
+use ogdoad::games::{
+    lexicode, loopy_nim_values, misere_nim_p_predicted, nim_mul_mex, octal_misere_quotient,
+    outcomes, thermograph, Color, Game, GameClifford, GameExterior, GameRelation, Hackenbush,
+    LoopyValue,
+};
+use ogdoad::scalar::{
+    nim_mul, nim_solve_artin_schreier, nim_sqrt, nim_trace, Integer, Nimber, Ordinal, Rational,
+    Scalar, Surcomplex, Surreal,
+};
 use std::collections::BTreeMap;
 
 fn rule(title: &str) {
@@ -205,6 +211,171 @@ fn main() {
             .mul(&checked.generator(1), &checked.generator(1))
             .display(),
         checked.is_zero(&checked.scalar_mul(2, &c0c1))
+    );
+
+    rule("versors — reflections and rotations in Cl(3,0)");
+    let e = CliffordAlgebra::new(3, Metric::diagonal(vec![Rational::from_int(1); 3]));
+    let vector = e.add(
+        &e.scalar_mul(&Rational::from_int(3), &e.e(0)),
+        &e.scalar_mul(&Rational::from_int(4), &e.e(1)),
+    );
+    let rotor = e.mul(&e.e(0), &e.e(1));
+    println!("  x                 = {vector}");
+    println!(
+        "  e1 reflects x to    {}",
+        e.reflect(&e.e(1), &vector).unwrap()
+    );
+    println!(
+        "  e0 e1 rotates x to  {}",
+        e.sandwich(&rotor, &vector).unwrap()
+    );
+    println!(
+        "  invariants of e0 e1: {}",
+        e.classify_versor(&rotor).unwrap()
+    );
+    println!("  dual(e0)          = {}", e.dual(&e.e(0)).unwrap());
+
+    rule("conformal GA over the surreals — exact infinite and infinitesimal radii");
+    let cga = Cga::<Surreal>::new(2);
+    let far = cga.up(&[Surreal::omega(), Surreal::zero()]);
+    let eps = Surreal::epsilon();
+    let sphere = cga.sphere(&[Surreal::zero(), Surreal::zero()], &eps.mul(&eps));
+    let at = |x: Surreal| cga.inner(&cga.up(&[x, Surreal::zero()]), &sphere);
+    println!(
+        "  up(ω, 0) is null:            {}",
+        cga.inner(&far, &far).is_zero()
+    );
+    println!(
+        "  the ε-sphere contains ε:     {}",
+        at(eps.clone()).is_zero()
+    );
+    println!(
+        "  the ε-sphere contains 2ε:    {}",
+        at(eps.add(&eps)).is_zero()
+    );
+
+    rule("Arf invariant — the char-2 classifier");
+    let plane = |q0, q1| {
+        let metric = Metric::new(vec![Nimber(q0), Nimber(q1)], [((0, 1), Nimber(1))]);
+        arf_nimber(&metric).unwrap()
+    };
+    println!("  x0·x1             : {}", plane(0, 0));
+    println!("  x0² + x0·x1 + x1² : {}", plane(1, 1));
+
+    rule("ordinal nimbers On₂ — the char-2 mirror of the surreals");
+    let w = Ordinal::omega();
+    let square = w.nim_mul(&w).unwrap();
+    println!("  ω ⊕ ω     = {}", w.nim_add(&w));
+    println!("  ω ⊗ ω     = {square}");
+    println!(
+        "  ω ⊗ ω ⊗ ω = {}   (Conway: ω is a cube root of 2)",
+        square.nim_mul(&w).unwrap()
+    );
+
+    rule("local–global — Hasse–Minkowski and Hilbert reciprocity over ℚ");
+    for form in [[1, 1, 1], [1, 1, -2], [1, 1, -3]] {
+        let isotropy = isotropy_over_adeles(&form).unwrap();
+        println!("  {form:?}: isotropic over ℚ? {}", isotropy.is_global());
+    }
+    println!(
+        "  ∏_v (-1,-1)_v = {:+}",
+        try_hilbert_reciprocity_product(-1, -1).unwrap()
+    );
+
+    rule("integral lattices and codes");
+    let (a2, e8) = (a_n(2).unwrap(), e_8());
+    println!(
+        "  A₂: determinant {}, minimum {}, kissing number {}, Coxeter number {}",
+        a2.determinant(),
+        a2.minimum().unwrap(),
+        a2.kissing_number().unwrap(),
+        coxeter_number(&a2).unwrap()
+    );
+    println!(
+        "  E₈: even {}, unimodular {}, |Aut| = {}",
+        e8.is_even(),
+        e8.is_unimodular(),
+        e8.automorphism_group_order().unwrap()
+    );
+    println!("  θ(E₈) = {:?}…", e8.theta_series(3).unwrap());
+    let from_code = extended_hamming_code().construction_a().unwrap();
+    println!(
+        "  Construction A on the [8,4,4] code: kissing number {}",
+        from_code.kissing_number().unwrap()
+    );
+    let (num, den) = mass_even_unimodular(8).unwrap();
+    println!("  mass of the rank-8 even unimodular genus = {num}/{den};  |Aut(Leech)| = {LEECH_AUT_ORDER}");
+
+    rule("thermography — temperature, mean value, stops");
+    for (name, game) in [
+        ("{1|-1}", Game::switch(1, -1)),
+        ("{3|-1}", Game::switch(3, -1)),
+        ("⋆", Game::star()),
+        ("↑", Game::up()),
+    ] {
+        let th = thermograph(&game).unwrap();
+        println!(
+            "  {name:<7} temperature {}, mean {}, stops ({}, {})",
+            th.temperature,
+            th.mean(),
+            th.left_stop(),
+            th.right_stop()
+        );
+    }
+
+    rule("Hackenbush — one structure, three value worlds");
+    let (blue, red, green) = (Color::Blue, Color::Red, Color::Green);
+    println!(
+        "  blue-blue-blue = {}",
+        Hackenbush::string(&[blue; 3]).value().unwrap()
+    );
+    println!(
+        "  blue-red       = {}",
+        Hackenbush::string(&[blue, red]).value().unwrap()
+    );
+    println!(
+        "  green-green    = *{}",
+        Hackenbush::string(&[green; 2]).grundy().unwrap()
+    );
+    let triangle = Hackenbush::new(vec![(0, 1, green), (1, 2, green), (2, 0, green)]);
+    println!(
+        "  green triangle = *{}   (fusion)",
+        triangle.grundy().unwrap()
+    );
+
+    rule("coin turning — the nim product as a game");
+    println!(
+        "  Turning Corners at (2,4) = {},  2 ⊗ 4 = {}",
+        nim_mul_mex(2, 4),
+        nim_mul(2, 4)
+    );
+    let code = lexicode(7, 3).unwrap();
+    println!(
+        "  lexicode L(7,3) has weight enumerator {:?}",
+        code.weight_enumerator()
+    );
+
+    rule("loopy and misère play");
+    let succ = [vec![1], vec![0], vec![3], vec![]];
+    println!(
+        "  outcomes of a graph with a 2-cycle: {:?}",
+        outcomes(&succ)
+    );
+    println!(
+        "  its loopy nim-values:               {:?}",
+        loopy_nim_values(&succ).unwrap()
+    );
+    println!(
+        "  on + off = {}",
+        LoopyValue::On.add(&LoopyValue::Off).unwrap()
+    );
+    println!(
+        "  misère Nim [1,1,1] is a P-position: {}",
+        misere_nim_p_predicted(&[1, 1, 1])
+    );
+    println!(
+        "  misère quotient of 0.333: {}",
+        octal_misere_quotient(&[3, 3, 3], 3, 3, 3).unwrap()
     );
 }
 

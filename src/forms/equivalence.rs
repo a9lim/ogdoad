@@ -569,4 +569,23 @@ mod tests {
             Some(true)
         );
     }
+
+    #[test]
+    fn surcomplex_isometry_sees_only_rank_and_radical() {
+        let form = |xs: &[i128]| -> Metric<Surcomplex<Surreal>> {
+            Metric::diagonal(xs.iter().map(|&x| Surcomplex::from_int(x)).collect())
+        };
+        assert_eq!(
+            isometric_surcomplex(&form(&[1, 1]), &form(&[1, -1])),
+            Some(true)
+        );
+        assert_eq!(
+            isometric_surcomplex(&form(&[1, 0]), &form(&[1, 1])),
+            Some(false)
+        );
+        assert_eq!(
+            isometric_surcomplex(&form(&[1]), &form(&[1, 0])),
+            Some(false)
+        );
+    }
 }

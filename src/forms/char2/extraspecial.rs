@@ -1095,4 +1095,25 @@ mod tests {
             Err(ExtraspecialError::GeneralBilinearMetric)
         );
     }
+
+    #[test]
+    fn free_constructors_agree_across_f2_and_nimber_data() {
+        let metric = Metric::new(vec![Nimber(0); 2], [((0, 1), Nimber(1))]);
+        let group = extraspecial_group_f2(vec![false; 2], bmat(2, &[(0, 1)])).unwrap();
+        assert_eq!(extraspecial_group_nimber(&metric).unwrap(), group);
+        let (x0, x1) = (group.generator(0).unwrap(), group.generator(1).unwrap());
+        assert!(group.commutator(&x0, &x1).unwrap().central);
+
+        let weil = heisenberg_weil_representation_f2(vec![false; 2], bmat(2, &[(0, 1)])).unwrap();
+        assert_eq!(weil.hilbert_dim_u128(), Some(2));
+        assert_eq!(
+            heisenberg_weil_representation_nimber(&metric)
+                .unwrap()
+                .hilbert_dim_u128(),
+            Some(2)
+        );
+        let singular = Metric::new(vec![Nimber(1); 2], []);
+        assert!(extraspecial_group_nimber(&singular).is_err());
+        assert!(heisenberg_weil_representation_nimber(&singular).is_err());
+    }
 }

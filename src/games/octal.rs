@@ -614,4 +614,37 @@ mod tests {
             Err(GuySmithError::ZeroCode)
         );
     }
+
+    #[test]
+    fn classical_certificates_extend_past_their_checked_window() {
+        // Kayles has period 12 from heap 71, Dawson's Kayles period 34 from 53.
+        for (digits, preperiod, period) in [(vec![7, 7], 71, 12), (vec![0, 7], 53, 34)] {
+            let code = OctalCode::try_new(&digits).unwrap();
+            let certificate = GuySmithCertificate::compute(code, preperiod, period, 3000).unwrap();
+            // An independent computation: Grundy values from the literal move lists.
+            let mut memo = std::collections::HashMap::new();
+            let moves = |heaps: &Vec<u128>| octal_moves(&digits, heaps);
+            for heap in 0..=40u128 {
+                let direct = crate::games::grundy(&vec![heap], &moves, &mut memo);
+                assert_eq!(
+                    direct,
+                    Some(certificate.heap_grundy(heap)),
+                    "{digits:?}, {heap}"
+                );
+            }
+            for huge in [10u128.pow(12) + 3, 10u128.pow(30) + 7] {
+                let reduced = preperiod + (huge - preperiod) % period;
+                assert_eq!(
+                    certificate.heap_grundy(huge),
+                    certificate.heap_grundy(reduced)
+                );
+            }
+            assert_eq!(
+                certificate.position_grundy(&[5, 7, 10]),
+                [5, 7, 10]
+                    .iter()
+                    .fold(0, |acc, &heap| acc ^ certificate.heap_grundy(heap))
+            );
+        }
+    }
 }

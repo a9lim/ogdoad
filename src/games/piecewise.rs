@@ -164,3 +164,22 @@ pub(crate) fn add_pl(f: &Pl, g: &Pl) -> Pl {
         .collect();
     Pl { pts }.cleaned()
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn walls_interpolate_and_extend_past_their_ends() {
+        let r = |n, d| Rational::new(n, d);
+        let wall = Pl {
+            pts: vec![(r(0, 1), r(3, 1)), (r(2, 1), r(1, 1))],
+        };
+        assert_eq!(wall.value_at(&r(-1, 1)), r(3, 1));
+        assert_eq!(wall.value_at(&r(0, 1)), r(3, 1));
+        assert_eq!(wall.value_at(&r(1, 2)), r(5, 2));
+        assert_eq!(wall.value_at(&r(2, 1)), r(1, 1));
+        assert_eq!(wall.value_at(&r(9, 1)), r(1, 1));
+        assert_eq!(Pl::constant(r(1, 3)).value_at(&r(7, 1)), r(1, 3));
+    }
+}
