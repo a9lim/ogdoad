@@ -19,79 +19,6 @@ pub enum IntegerDivExactError {
     Remainder(Integer),
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn integer_basic_ops() {
-        let a = Integer(5);
-        let b = Integer(3);
-        assert_eq!(a.add(&b), Integer(8));
-        assert_eq!(a.mul(&b), Integer(15));
-        assert_eq!(a.neg(), Integer(-5));
-        assert_eq!(Integer(i128::MAX).neg(), Integer(i128::MIN + 1));
-    }
-
-    #[test]
-    #[should_panic(expected = "Integer addition overflowed i128")]
-    fn integer_add_overflows_loudly() {
-        let _ = Integer(i128::MAX).add(&Integer(1));
-    }
-
-    #[test]
-    #[should_panic(expected = "Integer negation overflowed i128")]
-    fn integer_neg_overflows_loudly() {
-        // i128::MIN has no positive counterpart in i128
-        let _ = Integer(i128::MIN).neg();
-    }
-
-    #[test]
-    #[should_panic(expected = "Integer multiplication overflowed i128")]
-    fn integer_mul_overflows_loudly() {
-        let _ = Integer(i128::MAX).mul(&Integer(2));
-    }
-
-    #[test]
-    fn euclidean_division_uses_nonnegative_remainders() {
-        assert_eq!(
-            Integer(7).divrem(&Integer(3)),
-            Some((Integer(2), Integer(1)))
-        );
-        assert_eq!(
-            Integer(-7).divrem(&Integer(3)),
-            Some((Integer(-3), Integer(2)))
-        );
-        assert_eq!(
-            Integer(7).divrem(&Integer(-3)),
-            Some((Integer(-2), Integer(1)))
-        );
-        assert_eq!(Integer(7).rem(&Integer(0)), None);
-    }
-
-    #[test]
-    fn exact_division_reports_the_remainder() {
-        assert_eq!(Integer(6).div_exact(&Integer(3)), Ok(Integer(2)));
-        assert_eq!(
-            Integer(7).div_exact(&Integer(3)),
-            Err(IntegerDivExactError::Remainder(Integer(1)))
-        );
-        assert_eq!(
-            Integer(7).div_exact(&Integer(0)),
-            Err(IntegerDivExactError::DivisionByZero)
-        );
-    }
-
-    #[test]
-    fn standard_order_is_the_integer_order() {
-        assert!(Integer(-2) < Integer(5));
-        assert_eq!(
-            std::cmp::Ord::cmp(&Integer(4), &Integer(4)),
-            Ordering::Equal
-        );
-    }
-}
-
 #[derive(Clone, Copy, PartialEq, Eq)]
 /// An exact integer backed by `i128`.
 ///
@@ -210,5 +137,78 @@ impl Scalar for Integer {
     /// Faster direct construction; semantically identical to the default double-and-add.
     fn from_int(n: i128) -> Self {
         Integer(n)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn integer_basic_ops() {
+        let a = Integer(5);
+        let b = Integer(3);
+        assert_eq!(a.add(&b), Integer(8));
+        assert_eq!(a.mul(&b), Integer(15));
+        assert_eq!(a.neg(), Integer(-5));
+        assert_eq!(Integer(i128::MAX).neg(), Integer(i128::MIN + 1));
+    }
+
+    #[test]
+    #[should_panic(expected = "Integer addition overflowed i128")]
+    fn integer_add_overflows_loudly() {
+        let _ = Integer(i128::MAX).add(&Integer(1));
+    }
+
+    #[test]
+    #[should_panic(expected = "Integer negation overflowed i128")]
+    fn integer_neg_overflows_loudly() {
+        // i128::MIN has no positive counterpart in i128
+        let _ = Integer(i128::MIN).neg();
+    }
+
+    #[test]
+    #[should_panic(expected = "Integer multiplication overflowed i128")]
+    fn integer_mul_overflows_loudly() {
+        let _ = Integer(i128::MAX).mul(&Integer(2));
+    }
+
+    #[test]
+    fn euclidean_division_uses_nonnegative_remainders() {
+        assert_eq!(
+            Integer(7).divrem(&Integer(3)),
+            Some((Integer(2), Integer(1)))
+        );
+        assert_eq!(
+            Integer(-7).divrem(&Integer(3)),
+            Some((Integer(-3), Integer(2)))
+        );
+        assert_eq!(
+            Integer(7).divrem(&Integer(-3)),
+            Some((Integer(-2), Integer(1)))
+        );
+        assert_eq!(Integer(7).rem(&Integer(0)), None);
+    }
+
+    #[test]
+    fn exact_division_reports_the_remainder() {
+        assert_eq!(Integer(6).div_exact(&Integer(3)), Ok(Integer(2)));
+        assert_eq!(
+            Integer(7).div_exact(&Integer(3)),
+            Err(IntegerDivExactError::Remainder(Integer(1)))
+        );
+        assert_eq!(
+            Integer(7).div_exact(&Integer(0)),
+            Err(IntegerDivExactError::DivisionByZero)
+        );
+    }
+
+    #[test]
+    fn standard_order_is_the_integer_order() {
+        assert!(Integer(-2) < Integer(5));
+        assert_eq!(
+            std::cmp::Ord::cmp(&Integer(4), &Integer(4)),
+            Ordering::Equal
+        );
     }
 }
