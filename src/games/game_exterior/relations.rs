@@ -40,7 +40,7 @@ pub struct GameRelationCertificate {
 }
 
 impl GameRelationCertificate {
-    /// Python-visible rendering alias.
+    /// The canonical one-line rendering.
     pub fn display(&self) -> String {
         self.to_string()
     }
@@ -72,7 +72,7 @@ pub struct RelationSearchCertificate {
 }
 
 impl RelationSearchCertificate {
-    /// Python-visible rendering alias.
+    /// The canonical one-line rendering.
     pub fn display(&self) -> String {
         self.to_string()
     }
@@ -174,7 +174,6 @@ mod tests {
 
     #[test]
     fn game_relation_certificate_render_byte_matches_py_repr() {
-        // Keep the Rust and Python renderings byte-identical.
         let cert = GameRelationCertificate {
             coeffs: vec![1, -1],
             value_key: "0".to_string(),

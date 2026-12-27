@@ -3,7 +3,7 @@
 //! The shared Galois engine is the [`FiniteField`] trait
 //! (`scalar::finite_field`) — `impl FiniteField for Nimber` supplies the
 //! Frobenius and field shape, and the free `nim_*` functions here are the
-//! `u128`-keyed surface the Python layer binds. Everything lives in F_{2^128}
+//! `u128`-keyed surface. Everything lives in F_{2^128}
 //! (= `Nimber(u128)`), whose subfields are exactly F_{2^d} for
 //! d | 128 = {1,2,4,…,128}.
 

@@ -21,10 +21,10 @@ additionally recomputes
 and therefore verifies the complete certificate. Full mode takes roughly ten
 minutes and about 1.2 GiB with python-flint 0.9.0.
 
-Install the project research extra before running:
+Run with the pinned python-flint:
 
-    uv pip install -e '.[excess-certificate]'
-    python experiments/ordinary_359_hilbert_certificate.py --full
+    uv run --no-project --with python-flint==0.9.0 python \\
+        experiments/ordinary_359_hilbert_certificate.py --full
 """
 
 from __future__ import annotations
@@ -42,8 +42,7 @@ try:
     from flint import fq_default_poly_ctx, nmod_poly
 except ModuleNotFoundError as error:
     raise SystemExit(
-        "python-flint 0.9.0 is required; install the project "
-        "excess-certificate extra or run with "
+        "python-flint 0.9.0 is required; run with "
         "'uv run --no-project --with python-flint==0.9.0 python ...'"
     ) from error
 

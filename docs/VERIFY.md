@@ -21,12 +21,12 @@ cargo clippy -p ogdoad --all-targets -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps -p ogdoad
 ```
 
-`cargo test` includes the runnable examples in the API documentation. The
+`cargo test` includes the runnable examples in the README and the API
+documentation. The
 workspace's `default-members` make bare Cargo commands at the root select the
-same core package. CI runs this gate on pushes to `main` and `dev`, the core
-tests again in the release profile the wheels ship with, feature-enabled
-Clippy, and the built-wheel, Python test-suite, and stub checks; `grundy/`,
-Lean, and the papers are opt-in.
+same core package. CI runs this gate on pushes to `main` and `dev`, and the
+core tests again in the release profile; `grundy/`, Lean, and the papers are
+opt-in.
 
 ## Sidecar gates
 
@@ -38,24 +38,6 @@ cargo test -p grundy
 cargo clippy -p grundy --all-targets -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps -p grundy
 ```
-
-For `src/py/` or a core API it calls:
-
-```sh
-cargo check -p ogdoad --features python
-cargo clippy -p ogdoad --features python --all-targets -- -D warnings
-python scripts/generate_stubs.py --check
-python -m unittest discover -s tests/python
-```
-
-The stub check imports the *installed* extension and compares it byte for
-byte with `ogdoad.pyi`, so it is meaningful only after rebuilding and
-installing the wheel (see `CONTRIBUTING.md`). The `tests/python` suite uses only
-the standard library and tests the installed extension the same way: binding
-laws and contracts per scalar world, the Clifford, forms, games, and Weyl
-surfaces, stub-versus-runtime drift, the README and `demo.py` examples, and
-child-process probes for inputs that must raise rather than crash. Known
-defects are pinned as `expectedFailure` tests that name the defect.
 
 For Lean or a load-bearing proof claim:
 
@@ -101,6 +83,12 @@ The Clifford tests `associativity_*` and
 `src/clifford/engine.rs` are the product oracles. New generic operations add a
 focused test before broad suite verification.
 
+`tests/backend_laws.rs` runs one fixed set of Clifford, divided-power,
+linear-map, and conformal laws over every family of scalar backend.
+`tests/deep_games.rs` holds the ignored probe for `Game` values nested past the
+native stack; it aborts until the matching [`ROADMAP.md`](ROADMAP.md) row is
+done.
+
 The Weyl suites are organized by layer:
 
 - `tests/weyl_axioms.rs` checks the optimized standard product against the
@@ -132,24 +120,34 @@ The Weyl suites are organized by layer:
 
 ## Lean boundary
 
-The standalone `formal/` project contains no `sorry`, `admit`, or custom
-`axiom`. `Excess.lean` and five FIFO route-limit modules prove named finite
-propositions with `native_decide`; those declarations additionally depend on
-Lean's generated native-decision axiom. Lean proves named finite constructions
-and algebraic reductions. It does not prove `FifoLinkingTheorem`, the
-universal excess rule, or any theorem merely by defining its proposition. The
-theorem map is [`../formal/README.md`](../formal/README.md).
+The [theorem map](../formal/README.md) identifies the declarations behind
+each paper, their hypotheses and the remaining paper-level steps. In the
+three open problems, Lean checks FIFO public-policy duality and the local
+strategy reductions, algebraic ingredients of the nim-excess disproof and
+gaps, and misère transition-table and heap-record theorems. The arbitrary
+FIFO strategy, exact excess range and unrestricted octal synthesis remain
+open. The Grundy prefix presentations are paper proofs.
+
+The project contains no `sorry`, `admit` or custom `axiom`. Named finite
+certificates in `Excess` and five FIFO modules use `native_decide`, which
+adds a generated native-decision axiom for those declarations. The mixed
+cubic orbit calculations use ordinary kernel `decide`.
 
 ## Maintained experiments
 
-Each script supports only the claims in its module docstring.
+Each experiment supports only the claims in its module documentation. Two run
+on the library, as Cargo examples:
+
+- `gold_form.rs`: Gold forms built from literal mex products, their rank and
+  Arf invariants, and agreement with the library's Gold constructor.
+- `norton_descent.rs`: finite checks of the thermic Norton descent, its layer
+  law, and its nonnumeric counterexamples.
+
+The rest are standalone Python scripts in `experiments/`, independent of the
+library; `ruff.toml` holds their lint settings.
 
 - `linking_game.py`, `echo_solver.py`: the FIFO executable oracle, exact
   minimax, and cross-checks.
-- `gold_form_from_games.py`, `trace_form_arf.py`, `under_descent.py`: checks
-  of the Gold and thermic constructions through the built `ogdoad` Python
-  module (`trace_form_arf.py` reads Arf invariants with Ogdoad's own
-  classifier; `common.py` is its helper).
 - `ordinal_excess_probe.py`, `cyclotomic_3k_family.py`,
   `exception_column_m4.py`, `fermat_selected_screen.py`: bounded excess
   screens. The Fermat screen runs on Conway's tower or, with
@@ -167,6 +165,14 @@ Each script supports only the claims in its module docstring.
   the ordinary-curve realization of Wiedemann's tower, and the Frobenius
   image on the supersingular points `P_n`, with `ord(P_n) = F_n` for
   `2 <= n <= 6`.
+- `excess_search/`: exact row engines for the `0/1/4` excess search.
+  - The reference engine (one sparse model, checked roots) reproduces every
+    OEIS row with `E <= 60000`.
+  - The crossed-binomial v2 engine is validated against OEIS, the reference
+    engine and Peeters' records.
+  - Also included: their row results past 727, Peeters' records as data, and
+    parked design, review and random-model notes.
+  - The [experiment guide](../experiments/excess_search/README.md) identifies the finite row sets, the model assumptions, and the correspondence with the paper.
 - `certificates/`: versioned binary payloads for the certificate verifiers,
   documented in its README.
 
@@ -176,6 +182,6 @@ Named finite objects and source-backed arithmetic tables remain data when
 recomputing them is meaningless or prohibitively expensive: nimber-order
 factors, finite Lenstra rows and certificates, named code and lattice
 catalogues, ADE and Niemeier data, real Clifford and Brauer--Wall cases,
-finite loopy values, and Python dispatch cells. Matrix reductions, blade
+and finite loopy values. Matrix reductions, blade
 signs, Hilbert factors, and closed-form coefficients stay computed rather than
 copied into tables.

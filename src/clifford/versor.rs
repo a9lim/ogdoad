@@ -656,4 +656,15 @@ mod tests {
         let rx = alg.sandwich(&rotor, &x).unwrap();
         assert_eq!(alg.norm2(&rx), alg.norm2(&x));
     }
+
+    #[test]
+    fn right_contraction_lowers_grade_from_the_right() {
+        let alg = euclid(3);
+        let plane = alg.wedge(&alg.e(0), &alg.e(1));
+        assert_eq!(alg.right_contract(&plane, &alg.e(1)), alg.e(0));
+        assert_eq!(alg.right_contract(&plane, &alg.e(0)), -alg.e(1));
+        assert!(alg.right_contract(&plane, &alg.e(2)).is_zero());
+        assert!(alg.right_contract(&alg.e(0), &plane).is_zero());
+        assert_eq!(alg.right_contract(&plane, &plane), alg.scalar(r(-1)));
+    }
 }

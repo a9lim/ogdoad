@@ -96,8 +96,10 @@ pub enum PartizanOutcome {
 /// // on + off = dud: neither player can force a win.
 /// assert_eq!(On.add(&Off), Some(Dud));
 /// assert_eq!(Dud.partizan_outcome(), Some(PartizanOutcome::Draw));
-/// // on absorbs the other stoppers, but over + under is outside the catalogue.
+/// // on absorbs ∗, over, and under, but over + under is outside the catalogue.
 /// assert_eq!(On.add(&Star), Some(On));
+/// // ± = {on|off} is its own negative, and ± + ± = dud.
+/// assert_eq!(PlusMinus.add(&PlusMinus), Some(Dud));
 /// assert_eq!(Over.add(&Under), None);
 /// // Stoppers are ordered off < under < 0 < over < on; dud is confused with all.
 /// assert!(Off < Under && Under < Zero && Zero < Over && Over < On);
@@ -257,10 +259,16 @@ impl LoopyValue {
     /// refuses a drawn value not represented by its named tags.
     ///
     /// The closed cases: `dud` absorbs everything (`dud + G = dud`); `on + off =
-    /// dud`; `on`/`off` absorb every other represented stopper (`on` is `>` every
-    /// stopper); `∗ + ∗ = 0`; `over + over = over`, `under + under = under`,
-    /// `∗ + over = over`, `∗ + under = under`; `s&t + u&v = (s+u)&(t+v)`;
-    /// and `0` is the identity.
+    /// dud`; `on + on = on`, `off + off = off`, and `on`/`off` absorb `∗`,
+    /// `over`, and `under`; `± + ± = dud`; `∗ + ∗ = 0`; `over + over = over`,
+    /// `under + under = under`, `∗ + over = over`, `∗ + under = under`;
+    /// `s&t + u&v = (s+u)&(t+v)`; and `0` is the identity.
+    ///
+    /// `±` is self-negating, so `± + ± = ± − ±`. It equals `dud` because each
+    /// player can always keep a move: a move from one `±` to `on` or `off` is
+    /// answered in the other, leaving `on + off`. For the same reason `on + ±`
+    /// is not `on` (Right moving first answers with `± → off` and draws), and
+    /// that sum is refused.
     pub fn add(&self, other: &LoopyValue) -> Option<LoopyValue> {
         use LoopyValue::*;
         let r = match (*self, *other) {
@@ -269,22 +277,11 @@ impl LoopyValue {
             (On, On) => On,
             (Off, Off) => Off,
             (On, Off) | (Off, On) => Dud,
-            (On, Star)
-            | (Star, On)
-            | (On, Over)
-            | (Over, On)
-            | (On, Under)
-            | (Under, On)
-            | (On, PlusMinus)
-            | (PlusMinus, On) => On,
-            (Off, Star)
-            | (Star, Off)
-            | (Off, Over)
-            | (Over, Off)
-            | (Off, Under)
-            | (Under, Off)
-            | (Off, PlusMinus)
-            | (PlusMinus, Off) => Off,
+            (On, Star) | (Star, On) | (On, Over) | (Over, On) | (On, Under) | (Under, On) => On,
+            (Off, Star) | (Star, Off) | (Off, Over) | (Over, Off) | (Off, Under) | (Under, Off) => {
+                Off
+            }
+            (PlusMinus, PlusMinus) => Dud,
             (Star, Star) => Zero,
             (Over, Over) | (Star, Over) | (Over, Star) => Over,
             (Under, Under) | (Star, Under) | (Under, Star) => Under,
@@ -299,7 +296,10 @@ impl LoopyValue {
                 },
             ) => LoopyValue::onside_offside(a + c, b + d),
             (Over, Under) | (Under, Over) => return None,
-            (PlusMinus, PlusMinus)
+            (On, PlusMinus)
+            | (PlusMinus, On)
+            | (Off, PlusMinus)
+            | (PlusMinus, Off)
             | (PlusMinus, Star)
             | (Star, PlusMinus)
             | (PlusMinus, Over)

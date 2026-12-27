@@ -18,7 +18,7 @@
 //! |---|---|---|
 //! | product   | wedge, reorder **sign** | **binomial** `γ^{[α]}γ^{[β]} = Π_i \binom{α_i+β_i}{α_i} γ^{[α+β]}` |
 //! | coproduct | unshuffle (signed) | **deconcatenation** `Δγ^{[α]} = Σ_{β+γ=α} γ^{[β]} ⊗ γ^{[γ]}` (sign-free) |
-//! | antipode  | grade involution `(−1)^k` | grade involution `(−1)^{|α|}` |
+//! | antipode  | grade involution `(−1)^k` | grade involution `(−1)^{\|α\|}` |
 //! | generators| primitive `e_i` | primitive `γ_i^{[1]}` |
 //!
 //! ## Where characteristic `p` bites (`Γ ≠ Sym`)

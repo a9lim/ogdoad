@@ -1096,4 +1096,23 @@ mod tests {
         assert_eq!(e0_sq, one);
         assert!(lazy.apply_generator(large.dim(), &one).is_none());
     }
+
+    #[test]
+    fn lazy_vector_action_is_linear_and_squares_to_the_metric() {
+        let alg = cl(&[1, -1, 2]);
+        let lazy = lazy_spinor_rep(&alg).unwrap();
+        let one = alg.scalar(r(1));
+        let v = [r(3), r(1), r(2)];
+        let image = lazy.apply_vector(&v, &one).unwrap();
+        let expected = (0..3).fold(alg.zero(), |acc, i| {
+            alg.add(
+                &acc,
+                &alg.scalar_mul(&v[i], &lazy.apply_generator(i, &one).unwrap()),
+            )
+        });
+        assert_eq!(image, expected);
+        // q(3, 1, 2) = 9 - 1 + 8
+        assert_eq!(lazy.apply_vector(&v, &image).unwrap(), alg.scalar(r(16)));
+        assert!(lazy.apply_vector(&v[..2], &one).is_none());
+    }
 }

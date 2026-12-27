@@ -25,676 +25,467 @@
 \maketitle
 
 \begin{abstract}
-Let a finite simple graph be played by opening each vertex into a queue and
-later closing the queue front.  Closing a vertex toggles a binary score by
-its degree into the untouched set.  We study the conjecture that adjoining
-one isolated dummy vertex lets either designated player force terminal score
-zero.  The statement remains open.
-
-The legal schedule is graph-independent.  We associate to every complete
-schedule a vector in the binary edge space whose pairing with the adjacency
-vector is the terminal score.  For a fixed opposing strategy, universal
-success is therefore equivalent to zero lying in the affine hull of the
-compatible terminal vectors.  A score-erased public-policy formulation is
-proved equivalent to the original graph problem by finite-field separation.
-FIFO order further gives a triangular cut-space filtration and exact affine
-recursions for complete reply fans.
-
-We prove or record the strongest current reductions: matching-plus-isolates
-boards are solved for either seat; close-first counterstrategies are
-excluded; every separated public policy has a rank-minimal selected open
-whose complete reply fan is unseparated but leaves a unit of parity debt in
-the old queue; and strategy-relative minimization reduces a counterstrategy
-to two ancestry patterns, a charged-close spike or a protected singleton.
-The unresolved step is a causal factor extension: prefix cancellations must
-be lifted through branch-dependent continuation cosets using strictly earlier
-defender siblings.  Exact countermodels show why positionality, local fan
-identities, unlabelled state-graph cycles, and unrestricted pair descent do
-not provide that extension.  Lean checks the game semantics and the stated
-subsidiary reductions, but neither assumes nor proves the conjecture.  Exact
-minimax through eight real vertices is consistent with it and has no
-universal force.
+Closing the front of a FIFO queue scores its number of untouched neighbors
+modulo two. Can either player force score zero if the board contains an
+isolated vertex? For each fixed attacker policy we express this question
+as affine separation in the binary edge space. Matching boards and
+close-first attacks admit explicit defenses. On a general board, a
+hypothetical winning attack has a minimal score-zero occurrence with one
+of two predecessors. We give a sufficient cancellation identity involving
+continuations at this occurrence and earlier defender replies. Its existence
+in either case remains open.
 \end{abstract}
 
-\section{Introduction}
+\section{The game and the conjecture}\label{sec:game}
 
-Queue layouts constrain graph edges by a FIFO discipline
-\cite{heathrosenberg1992}.  The game considered here instead places the
-vertices themselves in a FIFO queue.  Play determines a family of proper
-activity intervals in the sense of interval graph theory
-\cite{klavik2016}; graph edges only evaluate the resulting schedule.
-
-Let $R$ be a finite set of \emph{real} vertices, let $G$ be a simple graph
-on $R$, and adjoin an isolated vertex $d$.  Two players alternate moves.  A
-designated \emph{defender} seeks terminal score $0\in\mathbb F_2$, while the
-other player seeks score $1$.  Either physical seat may be designated the
-defender.
-
-\begin{conjecture}[isolated-dummy FIFO linking]\label{conj:fifo}
-For every finite simple graph $G$ and isolated dummy $d$, the defender can
-force terminal score zero from the initial state, whichever physical seat is
-designated defender.
-\end{conjecture}
-
-This conjecture is stronger than the theorem needed for the Gold--Arf game
-construction.  That application first chooses a public Witt frame, reducing
-the support graph to a matching plus isolated vertices.  The matching case is
-proved independently; no application elsewhere in Ogdoad depends on
-Conjecture~\ref{conj:fifo}.
-
-The purpose of this article is twofold.  First, it gives a self-contained
-affine formulation of the game and the FIFO contraction calculus.  Second,
-it states the precise remaining theorem after the strongest known local and
-strategy-relative reductions.  Proof, formal verification, exact finite
-evidence, and open assertions are kept separate throughout.
-
-\section{The game and its universal edge moment}\label{sec:game}
-
-Put $V=R\sqcup\{d\}$ and extend $G$ by declaring $d$ isolated.  A state is
-\[
-  s=(U,Q,k,t,g),
-\]
-where $U\subseteq V$ is the untouched set, $Q$ is a list of distinct open
-vertices, $k\in\{0,1\}$ is a ko bit, $t$ is the player to move, and
-$g\in\mathbb F_2$ is the score.  Reachable states have $U\cap Q=\varnothing$.
+Let $G$ be a finite simple graph on a set $R$ of real vertices and add an
+isolated vertex $d$, the \emph{dummy}. In a queue layout the edges obey a
+FIFO discipline \cite{heathrosenberg1992}. Here the players put the
+vertices of $V=R\sqcup\{d\}$ into the queue. One player, the defender,
+wants terminal score zero and the attacker wants score one.
 
 \begin{definition}[moves]\label{def:moves}
-The legal transitions are as follows.
-\begin{enumerate}
-\item $\operatorname{OPEN}(x)$, for $x\in U$, removes $x$ from $U$ and
-      appends it to $Q$.  It sets $k=1$ exactly when the old queue was empty.
-\item $\operatorname{CLOSE}$, when $Q=(f,Q_0)$ and $k=0$, removes $f$ and
-      changes the score by
-      \[
-        \chi_G(f,U)=\deg_G(f,U)\pmod2.
-      \]
-\item If neither an open nor a close is legal, a forced pass clears $k$.
-\end{enumerate}
-Every transition changes the player to move.  The initial state is
-$(V,(),0,t_0,0)$, and a state is terminal when $U=\varnothing$ and $Q=()$.
+A state $(U,Q,k,t,g)$ records the untouched vertices, the FIFO queue of open
+vertices, a ko bit, the player to move, and the score $g\in\mathbb F_2$.
+Initially $U=V$, the queue is empty, and $k=g=0$. Play ends when both
+$U$ and $Q$ are empty. At any other state the moves are
+\begin{itemize}
+\item $\operatorname{OPEN}(x)$ for $x\in U$. Move $x$ from $U$ to the back
+of $Q$ and set $k$ to one exactly when the old queue was empty.
+\item $\operatorname{CLOSE}$ for $Q=(f,Q_0)$ and $k=0$. Remove the front
+$f$ and add $\chi(f,U)=\deg_G(f,U)\bmod 2$ to $g$.
+\item A forced pass if neither move is legal. This clears $k$.
+\end{itemize}
+Every move changes $t$.
 \end{definition}
 
-The rank $4|U|+2|Q|+k$ strictly decreases at every transition.  The game is
-therefore finite and determined by backward induction.  On a reachable
-nonterminal state, ko is set only on a singleton queue created by opening
-onto an empty queue.  A forced pass can occur only after $U$ is empty, so no
-later close can change the score.
+The rank $4|U|+2|Q|+k$ decreases at every move, so backward induction
+determines the winner. A set ko bit protects a singleton just opened onto
+an empty queue. A pass requires $U=\varnothing$, after which every charge
+is zero.
 
-For a complete history $h$, let $o_x$ and $c_x$ be the opening and closing
-times of $x$, and put $I_x=[o_x,c_x]$.  FIFO order makes the opening and
-closing orders identical, hence the intervals are pairwise nonnesting.  Let
+\begin{conjecture}[isolated-dummy FIFO linking]\label{conj:fifo}
+On every such board the defender can force terminal score zero from the
+initial state, in either seat.
+\end{conjecture}
+
+\subsection{The score as an edge vector}
+
+For a complete history $h$, write $I_x=[o_x,c_x]$ for the interval from
+the opening to the closing of $x$. FIFO gives the same opening and closing
+orders, so these intervals form a proper interval representation
+\cite{klavik2016}. In the binary edge space
+$\mathcal E_R=\mathbb F_2^{\binom R2}$ with basis $e_{xy}$ indexed by
+unordered pairs, put
 \[
-  \mathcal E_R=\mathbb F_2^{\binom R2}
+ D(h)=\sum_{\{x,y\}\subseteq R} [I_x\cap I_y=\varnothing]\,e_{xy}.
 \]
-be the binary edge space with basis $xy$ for unordered pairs
-$\{x,y\}\subseteq R$, and define
-\[
-  D(h)=\sum_{\{x,y\}\subseteq R}
-       [I_x\cap I_y=\varnothing],xy.
-\]
-Write $A_G\in\mathcal E_R$ for the adjacency vector of $G$.
 
 \begin{proposition}[interval accounting]\label{prop:interval}
-For every complete history $h$,
-\[
-  g(h)=\langle A_G,D(h)\rangle.
-\]
+For adjacency vector $A_G$, the score is
+$g(h)=\langle A_G,D(h)\rangle$.
 \end{proposition}
-
 \begin{proof}
-Fix an edge $xy$ and suppose that $x$ opens before $y$.  This edge
-contributes to a close charge precisely when $x$ closes while $y$ remains
-untouched.  By FIFO order this is equivalent to $c_x<o_y$, hence to
-$I_x\cap I_y=\varnothing$.  Summing over the edges proves the formula.
+For $o_x<o_y$, an edge $xy$ scores exactly when $x$ closes while $y$ is
+untouched, i.e., $c_x<o_y$. Sum over the edges.
 \end{proof}
 
-Thus the graph does not affect legal play; it is a linear functional applied
-to a universal schedule invariant.
+\section{Solved boards and attacks}\label{sec:proved}
+
+If $G$ is a matching plus isolates, either seat can keep the score zero.
+Whenever possible the defender opens the unique untouched neighbor of a
+charged front, or any untouched vertex if the front has no such neighbor
+or the queue is empty. The next attacker close is then blocked or free
+of charge. With $U$ empty the score is fixed. This is the matching theorem
+used by the Gold--Arf construction after a public Witt frame has been chosen.
+
+\begin{theorem}[parity-cell pairing]\label{thm:cells}
+If $V$ partitions into pairs with an even number of edges between any two
+distinct pairs, the second player can force score zero.
+\end{theorem}
+\begin{proof}
+Answer an open with its mate and a close with the next close. After each
+reply, $U$ is a union of pairs and $Q$ a concatenation of pairs. A mate
+open clears any ko. Closing a pair $A$ scores
+$\sum_{B\subseteq U}e_G(A,B)=0$ modulo two, with $B$ ranging over
+untouched pairs.
+\end{proof}
+
+\begin{theorem}[close-first exclusion]\label{thm:close-first}
+Suppose the attacker closes whenever it can. On any graph, from a reachable
+state with the defender to move and a legal close, the defender can preserve
+the current score at termination. From a score-zero empty queue with the
+defender to move, the defender also wins the variant allowing the attacker
+to stop on its own turn at score one when a close is legal.
+\end{theorem}
+\begin{proof}[Proof outline]
+For the first assertion take a counterexample of smallest rank with front
+$f$. After each defender open $x$ the attacker must close $f$. Minimality
+forces $\chi(f,U\setminus\{x\})=1$ for every $x\in U$. Thus $f$ is
+adjacent to all of $U$, $|U|$ is even, and $\chi(f,U)=0$. With a second
+front $y$ and $|U|\ge3$, two open--close pairs give
+$\chi(y,U\setminus\{x,z\})=0$ for distinct $x,z\in U$. Summing over the
+three pairs of any triple gives $\chi(y,U)=0$. The defender can now drain
+both fronts at zero charge, reopening twice if the queue empties, to reach
+a smaller clear state. For a singleton queue, closing $f$ and testing the
+attacker's next open gives the same punctured-charge condition on the
+odd-sized remainder, which is impossible. The cases $|U|\le2$ follow
+from draining the queue and summing its charges.
+
+For the stopped game, draw an arc $x\to y$ if the attacker wins after the
+first two opens $x,y$. Induction on the carrier, using the two- and
+three-block close calculations and handshaking, assigns each vertex a rank
+in $\{0,1,2\}$ that strictly decreases along every such arc. A winning
+attack from the empty queue would supply an outgoing arc for every first
+open and hence a directed cycle, which strict descent forbids. The full
+rank and endgame calculations are in
+\texttt{Ogdoad.Fifo}.
+\end{proof}
+
+With the dummy present this excludes a close-first attack in either seat.
+If the attacker opens first, reply so the first front has even charge.
+When its original charge is odd, open a neighbor. When it is even, open a
+nonneighbor (the dummy is available if the first open was real). The
+forced close now gives the first case of Theorem~\ref{thm:close-first}.
+A board with no second open already has fixed score. Thus any winning
+attack on the conjectured boards must sometimes open when it could close.
 
 \section{Affine duality}\label{sec:affine}
 
-Fix an attacker seat and a deterministic attacker strategy $S$ in the
-graph-independent schedule tree.  The strategy may depend on the complete
-history.  Let $\mathcal H_S$ be the terminal histories compatible with $S$
-and arbitrary defender choices.
+Fix a seat for the attacker. A \emph{public policy} $S$ selects one legal
+move per attacker occurrence in the schedule tree and retains all defender
+replies. It can distinguish different histories reaching the same queue.
+Let $\mathcal H_S$ be its compatible terminal histories and write
+$A(S)=\operatorname{Aff}_{\mathbb F_2}\{D(h):h\in\mathcal H_S\}$.
+All moments below use real edges, projecting away any dummy coordinates.
 
 \begin{theorem}[affine separation]\label{thm:affine}
-The strategy $S$ forces score one for some graph on $R$ if and only if
-\[
-  0\notin\operatorname{Aff}_{\mathbb F_2}
-       \{D(h):h\in\mathcal H_S\}.
-\]
-Consequently, Conjecture~\ref{conj:fifo} is equivalent, for both choices of
-attacker seat, to
-\[
-  0\in\operatorname{Aff}_{\mathbb F_2}
-       \{D(h):h\in\mathcal H_S\}
-  \qquad\text{for every deterministic }S.
-\]
+$S$ forces score one on some graph on $R$ exactly when $0\notin A(S)$.
 \end{theorem}
-
 \begin{proof}
-If $S$ forces score one on $G$, Proposition~\ref{prop:interval} puts every
-$D(h)$ in the affine hyperplane $\langle A_G,z\rangle=1$, which excludes
-zero.  Conversely, write the affine hull as $a+W$.  If it excludes zero,
-then $a\notin W$, so finite-dimensional separation over $\mathbb F_2$
-gives a linear functional $\ell$ satisfying $\ell(W)=0$ and $\ell(a)=1$.
-Every functional on $\mathcal E_R$ is pairing with the adjacency vector of
-a simple graph on $R$.  The strategy $S$ forces score one on that graph.
+A winning graph pairs to one with every leaf vector by
+Proposition~\ref{prop:interval}, hence with every point of $A(S)$.
+Conversely write $A(S)=a+W$. If it omits zero, extend a basis of $W$
+by $a$ and choose a functional vanishing on $W$ and equal to one on $a$.
+Its coordinates specify the edges of a simple graph on $R$.
+\end{proof}
+
+\begin{theorem}[public-policy duality]\label{thm:public-duality}
+Conjecture~\ref{conj:fifo} holds exactly when $0\in A(S)$ for every
+initial public policy in either attacker seat.
+\end{theorem}
+\begin{proof}
+On a fixed graph a schedule prefix determines its score, so erasing scores
+in a winning attack leaves a policy with the same leaves. Conversely a
+public policy can be played on its separating graph. Apply
+Theorem~\ref{thm:affine} and determinacy.
 \end{proof}
 
 \begin{corollary}[odd response flow]\label{cor:flow}
-The affine condition holds for $S$ if and only if there is an odd formal
-sum of compatible terminal histories whose disjointness vectors sum to zero.
+$0\in A(S)$ exactly when an odd family of compatible histories has
+$\sum_h D(h)=0$.
 \end{corollary}
-
 \begin{proof}
-An affine combination over $\mathbb F_2$ is exactly a linear combination
-whose coefficient sum is one.
+An affine combination over $\mathbb F_2$ has an odd number of nonzero
+coefficients.
 \end{proof}
 
-At attacker nodes such a flow follows the child selected by $S$; at defender
-nodes it may split among an odd number of children.  It is an algebraic
-certificate, not a randomized strategy.
+\section{Computing continuation spaces}\label{sec:calculus}
 
-There is also an exact score-erased formulation.  A \emph{public policy}
-remembers the schedule state and the attacker's selected moves but forgets
-the graph and score.  Its leaf vectors are projected away from coordinates
-incident to $d$.
+\subsection{Contributions at each move}
 
-\begin{theorem}[public-policy duality]\label{thm:public-duality}
-The following statements are equivalent.
-\begin{enumerate}
-\item Conjecture~\ref{conj:fifo} holds.
-\item For either attacker seat, the projected affine response space of every
-      initial public policy contains zero.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-An odd strategy for an isolated-dummy graph forgets its score coordinate to
-give a public policy separated by that graph's adjacency functional.
-Conversely, if the projected affine response space of a public policy omits
-zero, separation supplies a functional on the real edge space.  Regard its
-coordinates as the adjacency vector of a simple graph and declare $d$
-isolated.  The policy lifts, by backward recursion, to an odd strategy for
-that graph.  The two constructions are inverse at the level of existence.
-\end{proof}
-
-Theorem~\ref{thm:public-duality} is useful because it shows that the affine
-problem is not merely a relaxation of the game.  Proving projected affine
-zero for public policies is exactly the original theorem.
-
-\section{The FIFO contraction calculus}\label{sec:calculus}
-
-\subsection{Live stars and complete reply fans}
-
-For a live real set $L$ and $x\in L$, put
-\[
-  s_L(x)=\sum_{y\in L\setminus\{x\}}xy\in\mathcal E_R.
-\]
-The dummy star is zero.  Assign $s_L(x)$ to an open of $x$, measured just
-before the open, and assign zero to closes and passes.
+Let $L=(U\cup Q)\cap R$ be the live real vertices. Give an open of $x$
+the vector $s_L(x)=\sum_{y\in L\setminus\{x\}}e_{xy}$ for real $x$ and
+$s_L(d)=0$ for the dummy, and give a close or pass the zero vector.
 
 \begin{proposition}[live-star identity]\label{prop:star}
-For every complete history,
-\[
-  D(h)=\sum_{x\text{ opened}}s_{L_x}(x),
-\]
-where $L_x$ is the real live set immediately before $x$ opens.
+The move vectors of a complete history sum to $D(h)$.
 \end{proposition}
-
 \begin{proof}
-Suppose $x$ opens before $y$.  The coordinate $xy$ appears when $x$ opens
-and appears again when $y$ opens exactly if $x$ remains live.  The two copies
-then cancel.  It appears once precisely when the activity intervals are
-disjoint.
+If $x$ opens before $y$, coordinate $xy$ occurs at the first open and
+again at the second precisely when $x$ is still live. Only disjoint
+intervals contribute once.
 \end{proof}
 
-For a queue $Q$ and untouched set $U$, write
-\[
-  P_G(Q,U)=e_G(Q,U)\pmod2
-\]
-for the scalar queue cut.  Closing the front changes both $P_G$ and the score
-by the same bit.  Let $P_x$ be the queue cut after opening $x\in U$, and
-$P_{xy}$ the cut after subsequently opening $y\ne x$.
+\begin{theorem}[front splitting]\label{thm:front}
+For real front $f\in L$, put
+$\operatorname{Cut}(L)=\operatorname{span}\{s_L(x):x\in L\}$.
+Then $\mathcal E_L=\operatorname{Cut}(L)\oplus\mathcal E_{L\setminus\{f\}}$.
+Projection along the first summand has coordinates
+$(T_f z)_{ij}=z_{ij}+z_{fi}+z_{fj}$ for $i,j\ne f$.
+\end{theorem}
+\begin{proof}
+Add $\sum_{i\ne f} z_{fi}s_L(i)$ to clear the $f$-row of $z$.
+This gives the displayed formula, which fixes every vector supported away
+from $f$ and kills each star.
+\end{proof}
+
+This is the switching projection for two-graphs \cite{mallows1975}.
+While $f$ stays at the front, opens contribute only cut vectors. Once it
+closes, all subsequent vectors lie in the smaller edge space.
+
+\subsection{What cancels across a defender's replies}
+
+Set $P=e_G(Q,U)\bmod 2$, the queue cut. A close changes $P$ and the score
+by the same bit. Write $P_x,P_{xy}$ for the cuts after successively
+opening distinct $x,y\in U$.
 
 \begin{proposition}[complete reply-fan identity]\label{prop:fan}
-For every well-formed state,
-\[
-  \sum_{y\in U\setminus\{x\}}P_{xy}=|U|P_x
-  \qquad\text{in }\mathbb F_2.
-\]
-If $|U|$ is even, the second-open replies form an odd family with zero
-aggregate cut.  If $|U|$ is odd and the old queue is nonempty, adjoining the
-legal front close, translated by its score charge, again gives an odd family
-with zero aggregate cut.
+$\sum_{y\in U\setminus\{x\}}P_{xy}=|U|P_x$ in $\mathbb F_2$.
+If $|U|$ is even, the second opens form an odd family with aggregate cut
+zero. For odd $|U|$ and nonempty old queue, adjoining the legal close reply
+with its cut translated by its charge gives the same conclusion.
 \end{proposition}
-
 \begin{proof}
-If $\deg_L$ is degree in the live graph, then
+Each open adds its degree in the live graph to the cut and preserves that
+graph. The sum of the live degrees over $U$ is $P$ by handshaking. Thus
 \[
-  P_{xy}=P_G(Q,U)+\deg_L(x)+\deg_L(y).
+ \sum_{y\ne x,\ y\in U}P_{xy}
+ =(|U|-1)P_x+P+\deg_L(x)=|U|P_x,
 \]
-Handshaking gives $\sum_{u\in U}\deg_L(u)=P_G(Q,U)$.  Summing the first
-identity over $y\ne x$ gives the formula.  The parity consequences follow by
-counting the replies; in the odd case the translated close contributes the
-missing copy of $P_x$.
+where dummy degree is zero. A close reply has translated cut $P_x$.
+If the old queue is empty, ko blocks this reply.
 \end{proof}
 
-The only nonterminal local exception is an odd untouched set with empty
-queue: the first open sets ko and there is no close reply.  More importantly,
-Proposition~\ref{prop:fan} cancels only prefix cuts.  Below its children the
-attacker chooses different continuation cosets.
-
-\subsection{Continuation cosets}
-
-At a node $q$ of a fixed attacker strategy, let $\Lambda_q$ be the compatible
-terminal leaves.  For $\epsilon\in\mathbb F_2$, define
-\[
-  \mathcal C_q^\epsilon=
-  \left\{\sum_{\lambda\in\Lambda_q}e_\lambda D_q(\lambda):
-          \sum_\lambda e_\lambda=\epsilon\right\}.
-\]
-Then $W_q=\mathcal C_q^0$ is a vector space and
-$A_q=\mathcal C_q^1$ is a nonempty affine $W_q$-coset.
+A reply also commits the policy to its own continuation. For each
+occurrence $q$, let $A_q$ be the affine hull of sums of \emph{future}
+move vectors over its compatible terminal branches. Its direction space
+$W_q$ consists of all even sums of such branch moments.
 
 \begin{proposition}[affine Bellman recursion]\label{prop:convolution}
-Suppose a defender node $q$ has children $q_m$ with move vectors $c_m$.
-Choose $a_m\in A_{q_m}$ and one child $m_0$.  Then
+At a defender node let $m$ index the legal moves, $q_m$ their children,
+and $c_m$ their move vectors. Choose $a_m\in A_{q_m}$, set $b_m=c_m+a_m$,
+and fix $m_0$. Then
 \[
-\begin{aligned}
-W_q&=\sum_mW_{q_m}+
- \operatorname{span}\{(c_m+a_m)+(c_{m_0}+a_{m_0}):m\ne m_0\},\\
-A_q&=c_{m_0}+a_{m_0}+W_q.
-\end{aligned}
+ W_q=\sum_m W_{q_m}+\operatorname{span}\{b_m+b_{m_0}:m\ne m_0\},
+ \qquad A_q=b_{m_0}+W_q .
 \]
 At an attacker node with selected child $q'$ and move vector $c$,
 $W_q=W_{q'}$ and $A_q=c+A_{q'}$.
 \end{proposition}
-
 \begin{proof}
-A leaf family splits uniquely among the child leaf sets.  Internal even
-families give $\sum_mW_{q_m}$.  Relative to the odd profile supported at
-$m_0$, every other odd child-parity profile is obtained by toggling $m_0$
-with another child.  These toggles give the displayed generators.  The
-attacker formula is immediate because only one child remains.
+The parent hull is generated by the translated child cosets $b_m+W_{q_m}$.
+Differences within each coset give its directions. Differences between its
+base and the reference base give the remaining generators.
 \end{proof}
 
-If an antichain $\mathcal F$ meets every terminal branch below a root once,
-and $\Gamma_q$ is the root-to-$q$ prefix moment, iteration gives
+Write $\Gamma_q$ for the sum of move vectors from the root to $q$.
+Iterating the recursion over an antichain $\mathcal F$ meeting every branch
+once gives, for any choices $a_q\in A_q$,
 \[
-  A_{\mathrm{root}}=
-  \operatorname{Aff}\{\Gamma_q+a_q:q\in\mathcal F\}
-  +\sum_{q\in\mathcal F}W_q.
+ A(S)=\operatorname{Aff}\{\Gamma_q+a_q:q\in\mathcal F\}
+       +\sum_{q\in\mathcal F}W_q .
 \]
-This is the exact interface between local prefix cancellation and correlated
-future play.
+The formula keeps the prefix attached to the branch that supplies its
+continuation. A zero aggregate cut alone leaves the continuation terms
+undetermined.
 
-\subsection{Front deletion}
+\section{Two minima in a separated policy}\label{sec:normal}
 
-For a current live set $L$ and real queue front $f\in L$, put
-\[
-  \operatorname{Cut}(L)=\operatorname{span}\{s_L(x):x\in L\}.
-\]
+Suppose $0\notin A(S)$ and let $\ell$ separate it from zero. There are two
+ways to minimize inside this policy. The first uses the value of the
+remaining move vectors. The second uses the score already accumulated on
+the graph of $\ell$.
 
-\begin{theorem}[front splitting]\label{thm:front}
-There is a canonical direct sum
-\[
-  \mathcal E_L=\operatorname{Cut}(L)\oplus
-  \mathcal E_{L\setminus\{f\}}.
-\]
-The projection to the second summand is
-\[
-  (T_fz)_{ij}=z_{ij}+z_{fi}+z_{fj},
-  \qquad i,j\ne f.
-\]
-It kills every live star and fixes vectors supported away from $f$.
-\end{theorem}
+\subsection{The separator on continuations}
 
-\begin{proof}
-The formula kills $s_L(f)$ and, for $x\ne f$, cancels the $ij$ and $fi$
-coordinates of $s_L(x)$.  It plainly fixes
-$\mathcal E_{L\setminus\{f\}}$.  The only relation among the live stars is
-$\sum_{x\in L}s_L(x)=0$, so
-$\dim\operatorname{Cut}(L)=|L|-1$.  The dimensions add to
-$\binom{|L|}{2}$, proving the direct sum.
-\end{proof}
-
-The operator $T_f$ is the $f$-chart of the usual switching/coboundary
-correspondence for two-graphs \cite{mallows1975}.  While $f$ remains at the
-front, every open contributes a cut vector; after $f$ closes, all later
-contributions lie in the smaller edge space.  FIFO order therefore gives a
-triangular filtration.  It does not let one choose continuation
-representatives independently of the prefixes: doing so would replace the
-correlated affine set in the preceding frontier formula by a larger Cartesian product.
-
-\section{Proved regimes}\label{sec:proved}
-
-\subsection{Paired boards}
-
-\begin{theorem}[parity-cell pairing]\label{thm:cells}
-Suppose $V$ has a partition $\mathcal M$ into two-element cells satisfying
-\[
-  e_G(A,B)=0\pmod2
-  \qquad(A,B\in\mathcal M, A\ne B).
-\]
-Then the second player can force terminal score zero.
-\end{theorem}
-
-\begin{proof}
-After the first player opens one member of a cell, open its mate; after the
-first player closes the front member of a cell, close the next front.  The
-untouched set remains a union of cells and the queue a concatenation of
-cells.  Ko causes no exception because an open onto an empty queue is
-answered by the mate open.  If $A=\{a,a'\}$ closes while the untouched set
-is a union of cells, its total charge is
-\[
-  \deg_U(a)+\deg_U(a')=
-  \sum_{B\subseteq U}e_G(A,B)=0.
-\]
-Every close occurs in one such pair.
-\end{proof}
-
-There is a separate constructive theorem for matching-plus-isolates boards:
-either physical seat, when designated defender, can force score zero.  Its
-safe-front induction is the exact theorem used by the Gold--Arf realization.
-Theorem~\ref{thm:cells} is neither needed to strengthen that application nor
-sufficient for arbitrary graphs.
-
-\subsection{Close-first strategies}
-
-Call an attacker \emph{close-first} when it closes whenever the queue is
-nonempty and ko is clear, and opens only when a close is unavailable.
-
-\begin{theorem}[close-first exclusion]\label{thm:close-first}
-The following statements hold for every finite graph.
-\begin{enumerate}
-\item From a clear state with nonempty queue and the defender to move, the
-      defender can force future score increment zero against a close-first
-      attacker.
-\item From a score-zero empty-queue root with the defender to move, the same
-      remains true if the attacker may stop and claim a win at a clear
-      score-one state.
-\end{enumerate}
-No dummy or cardinality hypothesis is required.
-\end{theorem}
-
-\begin{proof}[Proof outline]
-For the first assertion, choose a counterexample of minimum remaining rank
-and write the front as $f$.  Opening each $x\in U$ before the forced close
-shows that every punctured charge
-$\deg_{U\setminus\{x\}}(f)$ must equal one.  Hence $f$ is adjacent to every
-member of $U$, $|U|$ is even, and $\deg_U(f)=0$.  Comparing two-open
-prefixes at the next front makes its row constant on $U$ and neutral as
-well.  Closing the neutral fronts produces a smaller counterexample, a
-contradiction.  The cases $|U|\le1$ and a queue of length one are the direct
-endgames of the same calculation.
-
-For the stopped empty-root statement, call an ordered pair $x\to y$ bad when
-the stopped attacker wins from the queue $(x,y)$.  Three zero-charge
-absorbers and the handshaking identities attach to every vertex a rank in
-$\{0,1,2\}$ which strictly decreases along each bad arc.  If the root were
-bad, every possible first open would have an outgoing bad reply, so the
-finite bad-arc graph would contain a directed cycle.  Strict rank descent
-forbids such a cycle.  Strong induction on the remaining carrier closes the
-absorber argument.
-\end{proof}
-
-Thus every hypothetical counterstrategy at the isolated-dummy root contains
-a node at which it opens although a close is legal.  This fact is global
-only after the actual strategy ancestry is retained.
-
-\section{Normal form of a hypothetical counterstrategy}\label{sec:normal}
-
-Two complementary minima describe the current frontier.  One is dual and
-graph-free; the other is taken inside a fixed odd strategy on its separating
-graph.
-
-\subsection{The public separator minimum}
-
-Suppose an initial public policy omits projected zero.  Choose a separating
-functional $\ell$, and evaluate every live-star prefix by $\ell$.  A policy
-occurrence lies on \emph{sheet} $b\in\mathbb F_2$ when its prefix value plus
-the constant affine value of its continuation coset is $b$.
+Every occurrence $q$ lies on a \emph{sheet} $b_q$, the constant value of
+$\ell$ on $A_q$. Indeed $\Gamma_q+A_q\subseteq A(S)$, so
+$b_q=1+\ell(\Gamma_q)$. The root lies on sheet one, leaves on sheet zero,
+and traversing a move of vector $c$ adds $\ell(c)$ to the sheet.
 
 \begin{theorem}[separator normal form]\label{thm:separator}
-In a constantly-one initial public policy, choose a sheet-one occurrence of
-minimum remaining rank while the dummy is live.  Then:
-\begin{enumerate}
-\item it is an attacker occurrence and its selected move is a real open
-      $\operatorname{OPEN}(v)$ of separator increment one;
-\item the selected child and every edge in its complete defender reply fan
-      lie on sheet zero and have separator increment zero;
-\item the old queue $Q$ is nonempty and
-      \[
-        \sum_{q\in Q}\ell\bigl(\pi_d s_L(q)\bigr)=1,
-      \]
-      where $L$ is the current live real set and $\pi_d$ deletes
-      dummy-incident coordinates;
-\item the resulting legal close sibling enters a selected sheet-zero
-      continuation, but need not select another close.
-\end{enumerate}
+Choose a sheet-one occurrence of minimum remaining rank. At an attacker
+node the selected move is a real open $v$ of increment one. Its child and
+all defender replies there lie on sheet zero, and each reply has increment
+zero. The old queue satisfies
+\[
+ \sum_{q\in Q}\ell(s_L(q))=1 .
+\]
+In particular, a close reply is legal and leads back to an attacker
+occurrence on sheet zero. At a defender minimum the dummy has already
+left $U$, $U$ is nonempty, closing is blocked, and every available open has
+increment one. Thus an untouched dummy forces the attacker case.
 \end{theorem}
-
-\begin{proof}[Proof outline]
-Rank minimality excludes a sheet-one selected child.  A selected close or
-pass has zero live-star increment, so the selected move must be a real open
-of increment one.  Every defender child must be present in the policy; a
-sheet-one child would contradict minimality, giving the complete zero sheet.
-The dummy open is among these zero-increment children while the dummy is
-live.  Summing the live-star evaluations over the complete open fan and using
-handshaking moves the odd partner of $v$ into the already open queue, giving
-the displayed debt relation.  In particular $Q$ is nonempty and close is legal.  Sheet
-recursion gives the last statement, but imposes no action-type constraint on
-the next selected move.
+\begin{proof}
+All proper descendants of the minimum have sheet zero. Every outgoing
+move at the minimum therefore has increment one, ruling out a close,
+pass, or dummy open. This gives the defender case. At an attacker
+minimum the real open $v$ preserves $L$. Each remaining untouched star
+has evaluation zero because its open is a defender reply between
+sheet-zero nodes. The sum of all live stars is zero, while $v$ contributes
+one. The old queue supplies the other unit and hence was nonempty.
+Opening $v$ therefore cleared ko. Closing the front is now possible, but
+the next attacker move is policy-selected.
 \end{proof}
 
-The theorem locates the missing parity partner exactly: it is FIFO debt,
-not another legal open sibling.
-
-\subsection{The strategy-relative minimum}
-
-On a fixed separating graph, minimize a score-zero failure inside one exact
-odd strategy while retaining its root prefix and its complete immediate
-defender fan.
+\subsection{The accumulated score on the separating graph}
 
 \begin{theorem}[minimal-bad ancestry]\label{thm:bad}
-Every such minimum has one of two predecessor forms:
-\begin{enumerate}
-\item a unit-charged close followed by a score-neutral selected suffix
-      (the \emph{charged-close spike});
-\item an open onto an empty queue, producing a ko-protected singleton.
-\end{enumerate}
-A neutral-close predecessor and a clear-open predecessor are impossible.
+Within the attack on the graph of $\ell$, choose a score-zero occurrence
+$h$ minimizing $(\operatorname{rank},|U|)$ lexicographically. The attacker
+selects a unit-charged close there, after which every compatible move
+preserves score one. Its immediate defender predecessor has one of two forms.
+\begin{itemize}
+\item At score one, the defender closes a unit-charged front. Together
+with the attacker's selected close this gives the spike $1,0,1$.
+\item At score zero with a ko-protected singleton $(f)$, the defender
+opens $x$ to make the clear queue $(f,x)$. The attacker then closes $f$.
+\end{itemize}
 \end{theorem}
+\begin{proof}
+All proper descendants have score one. A terminal leaf of this attack has score one. At a defender node with $U\ne
+\varnothing$, an open preserves zero, and with $U=\varnothing$ every move
+does. Hence $h$ is an attacker node whose selected move changes the score.
+Only a charged close can do this, so $h$ has a clear queue with front $f$
+and a nonempty untouched set. In particular it has a defender parent.
 
-\begin{proof}[Proof outline]
-Score translation identifies the odd continuation below a unit-charged close
-with a neutral continuation on the opposite sheet.  Choosing a rank-minimal
-score-zero occurrence forces every proper selected descendant on that sheet
-to be pointwise score-neutral.  A neutral close would therefore expose a
-strictly smaller failure.  For a clear open, combine the close sibling with
-the complete family of open siblings.  The queue-cut and live-star fan
-identities cancel the common prefix, while the fixed-front contraction
-eliminates the remaining local leaf.  This again gives a smaller failure.
-The only open not covered by that fan is the ko-protected opening onto an
-empty queue, and the only surviving close is unit charged.
+A pass into $h$ would leave $U$ empty. If the parent close were neutral,
+its score would be zero. An open sibling has the same rank as $h$ and
+one fewer untouched vertex, contradicting the tie-break. A charged
+parent close gives the first alternative.
+
+Suppose the parent opens $x$. An empty parent queue would leave $h$
+ko-protected. If the parent itself has ko, it is a singleton, giving the
+second alternative. Otherwise its front is already $f$. Write $U_0$ for
+the parent's untouched set. For each $z\in U_0$, the open sibling has score
+zero and the same rank as $h$. Its selected close of $f$ must therefore
+score one, so $\chi(f,U_0\setminus\{z\})=1$ for every $z$. The front's
+adjacency row on $U_0$ is constant. It must be all ones, giving
+$\chi(f,U_0)=0$ and $|U_0|$ even.
+
+The parent's close sibling consequently has score zero and the same rank.
+It must select a charged close of a next front $y$, hence $\chi(y,U_0)=1$.
+In each open sibling the defender can close $y$ just after the selected
+close of $f$. This proper descendant must retain score one, so
+$\chi(y,U_0\setminus\{z\})=0$ for every $z$. Thus $y$ is adjacent to all
+of the even set $U_0$, contradicting $\chi(y,U_0)=1$.
 \end{proof}
 
-Every score-one root prefix also has a last unit-charged close followed by a
-neutral suffix.  The queued separator-debt vertex from
-Theorem~\ref{thm:separator} can either survive behind that front or be opened
-inside the suffix.  Ko legality and score parity do not identify it with the
-charging neighbor in either order.  Relating the two minima therefore
-requires their common initial-root ancestry.
+The two minima may occur on different branches. On any path from the
+root to score one, the last charged close precedes a neutral suffix.
+A vertex still queued at the endpoint either survived behind that front
+or opened during the suffix. Both orders occur on legal paths. Identifying
+the queued separator debt with the neighbor responsible for that close
+requires information about the policy along the path.
 
-\section{The causal factor extension}\label{sec:factor}
-
-For a node $q$ in the fixed attacker strategy, retain the continuation coset
-$A_q=a_q+W_q$ of Section~\ref{sec:calculus}.  Let $\Gamma_q$ be the
-root-to-$q$ prefix moment, projected away from dummy coordinates.
+\section{The remaining factor extension}\label{sec:factor}
 
 \begin{proposition}[ancestry factor interface]\label{prop:factor}
-Let $q_1,\ldots,q_{2r+1}$ be occurrences in the same strategy tree.  Choose
-$a_i\in A_{q_i}$ and $d_i\in W_{q_i}$.  If
+Take an odd list of occurrences $q_i$ in one policy and choose
+$a_i\in A_{q_i}$ and $d_i\in W_{q_i}$. If
 \[
-  \sum_i(\Gamma_{q_i}+a_i)=\sum_i d_i,
+ \sum_i(\Gamma_{q_i}+a_i)=\sum_i d_i ,
 \]
-then the projected affine response space at the root contains zero.
+then $0\in A(S)$.
 \end{proposition}
-
 \begin{proof}
-Because $d_i$ is an even continuation direction,
-$a_i+d_i\in A_{q_i}$.  Lifting each point through its actual ancestry gives
-$\Gamma_{q_i}+a_i+d_i$ in the root affine response space.  An odd sum of
-points in one affine space remains in that space, and
-the displayed factor identity makes the sum zero.
+Each $\Gamma_{q_i}+a_i+d_i$ belongs to $A(S)$ by lifting along the actual
+prefix. Their odd sum belongs to $A(S)$ and equals zero.
 \end{proof}
 
-Without restrictions on the $q_i$, Proposition~\ref{prop:factor} is
-tautological: one may choose the root.  Its content is to build the odd family
-causally from the complete defender fans exposed by
-Theorems~\ref{thm:separator} and~\ref{thm:bad}.
+At the minimum $h$ of Theorem~\ref{thm:bad}, fix $b_h=\Gamma_h+a_h$
+with $a_h\in A_h$. Following its branch gives directions $W_h$, including
+those from its descendants. Further directions can come from branches
+leaving that path at earlier defender choices. For each allowed off-path
+occurrence $q$, write $b_q=\Gamma_q+a_q$, $a_q\in A_q$, and put
+\[
+ M_h=W_h+\sum_q W_q+
+       \operatorname{span}\{b_q+b_{q'}:q,q'\text{ off path}\}.
+\]
+Changing base representatives preserves the membership question
+$b_h\in M_h$. A representation in $M_h$ cancels $b_h$ using even sums
+of off-path points and continuation directions. Each direction in turn
+is the sum of two points lifted from its own occurrence.
 
 \begin{conjecture}[causal factor extension]\label{conj:factor}
-For every separated initial public policy, the charged-close-spike or
-protected-singleton frontier admits an odd family of occurrences satisfying
-that factor identity, using descendant continuation directions together with
-strictly earlier defender siblings.
+Every separated initial policy admits such a minimum $h$ and occurrences
+from its earlier defender siblings for which $b_h\in M_h$, in either
+predecessor case.
 \end{conjecture}
 
 \begin{theorem}[reduction to causal factor extension]\label{thm:reduction}
-Conjecture~\ref{conj:factor} implies
-Conjecture~\ref{conj:fifo}.
+Conjecture~\ref{conj:factor} implies Conjecture~\ref{conj:fifo}.
 \end{theorem}
-
 \begin{proof}
-If FIFO linking failed, Theorem~\ref{thm:public-duality} would give a
-separated initial public policy.  Theorems~\ref{thm:separator} and
-\ref{thm:bad} reduce it to one of the two stated frontiers.
-Conjecture~\ref{conj:factor} and Proposition~\ref{prop:factor} would put zero
-in its root response space, contradicting separation.
+Failure of linking gives a separated policy by Theorem~\ref{thm:public-duality}.
+The conjectured representation, together with $b_h$, supplies the odd
+family in Proposition~\ref{prop:factor}. This contradicts separation.
 \end{proof}
 
-Equivalently, if $h$ is the selected minimal-bad occurrence,
-$b_h=\Gamma_h+a_h$, and $M_h$ is generated by frontier continuation spaces
-and even sums of off-spine decorated points, the remaining membership is
-\[
-  b_h\in M_h.
-\]
-The separating graph pairs to one with $b_h$ and annihilates $M_h$ in a
-hypothetical counterexample.  The issue is therefore not another scalar
-parity identity; it is compatible selection across correlated continuations.
+\subsection{Why earlier replies matter}
 
-\subsection{Sharp limits of local globalization}
+An exact five-vertex example has a reachable charged spike at which the
+three local sibling continuations fail the factor identity for every
+choice of representatives. At an earlier defender node a winning even
+reply prevents extension of this local attack to the root.
+Other proved obstructions constrain a possible extension as follows.
 
-The following statements are proved by explicit finite games or exact affine
-models.  They delimit, but do not refute, Conjecture~\ref{conj:factor}.
-\begin{enumerate}
-\item Every odd-winning state has a canonical full-state positional strategy.
-      Nevertheless, equal public states may lie on opposite score sheets,
-      and cycles in the quotient state graph can carry a nonzero edge label.
-\item The history-occurrence tree is acyclic and has injective edge boundary.
-      Hence an unlabelled tree or state-DAG cycle supplies no zero moment by
-      itself.
-\item A neutral isolated-dummy open/close square transports schedules exactly,
-      but deleting the dummy reverses the controller of the intervening real
-      events.  Root outcome values do not contain enough contextual data to
-      splice the two sides.
-\item A complete zero-prefix fan transports the affine unit into its
-      continuation residue.  Immediate fan completeness does not force an
-      earlier sibling to select the lag-removing close.
-\item Unrestricted equal-degree, zero-second-moment pair descent is false on
-      $K_{1,4}$.  This graph has no isolated vertex; adjoining an isolated
-      dummy repairs the displayed pair, but no dummy-conditioned induction is
-      known.
-\item No uniformly bounded number of terminal response vectors can witness
-      every required affine zero: causal simplex examples have unbounded
-      minimal odd support.
-\end{enumerate}
-Each item removes a tempting loss of information.  None constructs an
-arbitrary-order counterexample to FIFO linking.
+\begin{itemize}
+\item A canonical positional odd strategy exists on full states. Erasing
+score can merge opposite sheets. A history tree has injective edge
+boundary, while an undirected cycle after state identification can have
+nonzero total edge label.
+\item A neutral dummy open/close square transports schedules, but deleting
+the dummy switches the controller of intervening real events. Root
+outcomes alone do not determine the splice. Similarly a complete fan can
+cancel its prefix while an earlier sibling declines the required close.
+\item Equal-degree, zero-second-moment pair descent fails on $K_{1,4}$.
+Adding a dummy repairs that pair. A dummy-conditioned induction remains
+open.
+\item For each $r\ge1$ a reachable subtree projects onto the vectors
+$\{\mathbf1\}\cup\{\mathbf1+e_i:1\le i\le r\}$ of $\mathbb F_2^r$, where
+$\mathbf1$ is the all-ones vector and $e_i$ the $i$-th coordinate vector.
+An odd sum vanishes
+only if it uses each $\mathbf1+e_i$ and, for even $r$, also $\mathbf1$.
+The required support thus grows with $r$.
+\end{itemize}
 
-\section{Formal verification and finite evidence}\label{sec:evidence}
+\section{Verification and finite evidence}\label{sec:evidence}
 
-The formal development uses Lean~4 \cite{demouraullrich2021} and Mathlib
-\cite{mathlib2020}.  The import-only paper entry point gathers the unified
-\texttt{FifoFrontier} surface.  Its mathematical boundary is summarized in
-Table~\ref{tab:formal}.
+The Lean~4 and Mathlib formalization \cite{demouraullrich2021,mathlib2020}
+collects the game results in \texttt{FifoFrontier}
+(Table~\ref{tab:formal}). \texttt{FifoLinkingTheorem} names the open
+proposition. The factor interface is checked conditionally on its inputs.
 
 \begin{table}[ht]
-\centering
-\small
-\begin{tabular}{p{0.27\textwidth}p{0.63\textwidth}}
+\centering\small
+\begin{tabular}{p{0.24\textwidth}p{0.66\textwidth}}
 \hline
-Formal group & Kernel-checked content \\
+Formal results & Scope \\
 \hline
-Game semantics & Legal transitions, rank descent, determinacy, score
-translation, terminal and singleton tails, and edgeless boards. \\
-Affine/public duality & Strategy-indexed affine spaces, public-policy
-response spaces, separator reconstruction by isolated-dummy graphs, and the
-equivalence in Theorem~\ref{thm:public-duality}. \\
-Local contraction & Live-star and queue-cut identities, complete reply fans,
-front normalization, matching-plus-isolates, and close-first exclusion. \\
-Counterstrategy normal form & Public separator minimality, queued debt,
-canonical positional strategies, last-charged-close decomposition, and the
-two surviving cases of Theorem~\ref{thm:bad}. \\
-Boundary models & The exact failures of unlabelled state-DAG incidence,
-unrestricted pair descent, local third-sibling selection, score-only block
-splicing, and dummy deletion. \\
+Game and affine duality & Rank, determinacy, score translation, terminal
+and singleton tails, edgeless boards, policy projection and separator
+reconstruction. \\
+Local strategies & Star and cut identities, complete reply fans, front
+normalization, matching boards and close-first exclusion. \\
+Ancestry & Separator minimum and queued debt, score-zero minimum with its
+two predecessors, positional strategies and last charged close. \\
+Route limits & Labelled state identifications, pair descent, local sibling
+selection, score-only splicing and dummy deletion. Some finite models use
+\texttt{native\_decide}. \\
 \hline
 \end{tabular}
-\caption{Lean-checked content relevant to the FIFO frontier.}
-\label{tab:formal}
+\caption{Scope of the Lean results.}\label{tab:formal}
 \end{table}
 
-The proposition named \texttt{FifoLinkingTheorem} in the formal development
-is a definition of the open target.  It is neither an axiom nor a theorem.
-No collection of the subsidiary modules is presented as a kernel-checked
-proof of Conjecture~\ref{conj:fifo}.  The formal project contains no
-\texttt{sorry}, \texttt{admit}, or custom axiom for this problem.
+Exact minimax in \texttt{experiments/linking\_game.py} finds a defense
+for both seats on every nonisomorphic graph through eight real vertices
+plus the dummy. The eight-vertex layer consists of $12{,}346$ classes
+enumerated with nauty \cite{mckaypiperno2014}.
 
-The executable model performs exact minimax on the same transition system.
-With one isolated dummy adjoined, every nonisomorphic graph through eight
-real vertices is even-winning for either designated seat.  At eight real
-vertices the exhaustive layer contains $12{,}346$ graph classes, enumerated
-with the nauty toolchain \cite{mckaypiperno2014}.  This is an exact finite
-census, not a proof for arbitrary order.
-
-One exact nine-real-vertex example shows the sharpness of the first-seat
-selector.  On real vertices $0,\ldots,8$ take
+At nine real vertices the first reply can already be unique. On
+$R=\{0,\ldots,8\}$ take edges
 \[
 \begin{split}
-E=\{&01,02,03,04,05,06,07,08,13,15,25,28,34,35,36,37,38,\\
-    &46,57,67,68,78\}.
+ E=\{&01,02,03,04,05,06,07,08,13,15,25,28,34,35,36,37,38,\\
+     &46,57,67,68,78\}.
 \end{split}
 \]
-After the attacker opens $0$, every real reply loses under exact minimax;
-only the dummy reply wins.  That winning child also has the direct parity-cell
-certificate
-\[
-  \{0,d\},\quad\{1,2\},\quad\{3,8\},\quad\{4,5\},\quad\{6,7\}.
-\]
-Thus even the first local selector can depend essentially on the dummy.  The
-example is not an arbitrary-order obstruction.
-
-\section{Conclusion}
-
-The isolated-dummy FIFO linking problem is exactly an affine response problem
-in the real binary edge space.  Interval disjointness, live-star sums,
-queue-cut parity, and front deletion are compatible descriptions of the same
-invariant.  They solve paired boards, exclude close-first strategies, and
-reduce any hypothetical counterstrategy to a precise ancestry-sensitive
-normal form.
-
-The remaining theorem is the causal factor extension.  A rank-minimal public
-separator leaves its parity partner as debt in the old queue, while a
-strategy-relative minimum leaves either a charged-close spike or a protected
-singleton.  The task is to select an odd family of strictly earlier defender
-siblings whose decorated prefixes and continuation directions cancel that
-debt.  Until such a factor is proved, or an arbitrary-order separated policy
-is constructed, Conjecture~\ref{conj:fifo} remains open.
+After the attacker opens $0$, every real reply loses under exact minimax.
+The dummy wins by the pairing of Theorem~\ref{thm:cells} with cells
+$\{0,d\},\{1,2\},\{3,8\},\{4,5\},\{6,7\}$. The general question is whether
+some defense always exists.
 
 \bibliographystyle{plainnat}
 \bibliography{linking_affine}

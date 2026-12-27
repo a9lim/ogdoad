@@ -91,5 +91,5 @@ cargo test -p ogdoad
 cargo clippy -p ogdoad --all-targets -- -D warnings
 ```
 
-Changes to `Scalar`, rendering, or a bound backend also require the Python
-feature and stub checks listed in the root `AGENTS.md`.
+`tests/backend_laws.rs` runs the generic engine over every backend family; add
+a line there for a new one.

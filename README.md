@@ -2,14 +2,12 @@
 
 [![CI](https://github.com/a9lim/ogdoad/actions/workflows/ci.yml/badge.svg)](https://github.com/a9lim/ogdoad/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/ogdoad)](https://crates.io/crates/ogdoad)
-[![PyPI](https://img.shields.io/pypi/v/ogdoad)](https://pypi.org/project/ogdoad/)
 [![docs.rs](https://img.shields.io/docsrs/ogdoad)](https://docs.rs/ogdoad)
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 
 Ogdoad is a pure-Rust library for Clifford and Weyl algebras, quadratic forms,
 and combinatorial games over exact, finite, local, and transfinite coefficient
-systems. Optional PyO3 bindings expose selected concrete backends without
-entering the generic math core.
+systems. It has no dependencies.
 
 Metrics may be degenerate, and characteristic two is first-class: the
 quadratic and polar data stay independent,
@@ -60,7 +58,6 @@ Representation limits are part of the API:
 | `src/forms/` | quadratic-form classification, characteristic-two Arf/Brown/Dickson theory, Clifford centers, Witt/Brauer and low Milnor symbols, Springer and local--global arithmetic, Hermitian and symplectic forms |
 | `src/forms/integral/` | lattices, discriminant forms, codes, theta series, genera, neighbors, and Weyl-group reflections as Pin versors |
 | `src/games/` | impartial, partizan, misère, loopy, thermographic, Witt--FIFO/Brown, octal-certificate, Hackenbush, and game-exterior constructions |
-| `src/py/` | optional per-backend PyO3 bindings; scalar worlds never mix at runtime |
 | `src/linalg/` | crate-private shared linear algebra |
 | `grundy/` | unpublished typed ruleset language built on the public API |
 | `formal/` | separately pinned Lean 4 development |
@@ -91,7 +88,6 @@ As a dependency:
 
 ```sh
 cargo add ogdoad
-python -m pip install ogdoad    # Python 3.9 or newer
 ```
 
 The [API documentation](https://docs.rs/ogdoad) opens each pillar with
@@ -103,81 +99,61 @@ instruments:
 cargo run --example tour        # verified core
 cargo run --example weyl        # Weyl algebras, centres, p-symbols
 cargo run --example tropical    # thermography as tropical arithmetic
+cargo run --example gold_form   # Gold forms from coin-turning games
+cargo run --release --example norton_descent
 cargo run --release --example octal_hunt
 ```
 
 `bent_route`, `interactive_kernel`, `loopy_quadric`, and `misere_quotient`
-are further bounded experiments. To build the Python extension from source:
+are further bounded experiments.
 
-```sh
-python -m maturin build --profile dev -i python
-python -m pip install --force-reinstall --no-deps target/wheels/ogdoad-*.whl
+A taste of the API:
+
+```rust
+use ogdoad::clifford::{CliffordAlgebra, Metric};
+use ogdoad::forms::FiniteHermitianForm;
+use ogdoad::games::{BrownSelector, GuySmithCertificate, OctalCode, WittFifoArena};
+use ogdoad::scalar::{Fpn, Nimber, Scalar, Surreal};
+use ogdoad::weyl::{WeylAlgebra, WeylRepresentationBudget};
+
+// q and b are independent in characteristic two.
+let metric = Metric::new(vec![Nimber(2), Nimber(3)], [((0, 1), Nimber(1))]);
+let cl = CliffordAlgebra::new(2, metric);
+let (e0, e1) = (cl.e(0), cl.e(1));
+let anticommutator = cl.add(&cl.mul(&e0, &e1), &cl.mul(&e1, &e0));
+assert_eq!(anticommutator, cl.scalar(Nimber(1)));
+
+// Exact finite-support surreal monomials: (e0 e1)^2 = -(ω · ε) = -1.
+let cl = CliffordAlgebra::new(2, Metric::diagonal(vec![Surreal::omega(), Surreal::epsilon()]));
+let plane = cl.mul(&cl.e(0), &cl.e(1));
+assert_eq!(cl.mul(&plane, &plane), cl.scalar(Surreal::from_int(-1)));
+
+// Weyl algebras: [d, x] = 1, and the p-symbol residue of a central fibre.
+let weyl = WeylAlgebra::<Nimber>::standard(1);
+let (x, d) = (weyl.x(0), weyl.d(0));
+assert_eq!(weyl.commutator(&d, &x), weyl.one());
+let budget = WeylRepresentationBudget::new(4, 0, 0);
+let psymbol = weyl.psymbol_presentation(vec![Nimber(2), Nimber(3)], budget).unwrap();
+let xd = psymbol.fiber().reduce(&weyl.mul(&x, &d)).unwrap();
+assert_eq!(psymbol.p_residue(&xd), Ok(Nimber(1)));
+
+// A Hermitian form restricts to q(v) = h(v, v) over the fixed field.
+type F9 = Fpn<3, 2>;
+let hermitian = FiniteHermitianForm::diagonal(vec![F9::one(), F9::one()]).unwrap();
+assert_eq!(hermitian.restrict_scalars().unwrap().dim(), 4);
+
+// Games that compute a quadratic form and a Z/4-valued refinement.
+let arena = WittFifoArena::try_new(&[true], &[0], 1).unwrap();
+assert!(arena.quadratic_value());
+let selector = BrownSelector::try_new(&[3], &[0], 1).unwrap();
+let outcome = selector.outcome_class(100_000).unwrap();
+assert_eq!(BrownSelector::decode_outcome(outcome), Some(selector.residue()));
+
+// A checked period evaluates heaps of any size.
+let code = OctalCode::try_new(&[2]).unwrap();
+let certificate = GuySmithCertificate::compute(code, 1, 2, 16).unwrap();
+assert_eq!(certificate.heap_grundy(10u128.pow(30)), 1);
 ```
-
-A taste of the Python surface:
-
-```python
-import ogdoad as og
-
-# q and b are independent in characteristic two.
-A = og.NimberAlgebra(q=[og.Nimber(2), og.Nimber(3)], b={(0, 1): 1})
-e0, e1 = A.gen(0), A.gen(1)
-
-# Weyl backends remain monomorphic too; budgets stay explicit.
-W = og.NimberWeylAlgebra(1)
-x, d = W.x(0), W.d(0)
-assert W.commutator(d, x) == W.one()
-P = W.psymbol([og.Nimber(2), og.Nimber(3)], 4)
-assert P.p_residue(x * d) == og.Nimber(1)
-assert P.cyclic_factor(0, 4) == (og.Nimber(3), og.Nimber(1))
-
-# Fp3 supplies the odd-characteristic split and residue/trace certificates.
-W3 = og.Fp3WeylAlgebra(1)
-P3 = W3.psymbol([og.Fp3(2), og.Fp3(1)], 9)
-assert P3.certify_split([og.Fp3(2), og.Fp3(1)], 9, 100, 1_000_000)
-assert P3.split_trace_matches_residue(
-    W3.monomial([2, 2], 1), [og.Fp3(2), og.Fp3(1)],
-    9, 100, 1_000_000,
-)
-assert W.clifford_fiber_products_agree(
-    d * x, x + d, [og.Nimber(2), og.Nimber(3)], 4,
-    max_terms=32, max_steps=1_000,
-)
-assert e0 * e1 + e1 * e0 == A.scalar(og.Nimber(1))
-
-# Exact finite-support surreal monomials.
-S = og.SurrealAlgebra(q=[og.omega(), og.epsilon()])
-assert (S.gen(0) * S.gen(1)) ** 2 == S.scalar(og.Surreal.from_int(-1))
-
-# A Hermitian form restricts to the ordinary quadratic form q(v)=h(v,v)
-# over the involution-fixed field; dimension doubles.
-H = og.HermitianForm.diagonal([1, -1])
-Q = H.restrict_scalars()
-assert Q.dim == 4 and og.surreal_signature(Q) == (2, 2, 0)
-
-# Checked game constructors preserve their proof and validation boundaries.
-arena = og.WittFifoArena(diagonal=[True], polar=[0], input=1)
-assert arena.quadratic_value and arena.grundy(state_budget=100_000) != 0
-
-selector = og.BrownSelector(q4=[3], brown_polar=[0], input=1)
-outcome = selector.outcome_class(state_budget_per_follower=100_000)
-assert og.BrownSelector.decode_outcome(outcome) == selector.residue
-
-code = og.OctalCode([2])
-certificate = og.GuySmithCertificate.compute(code, 1, 2, term_budget=16)
-assert certificate.heap_grundy(10**30) == 1
-```
-
-The Python layer monomorphizes a documented slice of the Rust backends and has
-no runtime-tagged any-scalar algebra: cross-world arithmetic raises
-`TypeError`, and cross-world equality compares unequal. Beyond
-the algebras above it exposes typed reports for finite quadratic modules and
-Nikulin criteria, extraspecial and Heisenberg--Weil objects, function-field
-Brauer--Wall classes, Niemeier data, finite-field Witt decompositions,
-characteristic-two spinor norms and symmetry certificates, lexicode turning
-games, conformal algebras, ordinal finite-subfield degrees, Witt--FIFO and
-Brown constructors, Hermitian restriction, and Guy--Smith certificates.
-Most Python `repr`s delegate to the canonical Rust rendering.
 
 ## Mathematical status
 
@@ -192,7 +168,7 @@ The papers under `writeups/` form one research suite:
 | `semiring_stability.tex` | stable quadratic-pair classification over Hessenberg and supertropical semirings, the universal scalar-extension quotient, and the thermograph wall obstruction |
 | `nim_fast_multiplication.tex` | quasi-linear canonical-word nim multiplication via explicit affine transforms to a primitive Artin--Schreier tower |
 | `linking_affine.tex` | exact affine reductions and the remaining causal step for isolated-dummy FIFO linking |
-| `excess.tex` | exact four-arm selected-order reduction, proved arithmetic boundaries, and the open status of the transfinite nim-excess `0/1/4` rule |
+| `excess.tex` | disproof of the piecewise nim-excess `0/1/4` rule, an infinite counterexample family, and remaining boundedness and selected-order questions |
 | `misere_natural_realization.tex` | exact octal traces and periodic code compression, split and subtraction classifications, and exact misère Grundy quotients through heap 18 |
 
 The last three papers carry the live open problems; their statements and
@@ -212,8 +188,7 @@ cargo clippy -p ogdoad --all-targets -- -D warnings
 RUSTDOCFLAGS="-D warnings" cargo doc --no-deps -p ogdoad
 ```
 
-`grundy/`, the Python bindings, the Lean development, and the papers have
-opt-in gates in [`docs/VERIFY.md`](docs/VERIFY.md). Contributions label each
+`grundy/`, the Lean development, and the papers have opt-in gates in [`docs/VERIFY.md`](docs/VERIFY.md). Contributions label each
 mathematical claim as standard/cited, implemented and tested, proved here, or
 open; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 

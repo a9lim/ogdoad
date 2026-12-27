@@ -18,7 +18,7 @@ body:
           `docs/OPEN.md`. Those are research questions, not feature requests —
           open a discussion instead.
 
-        New backends, invariants, cross-pillar bridges, and binding/docs
+        New backends, invariants, cross-pillar bridges, and API or docs
         ergonomics are all in scope and welcome.
 
   - type: textarea
@@ -49,7 +49,6 @@ body:
         - Games layer
         - grundy ruleset language
         - A cross-pillar bridge (ROADMAP.md)
-        - Python bindings / ergonomics
         - docs only
         - other
     validations:

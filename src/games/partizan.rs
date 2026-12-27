@@ -31,8 +31,8 @@ struct StructuralNodeKey {
     right: Vec<usize>,
 }
 
-/// A short partizan game `{ left | right }`. Reference-counted (atomically, so the
-/// PyO3 wrapper is `Send + Sync`) — options are shared cheaply across the
+/// A short partizan game `{ left | right }`. Reference-counted (atomically, so a
+/// game is `Send + Sync`) — options are shared cheaply across the
 /// recursive sum/negation.
 ///
 /// Games form an abelian group under [`add`](Self::add), [`neg`](Self::neg) and
@@ -307,7 +307,7 @@ impl Game {
     }
 
     /// A readable structural form: `0` for `{|}`, else `{L|R}` recursively.
-    /// Python-visible alias for [`to_string`](std::fmt::Display).
+    /// Alias for [`to_string`](std::fmt::Display).
     pub fn display(&self) -> String {
         self.to_string()
     }

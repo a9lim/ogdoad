@@ -119,4 +119,23 @@ mod tests {
         let second = graph.outcomes().as_ptr();
         assert_eq!(first, second);
     }
+
+    #[test]
+    fn a_move_rule_builds_the_explicit_graph() {
+        let succ = [vec![1], vec![0], vec![3], vec![]];
+        let graph = LoopyGraph::from_rule(4, |v| succ[v].clone());
+        assert_eq!(graph, LoopyGraph::new(succ.to_vec()));
+        assert_eq!(graph.draw_set(), [0, 1]);
+        assert_eq!(graph.win_set(), [2]);
+        assert_eq!(graph.loss_set(), [3]);
+    }
+
+    #[test]
+    fn long_chains_are_analysed_without_recursion() {
+        let n = 100_000;
+        let graph = LoopyGraph::from_rule(n, |v| v.checked_sub(1).into_iter().collect());
+        assert_eq!(graph.outcomes()[n - 1], Outcome::Win);
+        assert!(graph.draw_set().is_empty());
+        assert_eq!(graph.loss_set().len(), n / 2);
+    }
 }

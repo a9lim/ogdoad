@@ -42,7 +42,7 @@ pub struct LoopyNimCertificate {
 }
 
 impl LoopyNimCertificate {
-    /// Python-visible rendering alias.
+    /// The canonical one-line rendering.
     pub fn display(&self) -> String {
         self.to_string()
     }

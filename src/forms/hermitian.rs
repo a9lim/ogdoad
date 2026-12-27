@@ -345,8 +345,8 @@ impl<F: FiniteField> FiniteHermitianForm<F> {
     /// quadratic form `q(v) = h(v,v)` over its represented fixed field.
     ///
     /// The method is available when the coefficient backend supplies an exact
-    /// [`QuadraticInvolution`] bridge.  It currently covers every finite field
-    /// exposed by Python: `F_4/F_2`, `F_16/F_4`, `F_9/F_3`, and `F_25/F_5`.
+    /// [`QuadraticInvolution`] bridge.  It currently covers
+    /// `F_4/F_2`, `F_16/F_4`, `F_9/F_3`, and `F_25/F_5`.
     ///
     /// # Examples
     ///

@@ -11,7 +11,6 @@
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\newtheorem*{thmA}{Theorem A}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
@@ -33,101 +32,40 @@ Exact Octal Traces, Heap Normal Forms, and Grundy's Game}
 \maketitle
 
 \begin{abstract}
-Siegel's valid-transition-table theorem characterizes abstract finite
-mis\`ere quotients.  Natural realization asks for more: one uniform heap rule
-must generate the table at every heap size.  We formulate that requirement as
-a canonical quotient-valued heap trace.  In every reduced valid table the
-complete option-value set determines its value, and no transition value can
-occur among its own options.  These facts give an if-and-only-if trace
-criterion, absolute digit obstructions, automatic periodicity for finite
-no-split quotients, and finite certificates for asserted periodic split
-traces.  Any exact word periodic from $N$ with period $p$ has a realizing
-code of length at most $3N+2p$, giving finite synthesis with bounded
-periodic complexity.  The split recurrence is exactly a system of unary Boolean language
-equations.  For arbitrary partial decoders its totality problem is
-$\Pi^0_1$-complete already for $0.7$; the reduction deliberately falls
-outside the valid-table class.  For that same code every nontrivial valid
-table has the universal parity trace.  More generally, every two-element
-split quotient has a period-two heap trace, giving a complete finite mask
-classification for this target.
-
-On the realization side, every nontrivial finite valid quotient has a
-one-species heap model with finitely many source-local rules and the uniform
-tail $H_n\to H_{n-1}$, but an inert-pad theorem prevents a verbatim finite-octal
-encoding when the quotient has more than two elements.  For ordinary
-subtraction games we give a self-contained derivation from
-Ferguson's theorem of the complete realization classification: the trivial
-quotient, the two-element quotient, and the tame quotients $\mathcal T_n$.
-The code with $2^{n-1}$ consecutive digits $3$ realizes $\mathcal T_n$ for
-every $n\ge2$.  For mis\`ere Grundy's game we prove exact
-all-multiplicity quotients of orders $6$, $12$, and $24$ through heaps $12$,
-$13$, and $18$.  A finite full quotient forces a heap with its own squared
-value among its
-option values, and hence a nonconstant positive-power cycle.  The canonical
-mate of $H_{13}$ has no representative among Grundy positions.  The wild
-octal-realization family and the full Grundy quotient remain open.
+Which finite mis\`ere quotients can a finite octal code realize?
+In a reduced valid transition table, the set of option values determines
+the value of a heap. This gives a canonical trace for a fixed code.
+No-split traces on finite quotients are ultimately periodic. An exact trace
+periodic from $N$ with period $p$ has a finite certificate and a realizing
+code of length at most $3N+2p$. We classify two-element split quotients and
+all ordinary subtraction quotients. In Grundy's unequal-split game, the
+subuniverses generated through heaps $12$, $13$, and $18$ have exact
+quotients of orders $6$, $12$, and $24$. General finite-octal realization
+and the full mis\`ere Grundy quotient remain open.
 \end{abstract}
 
-\section{Introduction}
+\section{The two realization problems}
 
-An abstract finite impartial game can be assembled to realize a prescribed
-transition table.  A finite octal code cannot be assembled heap by heap: its
-$k$th digit imposes the same translation-invariant move on every sufficiently
-large heap.  The natural realization problem is to identify the extra
-algebraic condition imposed by that uniform tail.
+Siegel's transition-table theorem characterizes finite abstract mis\`ere
+quotients \cite{siegel2007}. A finite octal code imposes an additional
+condition. Its $k$th digit specifies moves at offset $k$ for every
+applicable heap. A witness for one heap must therefore be compatible with
+the moves it induces at all larger heaps. The synthesis problem asks for a
+decision from the target quotient alone, with a realizing code and heap map
+in the positive case.
 
-The argument has one spine.  Transition-table determinism makes the heap word
-canonical; the octal rule turns that word into a totality problem; exact
-periodic certificates and normal forms locate the boundary of the problem;
-and the subtraction classification and Grundy calculations solve the
-recurrence in two complementary regimes.  The main results are grouped accordingly.
+Sections~\ref{sec:tables} and~\ref{sec:traces} turn this condition into a
+partial recurrence. We first give finite certificates for periodic traces
+and bound their code length. Section~\ref{sec:languages} treats the
+unbounded split recurrence and the restrictions imposed by validity.
+Sections~\ref{sec:normalform} and~\ref{sec:tame} compare source-local heap
+rules with ordinary subtraction, for which synthesis is decidable.
 
-\begin{thmA}
-\begin{enumerate}
-\item A reduced valid transition table assigns at most one value to each
-option-value set.  A finite octal code realizes a finite reduced bipartite
-monoid exactly when its induced heap trace is total, lies in such a table,
-and generates the monoid.  No transition value is one of its own option
-values, yielding explicit whole-, one-, and two-remainder exclusions.
-\item Finite no-split quotients have ultimately periodic heap traces, so exact
-realization by a fixed no-split code is decidable.  An asserted periodic split
-trace also has a finite exact certificate.  Every exact word periodic from
-$N$ with period $p$ has a realizing code of length at most $3N+2p$,
-so synthesis is decidable when these two parameters are bounded.
-For arbitrary partial decoders,
-however, fixed-code split totality is $\Pi^0_1$-complete already for $0.7$;
-every nontrivial valid table is total for that code.  All two-element
-split quotients have period two from heap $1$ and admit an explicit finite
-mask classification; the general valid-table case remains open.
-\item Every nontrivial finite quotient has a finite-exception unary-heap normal
-form with tail $H_n\to H_{n-1}$.  Its inert pad cannot be retained by a
-verbatim finite-octal encoding when $|Q|>2$.  In the ordinary subtraction
-class, the realizable finite quotients are
-exactly the trivial quotient, $\mathcal C_2$, and $\mathcal T_n$ for
-$n\ge2$.  This gives an unbounded-code synthesis algorithm in that class;
-the code \(0.\underbrace{33\cdots3}_{2^{n-1}\text{ digits}}\) realizes
-$\mathcal T_n$.
-\item In mis\`ere Grundy's game, the exact quotients generated through heaps
-$12$, $13$, and $18$ have orders $6$, $12$, and $24$, respectively, with
-the presentations and reduced translation tables given below.  Any finite
-full Grundy quotient has a heap transition whose option set contains the
-square of its own value, forcing a nonconstant positive-power cycle.
-The mate of the canonical representative of $H_{13}$ is not globally
-equivalent to any Grundy position.
-\end{enumerate}
-\end{thmA}
-
-The normal form in item~3 belongs to a comparison class, while the tame family
-in the same item is a strict finite-octal theorem.  Item~4 combines exact
-prefixes, a global obstruction, and a conditional structure theorem.
-None of the four items asserts
-automatic periodicity for general valid split traces or finiteness of the full Grundy
-quotient.
-Sections~\ref{sec:tables} and~\ref{sec:traces} build the trace calculus,
-Section~\ref{sec:normalform} gives the comparison normal form,
-Section~\ref{sec:tame} classifies ordinary subtraction realization, and
-Section~\ref{sec:grundy} gives the Grundy extensions.
-Section~\ref{sec:boundary} states the formal and open boundaries.
+Grundy's game poses a different question for a single rule. Is its full
+quotient finite? Section~\ref{sec:grundy} determines three prefix quotients
+at arbitrary heap multiplicities, then examines the constraints on a finite
+answer and the available contexts for an infinite separation. The proof
+and formalization boundaries are collected in Section~\ref{sec:boundary}.
 
 \section{Transition tables and deterministic values}\label{sec:tables}
 
@@ -151,25 +89,19 @@ transition pair is $(x,E)\in Q\times\Pow(Q)$, with product
 \begin{equation}
  (x,E)(y,F)=(xy,yE\cup xF).
 \end{equation}
-A transition table $T$ on $(Q,P)$ is valid when it is complete, closed under
-the displayed product, parity-correct,
+A valid table $T$ has a record for every value, is closed under this
+product, and satisfies the mis\`ere parity rule
 \begin{equation}
  (x,E)\in T
  \quad\Longrightarrow\quad
- x\in P\ \Longleftrightarrow\ E\ne\varnothing\text{ and }E\cap P=\varnothing,
+ x\in P\ \Longleftrightarrow\ E\ne\varnothing\text{ and }E\cap P=\varnothing.
 \end{equation}
-and well-founded: there is $R:Q\to\N$, with $R(1)=0$, such that every
+It must also admit a rank $R:Q\to\N$, with $R(1)=0$, such that every
 $x$ has some $(x,E)\in T$ satisfying $R(e)<R(x)$ for all $e\in E$.
 Siegel's theorem says that a reduced $(Q,P)$ with $1\notin P$ is an abstract
 finite mis\`ere quotient if and only if it admits such a table.
 
-The natural problem begins after that theorem: a code must generate its table
-through one translation-invariant heap rule.
-
 \subsection{Option-set determinism}
-
-The first observation converts the natural problem from a nondeterministic
-labeling problem into a trace recurrence.
 
 \begin{theorem}[Option-set determinism]\label{thm:determinism}
 Let $T$ be a valid transition table on a reduced bipartite monoid $(Q,P)$.
@@ -188,27 +120,17 @@ Closure gives
 \[
  (xz,zE\cup xF),\qquad (yz,zE\cup yF)\in T.
 \]
-Parity for $xz$ says that $zE\cup xF$ is nonempty and contains no element
-of $P$.  The second option set is nonempty as well: a witness coming from
-$zE$ is unchanged, while a witness $xf$ is replaced by $yf$.
-Since $yz\notin P$, parity therefore gives some $P$-element in
-$zE\cup yF$.  It cannot lie in $zE$, which is already contained in the
-$P$-free first option set.  Hence $yf\in P$ for some $f\in F$, while
-$xf\notin P$.  Thus $f$ also separates $x,y$, but $R(f)<R(z)$, a
-contradiction.
+Both option sets are nonempty, since parity at $xz$ makes $E$ or $F$
+nonempty. The first avoids $P$ and the second meets it. Their common
+part $zE$ avoids $P$, so some $f\in F$ satisfies $yf\in P$ and
+$xf\notin P$. This separates $x,y$ at the smaller rank $R(f)$.
 \end{proof}
 
 Equivalently, every valid table defines a partial function
 \begin{equation}
  \mu_T(E)=x\quad\Longleftrightarrow\quad (x,E)\in T.
 \end{equation}
-This strengthening of the option-image principle is purely algebraic: it
-does not assume that $T$ was first obtained from games.  The theorem and its
-least-rank proof are kernel-checked in the Lean module
-\texttt{Ogdoad.MisereTransition}.
-
-We also record the standard local obstruction in a form suited to heap
-traces.  Define the meximal set
+For the local obstructions, define the meximal set
 \[
  M_x=\{y\in Q:\text{there is no }z\text{ with }xz,yz\in P\}.
 \]
@@ -222,9 +144,6 @@ If $e\in E$ and $xz,ez\in P$, choose any table pair $(z,F)$.  Closure puts
 $(xz,zE\cup xF)$ in $T$, and $ez\in zE$ is a $P$-valued option of the
 $P$-value $xz$, contradicting parity.
 \end{proof}
-
-The fact needed to exclude self-options is stronger than reducedness alone;
-validity supplies it.
 
 \begin{proposition}[$P$-reaching contexts and loop-free records]
 \label{prop:noself}
@@ -248,14 +167,9 @@ in $P$.
 \end{proof}
 
 The one-element quotient has only the terminal record and satisfies the same
-no-self conclusion trivially.  Reducedness without a valid table would not be
-enough for the $P$-reaching statement.
+no-self conclusion.
 
 \subsection{The universal star action}\label{sec:star}
-
-Every nontrivial valid quotient contains the same two-element submonoid.
-This standard fact is useful both for positive trace theorems and for
-recognizing which purported obstructions do not distinguish a ruleset.
 
 \begin{proposition}[Free star involution]\label{prop:star}
 In a nontrivial reduced valid table there is an element $a\ne1$ with
@@ -288,12 +202,23 @@ $aq\ne q$.  Multiplication by $a$ is therefore a fixed-point-free
 involution on $Q$ and on every ideal.  Its orbits have size two.
 \end{proof}
 
-Lean checks star existence in the normal-form module, and the involution
-and free action in \texttt{MisereParityTrace}.
-In particular, a nontrivial kernel is a universal requirement on finite
-mis\`ere quotients, not a special obstruction for Grundy's game.
+\begin{corollary}[Two-element ideals]\label{cor:binary-ideal}
+If a reduced valid quotient contains a two-element ideal, the quotient is
+$\mathcal C_2=(\{1,a\},\{a\})$, with $a^2=1$.
+\end{corollary}
 
-\section{Exact octal traces}\label{sec:traces}
+\begin{proof}
+The star acts freely, so the ideal is $\{z,az\}$. For every record $(q,E)$,
+every $e\in E$ has $ez\ne qz$: multiply by a record of $z$ and apply
+Proposition~\ref{prop:noself}. We show $q\in\{1,a\}$ by rank induction.
+In a descending record, induction gives $E\subseteq\{1,a\}$. If both
+values occurred, their translates would exhaust the ideal and one would
+equal $qz$. Thus $E$ is empty, $\{1\}$, or $\{a\}$. The terminal record,
+star record, and its square give these sets values $1,a,1$, respectively.
+Determinism identifies $q$, and parity gives $P=\{a\}$.
+\end{proof}
+
+\section{Exact octal traces and periodic witnesses}\label{sec:traces}
 
 \subsection{The trace criterion}
 
@@ -319,11 +244,8 @@ every exact trace:
  B_k,\ i,j\ge1,\ i+j=n-k
    &\Longrightarrow x_n\ne x_i x_j.
 \end{align}
-These are not bounded-search heuristics: the indicated value occurs in
-$E_n$, so equality would make the heap record a forbidden self-option.  For
-example, if the tail has period $p$, no active one-remainder offset can be a
-multiple of $p$; applying the second exclusion sufficiently far into the tail
-gives an immediate contradiction.
+For example, an active one-remainder offset divisible by a tail period $p$
+would violate the second exclusion sufficiently far into the tail.
 
 \begin{theorem}[Exact trace criterion]\label{thm:trace}
 Fix a finite octal code $\Gamma$ and a finite reduced bipartite monoid
@@ -343,7 +265,7 @@ Necessity follows by taking the actual transition algebra and the quotient
 images of the heaps.  Conversely define $\Phi$ multiplicatively on heap
 multisets.  The transition pair of any position is the product of its heap
 pairs.  Closure of $T$ therefore puts
-$(\Phi(G),\Phi''G)$ in $T$ for every position $G$.  Induction on total
+$(\Phi(G),\{\Phi(G'):G'\in\opts(G)\})$ in $T$ for every position $G$.  Induction on total
 counter count, using parity, gives
 \[
  o^-(G)=P\quad\Longleftrightarrow\quad\Phi(G)\in P.
@@ -354,10 +276,6 @@ $Q$, and surjectivity realizes that context by a position.  Thus the fibers
 are exactly the indistinguishability classes.  Uniqueness is
 Theorem~\ref{thm:determinism} applied recursively.
 \end{proof}
-
-This theorem identifies the general unresolved core precisely: a finite
-alphabet quadratic-convolution recurrence must remain defined forever.  It
-also separates exact certificates from bounded signatures.
 
 \subsection{Finite-state and periodic traces}
 
@@ -396,12 +314,8 @@ finite condition, and each induced trace either fails or enters a cycle.
 Generation and parity can then be checked on finite data.  The existential
 problem over codes of unbounded length is not settled by this argument.
 
-Splitting is the exact place where finite memory fails.  The new term
-\[
- S_m=\{x_i x_j:i,j\ge1,\ i+j=m\}
-\]
-depends on an unbounded convolution of the prefix.  Nevertheless an already
-periodic trace remains finitely certifiable.
+A split introduces the convolution $S_m=\{x_i x_j:i,j\ge1,\ i+j=m\}$.
+A proposed periodic word still admits a finite check.
 
 \begin{proposition}[Periodic convolution]\label{prop:convolution}
 Assume $x_{n+p}=x_n$ for all $n\ge N$, where $N,p\ge1$.  Then
@@ -419,19 +333,15 @@ is at least $N$; add $p$ to it.  Commutativity permits reordering.  The
 one-remainder terms are easier, and whole-heap bits are inactive past $d$.
 \end{proof}
 
-More explicitly, if the code is supported through digit $d$, then checking
-one full period of records after any bound $B\ge2N+p+d$ certifies every later
-heap record.  Thus a proposed preperiod, period, valid table, finite trace
-through that first tail period, and generation check form an exact
-infinite-rule certificate.  This is a transition-table form of the
-periodicity argument in \cite{siegel2006notes,plambecksiegel2008}.
+Thus it suffices to test the prefix and one full record period starting
+at $2N+p+d$, together with table validity and generation
+\cite{siegel2006notes,plambecksiegel2008}.
 
 \subsection{Compressing periodic octal witnesses}
 
-A periodic pretending function bounds the length of a code realizing it,
-even when the given realization has arbitrarily large offsets.  The
-transition records themselves need not be preserved.  We first make precise
-the enlargement of a valid table that this argument uses.
+To shorten the code we keep the heap word and allow its option sets to grow.
+The following saturation preserves exactly the parity condition needed at
+terminal heaps.
 
 \begin{lemma}[Parity-preserving meximal saturation]
 \label{lem:parity-saturation}
@@ -469,10 +379,6 @@ the terminal record.  Since $1\notin P$, both cases are parity-correct.
 Hence the product belongs to $\widehat T$.
 \end{proof}
 
-The individual parity condition cannot be omitted when a baseline is
-empty.  It is exactly the condition handled separately for terminal heaps
-in the following theorem.
-
 \begin{theorem}[Periodic octal witness compression]
 \label{thm:periodic-compression}
 Suppose a finite octal code has exact reduced quotient $(Q,P)$ and heap
@@ -486,95 +392,45 @@ most
 \end{theorem}
 
 \begin{proof}
-Keep all original bits at offsets at most $B$ and discard all bits at larger
-offsets.  For every original one-remainder or split bit at offset
-$k\ge N+p$, also set that same bit at the unique offset
-\[
- \rho(k)\in\{N,N+1,\ldots,N+p-1\},\qquad
- \rho(k)\equiv k\pmod p.
-\]
-This is done for every such original persistent bit, including those with
-$k\le B$.  Whole-heap bits are not copied.  For original persistent offsets
-$k<N+p$, write $\rho(k)=k$; these bits were already retained.
-Every original persistent bit therefore has a representative at an offset
-at most $N+p-1$.
+Keep the original bits through $B$. For each original one-remainder or
+split bit at $k\ge N+p$, also set it at the unique
+$\rho(k)\in[N,N+p-1]$ congruent to $k$ modulo $p$; for smaller persistent
+offsets put $\rho(k)=k$. Discard bits above $B$.
 
-Let $E_n$ and $E'_n$ be the original and new option-value sets, both
-computed from the given sequence $x$, and let $T$ be the original valid
-transition table.  Every option from a retained bit lies in
-$E_n\subseteq M_{x_n}$.  An added bit at $k'=\rho(k)$ comes from an
-original offset $k\ge k'$ with $k-k'=tp$ for some $t\ge0$.
-A new move from heap $n$ using this bit has exactly the same remainder
-heap or heaps as the original move from heap $n+tp$ using offset $k$.
-Its existence implies $n>k'\ge N$, so $x_{n+tp}=x_n$.
-Thus every added option is also meximal-safe, and
-\[
- E'_n\subseteq M_{x_n}\qquad(n\ge0).
-\]
+Let $E_n,E'_n$ be the old and new option sets on the given word, and $T$ the
+original transition table. Every new option lies in $M_{x_n}$. Indeed, a
+copied bit at $k'=\rho(k)$ leaves exactly the remainders of the original
+move from $n+k-k'$. Since $n>k'\ge N$, these two source heaps have the
+same value. The original and retained options are safe by
+Lemma~\ref{lem:meximal}.
 
-If $Q$ is trivial, validity allows only the record $(1,\varnothing)$.
-The original code therefore has no active bits, and there is nothing to
-prove.  Assume henceforth that $Q$ is nontrivial, and let $a$ be its
-universal star value.  In particular,
-$(a,\{1\})\in T$, $a\in P$, $a^2=1$, and
-$(1,\{a\})\in T$.
+For $n\le B$, all original options survive. Whenever $E_n$ is nonempty it
+supplies a baseline in Lemma~\ref{lem:parity-saturation}. Safety prevents a
+$P$-value from acquiring a $P$-option, and an $N$-value retains its old
+$P$-option. Thus $(x_n,E'_n)\in\widehat T$.
 
-For $n\le B$, every original move uses an offset at most $B$, so
-$E_n\subseteq E'_n$.  If $E_n\ne\varnothing$, the new record is
-parity-correct: a $P$-value has no $P$-option by meximal safety, while an
-$N$-value retains a $P$-option from its nonempty baseline.  Therefore
-$(x_n,E'_n)\in\widehat T$.
-If $E_n=\varnothing$, then the original heap $n$ is terminal and $x_n=1$.
-No persistent bit is active at any smaller heap: a one-remainder bit
-active below $n$ is also active at $n$, and the same holds for a split bit.
-Every smaller original heap consequently has either no options or only
-the empty position as an option, so its value lies in $\{1,a\}$.
-Every new option at $n$, including a product from two remainder heaps,
-therefore has value in $\{1,a\}$.  But $1\notin M_1$, as witnessed by
-the context $a\in P$.  Meximal safety forces
-$E'_n=\varnothing$ or $E'_n=\{a\}$.
-Both resulting records already belong to $T$, which resolves the terminal
-case without assuming generic saturation preserves parity.
+For an empty baseline, determinism gives $x_n=1$. The trivial quotient has
+only the terminal record, so its original code is empty. In the nontrivial
+case let $a$ be the star of Proposition~\ref{prop:star}. No persistent bit
+can have been active below this terminal heap, since it would still be
+active at $n$. Smaller heaps therefore have value $1$ or $a$, as do
+products of two such values. Since $1\notin M_1$ (use context $a$),
+$E'_n$ is empty or $\{a\}$. Both records already lie in $T$, the second as
+the square of $(a,\{1\})$.
 
-If the original code has no persistent bits, its sequence is eventually
-$1$; periodicity from $N$ then implies $x_n=1$ for every $n\ge N$.
-Every active whole-heap bit is therefore below $N$, since such a bit gives
-heap value $a$.  The construction leaves this code unchanged, proving the
-theorem in this case.  Now assume some persistent bit is present.
+If the original code has no persistent bits, $x_n$ is eventually $1$ and
+hence is $1$ throughout its periodic tail. Each whole-removal bit gives
+value $a$, so all active offsets are below $N$ and the code is unchanged.
 
-Write
-\[
- F_m=\{x_i x_j:i,j\ge1,\ i+j=m\}.
-\]
-For $m\ge2N+p$ one has $F_{m+p}=F_m$.
-Indeed, in a pair summing to $m$, some part is at least $N$ and can be
-increased by $p$; in a pair summing to $m+p\ge2N+2p$, some part is at
-least $N+p$ and can be decreased by $p$.  Periodicity preserves the
-corresponding products.
-
-Fix $n>B$, and choose $m\equiv n\pmod p$ sufficiently large that it is
-beyond the last original digit and that, for every original persistent
-offset $k$, the residual $m-k$ is at least $2N+p$.
-The original whole-heap contribution at $m$ is absent, and $E_m$ is
-nonempty because some persistent bit is active.  Every representative
-satisfies
-\[
- n-\rho(k)\ge(B+1)-(N+p-1)=2N+p+2.
-\]
-Thus $m-k$ and $n-\rho(k)$ are congruent modulo $p$ and lie in the
-stable range.  Their one-remainder values agree, and their split
-convolution sets agree.  Every original contribution to $E_m$ is
-therefore present in $E'_n$.  We have obtained a nonempty baseline
-\[
- (x_n,E_m)=(x_m,E_m)\in T,\qquad E_m\subseteq E'_n.
-\]
-Meximal safety and this nonempty baseline give individual parity as
-before, hence $(x_n,E'_n)\in\widehat T$ for every $n>B$ as well.
-
-All new heap records now lie in the valid table $\widehat T$.
-The exact trace criterion proves that their sequence is an outcome map
-for the new ruleset.  Its values still generate $Q$, because the sequence
-was unchanged; reducedness therefore gives the same exact quotient.
+Otherwise fix $n>B$. Choose $m\equiv n\pmod p$ beyond every original
+offset, with $m-k\ge2N+p$ for each persistent offset $k$. The original
+record at $m$ has a nonempty option set. Also
+$n-\rho(k)\ge B+1-(N+p-1)>2N+p$. These residuals are congruent, so
+periodicity gives identical one-remainder values, and
+Proposition~\ref{prop:convolution} gives identical split sets. Hence
+$E_m\subseteq E'_n$ with $x_m=x_n$. The same nonempty-baseline argument
+gives $(x_n,E'_n)\in\widehat T$. The word still generates $Q$, so
+Theorem~\ref{thm:trace} identifies the exact quotient of the shorter code.
 \end{proof}
 
 \begin{corollary}[Bounded periodic-complexity synthesis]
@@ -597,39 +453,24 @@ and the exact trace criterion proves both directions.
 For upper bounds, enumerate the finitely many admissible parameter pairs.
 \end{proof}
 
-The Lean module \texttt{MisereOctalCompression} checks the actual mask
-transformation, its $3N+2p$ bound, and every compressed heap record's
-membership in the valid saturated table.  It uses the saturation and
-terminal-prefix modules; the quotient interpretation and finite enumeration
-are the paper-level composition of these certificates.
+\section{Split traces and validity}\label{sec:languages}
 
-This reduces code-length control, within the periodic branch of the
-realization problem, to control of the preperiod and period.
-It supplies no computable bound for those two parameters in terms of
-$|Q|$, and it does not prove that a splitting code with finite quotient
-has an ultimately periodic pretending function.
+\subsection{Boolean language equations and arbitrary decoders}
 
-\subsection{The Boolean-language boundary}\label{sec:languages}
-
-The convolution obstruction can be made exact.  For languages
-$L,M\subseteq\N$, write
-\[
- L+M=\{i+j:i\in L,\ j\in M\}.
-\]
-Fix a candidate word $x=(x_n)$ and put $X_q=\{n:x_n=q\}$.  For each
-$q\in Q$, let $A_q$ be the language of heap sizes at which $q$ occurs as an
-option value.  In terms of the three masks it is
+Work on positive heap indices, with $x_0=1$ fixed separately. For
+$L,M\subseteq\N$, write $L+M=\{i+j:i\in L,\ j\in M\}$. For a candidate
+word put $X_q=\{n\ge1:x_n=q\}$. Let $A_q$ be the language of positive
+heap sizes at which $q$ occurs as an option value. Then
 \begin{equation}
- A_q=C_q\ \cup\!\bigcup_{k\in A}\bigl(k+(X_q\cap\N_{>0})\bigr)\ \cup\!
+ A_q=C_q\ \cup\!\bigcup_{k\in A}\bigl(k+X_q\bigr)\ \cup\!
  \bigcup_{k\in B}\ \bigcup_{uv=q}
-       \bigl(k+(X_u\cap\N_{>0})+(X_v\cap\N_{>0})\bigr),
+       \bigl(k+X_u+X_v\bigr),
 \end{equation}
 where $C_1=C$ is the finite whole-removal language and $C_q=\varnothing$
-for $q\ne1$.  Bounds excluding empty remainders are understood in the
-shifted terms.  For $S\subseteq Q$, define the exact Boolean cell
+for $q\ne1$.  For $S\subseteq Q$, define the exact Boolean cell
 \begin{equation}
  D_S=\bigcap_{q\in S}A_q\ \cap\!
-     \bigcap_{q\notin S}(\N\setminus A_q).
+     \bigcap_{q\notin S}(\N_{>0}\setminus A_q).
 \end{equation}
 
 \begin{proposition}[Exact language equations]\label{prop:language-equations}
@@ -653,10 +494,8 @@ only if the complete option-value set at $H_n$ is exactly $S$.  Applying
 $\mu$ coefficientwise gives both displayed conclusions.
 \end{proof}
 
-These equations are unary, but they are not finite-state equations.  Unary
-conjunctive grammars already generate nonregular languages such as
-$\{a^{4^r}:r\ge0\}$ \cite{jez2008}.  In fact the unconstrained trace problem
-reaches the full effective boundary.
+Unary conjunctive grammars can generate nonregular languages such as
+$\{a^{4^r}:r\ge0\}$ \cite{jez2008}.  They give the following reduction.
 
 \begin{theorem}[Arbitrary-decoder hardness]\label{thm:decoder-hardness}
 For the single fixed octal code $0.7$, the following problem is
@@ -669,24 +508,22 @@ starting from $x_0=1$ is total.
 Non-totality has a least failing coefficient, so it is recursively
 enumerable and totality is in $\Pi^0_1$.
 
-For hardness, start with a unary unambiguous conjunctive grammar.  Emptiness
-for these grammars is undecidable by an effective reduction from Turing
-machine emptiness \cite[Lemma~12]{jezokhotin2017}.  Effectively put the
-grammar in epsilon-free binary conjunctive normal form and prefix a fixed
-two-letter word, so that lengths $0$ and $1$ are irrelevant while emptiness
-is preserved.  Unambiguity is needed only for the cited source theorem; the
-normalization need not preserve it.  Let $\mathcal N$ be the resulting finite
-nonterminal set and let $V_n\subseteq\mathcal N$ be its truth vector on
+For hardness, start with a unary unambiguous conjunctive grammar. Its
+emptiness problem admits an effective reduction from Turing-machine
+emptiness \cite[Lemma~12]{jezokhotin2017}. Prefix the generated language by
+a fixed two-letter word, then put the grammar in epsilon-free binary
+conjunctive normal form. This preserves emptiness and puts every accepted
+length above one. Only the input grammar needs to be unambiguous. Let
+$\mathcal N$ be the resulting nonterminal set and $V_n\subseteq\mathcal N$
+its truth vector on
 $a^n$.  Take the full, effectively known Boolean cube
 $C=\Pow(\mathcal N)$ as the color set and form the commutative monoid
 \[
  M_C=\{\text{multisets on $C$ of degree at most $2$}\}\sqcup\{\bot\}.
 \]
-Multiplication is multiset union until degree $2$ and is $\bot$ after
-overflow, with $\bot$ absorbing; the empty multiset is the identity.  This is
-associative: for three ordinary factors both parenthesizations give their
-union when its total degree is at most two and $\bot$ otherwise, while an
-existing $\bot$ remains absorbing.
+A product is multiset union up to degree two and the absorbing element
+$\bot$ thereafter. It depends only on the combined multiset of all factors,
+so it is associative with empty multiset as identity.
 
 Assign $H_h$ the singleton marker $[V_{h+1}]$.  Under $0.7$, the option set
 of $H_h$ for $h\ge3$ is exactly
@@ -727,21 +564,14 @@ total if and only if the grammar language is empty.  Turing-machine emptiness
 is $\Pi^0_1$-complete, completing the reduction.
 \end{proof}
 
-The decoder in Theorem~\ref{thm:decoder-hardness} is deliberately arbitrary.
-It need not extend to a reduced, closed, parity-correct, ranked mis\`ere
-transition table.  Therefore the theorem neither proves undecidability of
-natural realization nor decides a fixed valid-table trace.  Its truncated monoid also has an absorbing element $\bot$, which cannot
-occur in any nontrivial valid quotient: Proposition~\ref{prop:star} would
-give $a\bot\ne\bot$.  The hardness theorem proves the
-more surgical statement needed here: any decision argument must use the
-valid-table axioms in a load-bearing way.  Finiteness of $Q$, commutativity of
-its multiplication, and unary input alone are insufficient.
+\subsection{Valid traces on odd-removal codes}\label{sec:parity-traces}
 
-\subsection{What validity forces on the hardness code}\label{sec:parity-traces}
-
-The code in Theorem~\ref{thm:decoder-hardness} becomes completely tractable
-when its decoder comes from a valid table.  The following statement permits
-split moves and does not assume a finite table.
+The hardness construction has an absorbing element $\bot$. In a nontrivial
+valid quotient this would give $a\bot=\bot$, contrary to
+Proposition~\ref{prop:star}. Replacing the absorber by a two-element
+ideal would force the whole quotient to be $\mathcal C_2$ by
+Corollary~\ref{cor:binary-ideal}. On the same code $0.7$, validity determines
+the entire word.
 
 \begin{theorem}[Odd-removal traces]\label{thm:odd-removal}
 Suppose all active removal offsets of an octal code are odd, and its first
@@ -775,14 +605,9 @@ whereas the first $0.7$ heap record would be $(1,\{1\})$, contradicting
 parity.  This proves the final equivalence.
 \end{proof}
 
-Thus the arbitrary-decoder hardness carrier itself supplies no hard valid
-instance.  The Lean module \texttt{MisereParityTrace} checks the option
-identity, totality, trace uniqueness, and period two.
-
 \subsection{Complete two-element split classification}\label{sec:binary-split}
 
-There is also an exact classification with no restriction on the removal
-parities in advance.  Write $C,A,B\subset\N_{>0}$ for the whole-, one-,
+Write $C,A,B\subseteq\N_{>0}$ for the whole-, one-,
 and two-remainder masks, and assume $B\ne\varnothing$.  Define the first
 heap size at which a persistent move is available by
 \[
@@ -837,17 +662,12 @@ words attains $a$, so generation and the trace criterion prove sufficiency.
 \end{proof}
 
 For example, $0.51$ has constant heap value $a$, $0.5$ has heap value
-$a^n$, and $0.05$ has heap value $a^{n+1}$.  These examples also show why
-the first-digit hypotheses of Theorem~\ref{thm:odd-removal} are sufficient
-rather than necessary.  The period-two rigidity is kernel-checked in
-\texttt{MisereParityTrace}; the explicit mask classification above is its
-paper-level algebraic consequence.
+$a^n$, and $0.05$ has heap value $a^{n+1}$.
 
 \section{A finite-exception heap normal form}\label{sec:normalform}
 
-The abstract table theorem does admit a uniform one-species heap realization
-once the finite prefix is allowed to be source-local.  This comparison result
-pinpoints why the direct construction does not immediately become octal.
+Allow each move in a finite prefix to depend on its source heap. Every
+nontrivial finite valid quotient can then be realized with a single uniform tail.
 
 \begin{theorem}[Finite-exception unary-heap normal form]
 \label{thm:normalform}
@@ -866,11 +686,6 @@ impartial ruleset on numerical heaps $H_1,H_2,\ldots$ such that
 \end{theorem}
 
 \begin{proof}
-First find a star record.  Choose a nonidentity value $a$ of least rank and a
-descending record $(a,E)$.  Every member of $E$ has smaller rank, hence is
-$1$.  The set $E$ cannot be empty, since determinism against
-$(1,\varnothing)$ would give $a=1$.  Therefore $(a,\{1\})\in T$.
-
 For each $q\in Q$, choose a descending record $(q,E_q)$.  Enumerate the
 elements of $Q$ in nondecreasing rank and make one prefix heap $B_q$ with
 options $B_e$ for $e\in E_q$.  Every target is an earlier heap.  Append one
@@ -883,34 +698,18 @@ Assign the values
  \Phi(B_q)=q,\qquad \Phi(I)=1,\qquad
  \Phi(U_k)=a^{k+1}.
 \]
-Closure of $T$ and $(a,\{1\})\in T$ give by induction
+Here $a$ is the star from Proposition~\ref{prop:star}. Taking the $(k+1)$st
+power of its record gives
 \[
  (a^{k+1},\{a^k\})\in T,
 \]
-so every single-heap record lies in $T$.  The transition record of a sum is
-the product of its component records and therefore also lies in $T$.
-All moves strictly lower the sum of the displayed heap ranks.  Induction on
-that rank and parity show
-\[
- o^-(G)=P\quad\Longleftrightarrow\quad\Phi(G)\in P
-\]
-for every position $G$.  Each $q$ is represented by $B_q$, so $\Phi$ is
-surjective.  Equal values are indistinguishable, while reducedness and
-surjectivity realize a separating context for unequal values.  Hence the
-fibers of $\Phi$ are exactly the indistinguishability classes.
+so all heap records and their products lie in $T$. Every move decreases
+total numerical heap size. The outcome induction and separation argument of
+Theorem~\ref{thm:trace} apply, with surjectivity witnessed by the $B_q$.
 \end{proof}
 
-This is an eventually translation-invariant finite-exception heap normal
-form, not a finite-octal realization.  Turning a prefix edge
-$H_i\to H_{i-d}$ into an octal digit at offset $d$ also creates translated
-moves from every larger heap.  The construction supplies no values for those
-additional targets.  Controlling that cross-talk---possibly by a different,
-generator-level encoding---remains an unresolved bridge.  The comparison
-class and finite octal games are therefore not ordered by inclusion: the
-former permits arbitrary source-local prefix moves but only a unary tail,
-whereas the latter permits persistent multi-removal and split moves.
-
-The inert pad is not merely an expositional nuisance.
+An octal digit that implements a prefix move also applies at larger
+heaps. The terminal heap $I$ makes this an explicit obstruction.
 
 \begin{proposition}[Inert-pad obstruction]\label{prop:pad-obstruction}
 Assume $|Q|>2$, and choose one strictly descending record $(q,E_q)$ for each
@@ -933,12 +732,10 @@ remainders at $B_q$, then $k+2\le |B_q|<|I|$ and it also gives a split option
 at $I$.  Either conclusion contradicts that $I$ is terminal.
 \end{proof}
 
-Thus no placement trick, including spacing the representatives farther
-apart, turns the proof of Theorem~\ref{thm:normalform} verbatim into an octal
-proof.  This does not rule out octal universality: a successful compiler may
-replace the inert pad by an active bridge or may encode quotient generators
-contextually rather than representing every chosen descending record by one
-heap.
+This excludes even widely spaced prefix representatives when the inert pad
+and records are prescribed. A different encoding could change either one.
+The comparison class allows source-local prefix moves and only a unary
+tail; octal codes permit persistent subtraction and splitting.
 
 \section{Complete realization for ordinary subtraction}\label{sec:tame}
 
@@ -951,7 +748,7 @@ lengths.  The underlying zero/one mechanism is Ferguson's classical theorem
 \cite{ferguson1974}; see also \cite[Section~6.2]{gurvichho2018}.
 We give the proof to make the quotient construction self-contained.
 
-\subsection{The zero/one shift and the full outcome law}
+\subsection{Replacing a subtraction heap by a Nim heap}
 
 Let $g(n)=\operatorname{mex}\{g(n-t):t\in S,\ t\le n\}$ be the normal
 Sprague--Grundy sequence, with $g(0)=0$.  Suppose $S\ne\varnothing$ and
@@ -979,42 +776,48 @@ and $g(n-s)\ne0$.  Choose $t\in S$ with $t\le n-s$ and
 $g(n-s-t)=0$.  The shift theorem gives $g(n-t)=1$, and $t$ is legal at $n$.
 \end{proof}
 
+\begin{proposition}[Subtraction in arbitrary contexts]\label{prop:sub-nim}
+For every finite positive subtraction set $S$, heap $H_n$, and impartial
+context $X$ with natural-number rank decreasing along moves,
+$o^-(H_n+X)=o^-(*g(n)+X)$, where $*v$ is the ordinary Nim heap of size $v$.
+\end{proposition}
+
+\begin{proof}
+Induct on $(n,\operatorname{rank}(X))$ in lexicographic order. Context
+moves agree by induction. With $v=g(n)$, mex supplies a subtraction option
+of every smaller Nim value and none of value $v$. Hence every winning Nim
+move has a winning subtraction counterpart. If $*v+X$ is $P$, an additional
+subtraction option of value $u>v$ also loses for the mover: $*u+X$ can
+return to $*v+X$ and is $N$, so the corresponding option is $N$ by
+induction. This proves agreement whenever the Nim position is nonterminal.
+If it is terminal, $v=0$ and $X$ is terminal. A movable $H_n$ has a
+value-one option by Lemma~\ref{lem:ferguson}, leading to $P$ by induction;
+an immovable $H_n$ is terminal itself. Both give outcome $N$. The empty
+subtraction set is included since all its heaps are terminal.
+\end{proof}
+
 \begin{theorem}[Subtraction outcome law]\label{thm:subtraction-outcome}
 For any finite sum of heaps, put $v_i=g(h_i)$ and
 $w=\bigoplus_i v_i$.  Its mis\`ere outcome is $P$ exactly when
 \[
- \begin{cases}
- w=1,&\text{every }v_i\le1,\\
- w=0,&\text{some }v_i\ge2.
+ w=\begin{cases}
+ 1,&\text{every }v_i\le1,\\
+ 0,&\text{some }v_i\ge2.
  \end{cases}
 \]
 \end{theorem}
 
 \begin{proof}
-Induct on total counters.  Every move changes exactly one $v_i$ to a
-unequal value.  If all values are small and their parity is odd, a move to
-another small value changes that parity, while a move to a large value
-makes the XOR nonzero.  If a large value occurs and $w=0$, at least two
-large values occur.  After any move one remains and the XOR is nonzero.
-Thus no listed $P$-position has a listed $P$-option.
-
-Conversely, consider a nonterminal unlisted position.  With all values
-small and parity even, any value-one component can move to value zero by
-mex.  If no such component exists, some zero-valued component is movable,
-and Lemma~\ref{lem:ferguson} gives a move to value one.  If exactly one
-large value occurs, move it to zero or one to make the final parity of the small
-values odd; both targets occur by mex.  If at least two large values occur,
-the ordinary Nim argument selects a component $v$ with
-$v\xor w<v$.  Mex supplies this move, the resulting XOR is zero, and at
-least one large component remains.  Every nonterminal unlisted position
-therefore has a listed option.  Terminal positions have all values zero
-and are correctly unlisted.
+Replace each heap in turn by Proposition~\ref{prop:sub-nim}, using the
+other components as its context. The mis\`ere Nim rule follows directly.
+An odd all-small position can only move to even parity. From XOR zero
+with a large heap there are at least two large heaps, and any move leaves
+nonzero XOR with a large heap. Conversely a movable even all-small Nim
+position can remove a $1$. With exactly one large heap, reduce it to $0$
+or $1$ to leave odd parity. With at least two large heaps and nonzero
+$w$, choose $v$ with $v\xor w<v$ and move to $v\xor w$, leaving XOR zero.
+The empty Nim position is $N$.
 \end{proof}
-
-The module \texttt{MisereSubtraction} constructs the actual mex sequence,
-defines legal heap moves and the literal mis\`ere recursion, and checks
-both results for every heap size and every finite list of heaps.  This is
-an outcome theorem, not verification of a finite table of samples.
 
 \subsection{Exact quotients and a construction algorithm}
 
@@ -1075,11 +878,13 @@ window therefore occurs among $(|S|+1)^d+1$ successive windows starting at
 $(g(0),\ldots,g(d-1))$.  The finite prefix and ensuing cycle determine
 $M$ and the complete heap map.
 
+For $S=\{1,\ldots,m\}$, mex induction gives $g(n)=n\bmod(m+1)$:
+before $m+1$ all smaller residues occur and thereafter the preceding $m$
+terms contain every other residue. Thus $m=2^{r-1}$ realizes $\mathcal T_r$.
 For synthesis, test the input finite multiplication table and $P$-portion
 for isomorphism with the listed candidates; its cardinality leaves only
 finitely many possibilities.  The empty code and $0.3$ realize
-$\mathcal I$ and $\mathcal C_2$.  Corollary~\ref{thm:tame} below supplies
-a code for each $\mathcal T_r$.  Failure of these finite isomorphism tests
+$\mathcal I$ and $\mathcal C_2$.  Failure of these finite isomorphism tests
 rules out every ordinary subtraction code, regardless of its length.
 \end{proof}
 
@@ -1088,20 +893,35 @@ For every $r\ge2$, the code with $2^{r-1}$ consecutive digits $3$ has
 exact quotient $\mathcal T_r$.
 \end{corollary}
 
-\begin{proof}
-Put $m=2^{r-1}$ and take $S=\{1,\ldots,m\}$.  Direct mex induction gives
-$g(n)=n\bmod(m+1)$: before $m+1$ all smaller residues occur, and afterward
-the preceding $m$ terms contain every other residue.  Thus $M=m$, and
-Theorem~\ref{thm:subtraction-classification} applies.
-\end{proof}
-
-This classifies all ordinary subtraction codes, not all no-split codes.
-Digits $1$ and $2$ decouple whole removal from leaving a remainder and can
-produce wild behavior.  In Siegel's finite $|P|=2$ classification, the
+In general no-split codes, digits $1$ and $2$ can decouple whole removal
+from leaving a remainder and can give wild quotients. In Siegel's finite $|P|=2$ classification, the
 remaining arm comprises tame extensions of $\mathcal R_8$
 \cite{siegel2007}; its base is realized by $0.75$
 \cite{plambecksiegel2008}.  No uniform finite-octal realization of all
 those extensions is established here.
+
+\subsection{Dilation of no-split codes}
+
+\begin{proposition}[Common-table dilation]\label{prop:dilation}
+Let a no-split code have whole-removal mask $C$ and one-remainder mask $A$.
+Suppose a table $T$ contains the terminal record $(1,\varnothing)$, as
+every valid table does, and accepts all heap records of its word $x$ and
+all heap records of a word $y$ for ordinary subtraction by $A$, with
+$x_0=y_0=1$.
+For every $m\ge1$, $T$ accepts the code with masks $mC,mA$ and the word
+$w_{mn}=x_n$, $w_{mn+r}=y_n$ for $0<r<m$.
+\end{proposition}
+
+\begin{proof}
+At $mn$ a whole removal is legal exactly when $n\in C$; a one-remainder
+move leaves $m(n-k)$ for $k\in A$, $k<n$. At $mn+r$, $0<r<m$, whole
+removal is impossible and a move leaves $m(n-k)+r$ for $k\in A$, $k\le n$.
+The case $k=n$ leaves the positive inert heap $r$, of value $y_0$. For
+$n\ge1$ these are exactly the two hypothesized records. For $n=0$ the heap
+$r$ has no move, and its record is the terminal one. For a valid reduced table,
+Theorem~\ref{thm:trace} gives the exact quotient whenever the interleaved
+word generates it.
+\end{proof}
 
 \section{Exact quotients and constraints for mis\`ere Grundy's game}\label{sec:grundy}
 
@@ -1114,186 +934,136 @@ $\sum_h\max(h-2,0)$.  Its mis\`ere form is a longstanding difficult example;
 the early analysis goes back to Grundy and Smith \cite{grundysmith1956} and
 is discussed in \cite{berlekampconwayguy2001}.
 
-\subsection{The tame prefix through heap 12}
+\subsection{Global substitutions and the prefix through heap 12}
 
-We first give an exact transition certificate through heap $12$.  Write
-\[
- \mathcal T_2=\langle a,b\mid a^2=1,\ b^3=b\rangle,
- \qquad P=\{a,b^2\}.
-\]
-The heap values are
-\[
- x_1=x_2=1,\qquad
- x_n=
- \begin{cases}
- a,&n\equiv0\pmod3,\\
- 1,&n\equiv1\pmod3,\\
- b,&n\equiv2\pmod3
- \end{cases}
- \quad(3\le n\le12).
-\]
-Their distinct transition records are
-\begin{align*}
- &(1,\varnothing),\ (a,\{1\}),\ (1,\{a\}),\
- (b,\{1,a\}),\\
- &(a,\{1,b\}),\ (1,\{a,b\}),\
- (b,\{1,a,ab\}).
-\end{align*}
-Closing these records under the transition product gives the following
-$24$ pairs; each row lists the option sets paired with its left-hand value.
-\begin{center}
-\small
-\begin{tabular}{c@{\quad}l}
-\toprule
-$1$ & $\varnothing$; $\{a\}$; $\{a,b\}$; $\{a,ab\}$;
-       $\{a,b,ab\}$\\
-$b$ & $\{1,a\}$; $\{b^2,ab^2\}$; $\{1,a,ab\}$;
-       $\{b^2,ab,ab^2\}$; $\{1,b^2,a,ab\}$;
-       $\{1,a,ab,ab^2\}$; $\{1,b^2,a,ab,ab^2\}$\\
-$b^2$ & $\{b,ab\}$; $\{b,ab,ab^2\}$\\
-$a$ & $\{1\}$; $\{1,b\}$; $\{1,ab\}$; $\{1,b,ab\}$\\
-$ab$ & $\{1,b,a\}$; $\{b,b^2,ab^2\}$;
-       $\{1,b,b^2,a\}$; $\{1,b,a,ab^2\}$;
-       $\{1,b,b^2,a,ab^2\}$\\
-$ab^2$ & $\{b,b^2,ab\}$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The table is closed and every pair obeys parity; $a,b$ occur as heap values
-and $\mathcal T_2$ is reduced.  The trace criterion therefore proves:
-
-\begin{proposition}\label{prop:grundy12}
-The exact mis\`ere quotient generated by $H_1,\ldots,H_{12}$ is
-$\mathcal T_2$.
-\end{proposition}
-
-\subsection{The first extension at heap 13}
-
-Before extending this quotient, we isolate a substitution point that is
-easy to miss.  Write $G\equiv_-H$ when $G$ and $H$ have the same mis\`ere
-outcome after addition of every finite impartial game, not merely every
-game in the present heap universe.
+Write $U_h$ for all finite sums of heaps of size at most $h$, and $Q_h$ for
+its quotient with contexts restricted to $U_h$. A new heap can distinguish
+previously equal classes. We therefore reduce individual heaps using
+\emph{global} mis\`ere equality, denoted $\equiv_-$, which tests against
+every finite impartial context.
 
 \begin{lemma}[Global substitution]\label{lem:global-substitution}
-Let $U$ be the additive closure of games $G_i$, and suppose that each $G_i$
-is globally equivalent to a representative $R_i$ lying in an additively
-closed subuniverse $V\subseteq U$.  Then inclusion induces an isomorphism
+Let $V\subseteq U$ be additively closed. If every generator of $U$ has a
+globally equivalent representative in $V$, inclusion induces
 $Q(V)\cong Q(U)$.
 \end{lemma}
-
 \begin{proof}
-Global equivalence is an additive congruence, so every $X\in U$ is globally
-equivalent to the sum $r(X)\in V$ obtained by replacing its components.
-If $A,B\in V$ agree against all $V$-contexts, then for every $X\in U$,
-\[
- o^-(A+X)=o^-(A+r(X))=o^-(B+r(X))=o^-(B+X).
-\]
-The converse follows because $V\subseteq U$, and every $U$-class has a
-representative in $V$.
+Replacing the generators in any context $X\in U$ gives a globally
+equivalent $r(X)\in V$. Hence contexts in $V$ distinguish exactly the same
+pairs in $V$ as those in $U$, and every $U$-class meets $V$.
 \end{proof}
 
-The Grundy--Smith canonical reduction rules are global reductions.  Applied
-to the explicit option lists on heaps through $12$, they give
+Use multiplicative notation for sums of game values, writing $1$ for the
+terminal value (also written $0$ in additive notation). Put $a=*1$, $b=*2$.
+The global Grundy--Smith reductions give the following representatives
+\cite[pp.~419--421]{berlekampconwayguy2001}.
 \[
- \begin{array}{c|l}
- 0&H_1,H_2,H_4,H_7,H_{10}\\
- a=*1&H_3,H_6,H_9,H_{12}\\
- b=*2&H_5,H_8,H_{11}.
- \end{array}
+\begin{array}{c|rrrrrrrrrrrr}
+n&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+H_n&1&1&a&1&b&a&1&b&a&1&b&a
+\end{array}
 \]
-These are the reductions displayed in \cite[pp.~419--421]{berlekampconwayguy2001}.
-Consequently adjoining $H_{13}$ cannot secretly refine one of these earlier
-identifications: they remain valid against the new context $H_{13}$ and
-all of its sums.
 
-Heap $13$ has option-value set $\{a,b,b^2\}$.  The alleged continuation
-$x_{13}=1$ is impossible: multiplying its transition by two copies of the
-$H_5$ transition produces
+\begin{proposition}[Prefix through heap 12]\label{prop:grundy12}
+$Q_{12}=\mathcal T_2=\langle a,b\mid a^2=1,\ b^3=b\rangle$ with
+$P_{12}=\{a,b^2\}$.
+\end{proposition}
+\begin{proof}
+By substitution the contexts are sums of Nim heaps $*1,*2$.
+The outcome law in Theorem~\ref{thm:subtraction-outcome} applies (these
+are the size-one and size-two heaps for subtraction by $\{1,2\}$).
+Their images $a,z_2$ generate the reduced $\mathcal T_2$ of
+Theorem~\ref{thm:subtraction-classification}. For the transition
+certificate, the split rule on the displayed word gives
 \[
- (b^2,\{b,b^2,ab,ab^2\}),
+ (1,\varnothing),\ (a,\{1\}),\ (1,\{a\}),\ (b,\{1,a\}),\
+ (a,\{1,b\}),\ (1,\{a,b\}),\ (b,\{1,a,ab\}).
 \]
-which violates parity because both the value and one option lie in $P$.
-Concretely $H_4+2H_5$ is $P$, while $H_{13}+2H_5$ has the $P$-option
-$H_8+3H_5$ and is $N$.
+Closure under multiplication gives $24$ records. Grouped by
+$1,b,b^2,a,ab,ab^2$, their counts are $5,7,2,4,5,1$.
+\end{proof}
 
-The extension can still be solved symbolically.  Let $c$ denote the new
-heap value, with transition $c\to\{a,b,b^2\}$.  For raw monomials
-$a^e b^j c^k$, direct induction on $(k,j,e)$ gives the following complete
-outcome law:
-\begin{equation}
- a^e b^j c^k\in P
- \Longleftrightarrow
- \begin{cases}
- k\text{ even},\ e\text{ even},\ j>0\text{ even};\quad\text{or}\\
- k\text{ even},\ e\text{ odd},\ j=0;\quad\text{or}\\
- k\text{ odd},\ e\text{ odd},\ j=0\text{ or }j\ge3\text{ odd}.
- \end{cases}
-\end{equation}
-For completeness, the induction uses only
+\subsection{Heaps 13 and 18: outcome laws and separating contexts}
+
+Heap $13$ has options of values $a,b,b^2$; let $c=H_{13}$.
+The old period-three word fails: $H_4+2H_5$ is $P$, whereas
+$H_{13}+2H_5$ can move to the $P$-position $H_8+3H_5$. The next four
+heaps have global representatives $b,a,c,b$. Indeed, their option-value
+sets are respectively $\{c,ab,a,1\}$, $\{c,b,1\}$, $\{ac,b^2,b,a\}$,
+and $\{c,ab,a,1\}$, to which the Grundy--Smith reversible-option rule
+applies \cite[p.~421]{berlekampconwayguy2001}. Write $d=H_{18}$. The
+options of the four generators, sufficient by Lemma~\ref{lem:global-substitution},
+are
 \[
- a\to1,\qquad b\to\{1,a\},\qquad c\to\{a,b,b^2\}.
+ a\to1,\qquad b\to\{1,a\},\qquad c\to\{a,b,b^2\},\qquad
+ d\to\{1,b,c,bc\}.
 \]
-Here is the complete case induction.  Put $\epsilon=e\bmod2$.  For a listed
-$P$-state with $k$ even, either $(\epsilon,j)=(0,\text{positive even})$
-or $(1,0)$; the $a,b,c$ moves land respectively in the complementary
-parity classes, and the three $c$ replacements land at
-$(1,j),(0,j+1),(0,j+2)$ with $k$ odd.  None is listed.  For a listed state
-with $k$ odd, $\epsilon=1$ and $j=0$ or odd at least $3$; the $a$ move
-sets $\epsilon=0$, the $b$ moves make $j$ even, and the $c$ moves land at
-$(0,j),(1,j+1),(1,j+2)$ with $k$ even.  Again none is listed.
 
-Conversely, every unlisted nonterminal state has the following listed
-option.  When $k$ is even:
+For a monomial $a^e b^j c^k d^r$, define $L(e,j,k,r)$ by the table.
 \begin{center}
-\small
 \begin{tabular}{ccl}
 \toprule
-$\epsilon$ & $j$ & move to a $P$-state\\
+$r$ & $k$ & condition for $L$ \\
 \midrule
-$0$ & $0$ & $c\to a$ (unless $k=0$, when the position is terminal)\\
-$0$ & $1$ & $b\to a$\\
-$0$ & odd $\ge3$ & $b\to1$\\
-$1$ & positive even & $a\to1$\\
-$1$ & $1$ & $b\to1$\\
-$1$ & odd $\ge3$ & $b\to a$\\
+even & even & $e$ even and $j>0$ even, or $e$ odd and $j=0$\\
+even & odd & $e$ odd and ($j=0$ or $j\ge3$ odd)\\
+odd  & any & $e$ even and $j=0$\\
 \bottomrule
 \end{tabular}
 \end{center}
-When $k$ is odd, the witnesses are
-\begin{center}
-\small
-\begin{tabular}{ccl@{\qquad}ccl}
-\toprule
-$\epsilon$&$j$&move&$\epsilon$&$j$&move\\
-\midrule
-$0$&$0$&$c\to a$&$0$&positive even&$c\to b^2$\\
-$0$&odd&$c\to b$&$1$&$1$&$b\to1$\\
-$1$&$2$&$c\to a$&$1$&even $\ge4$&$b\to1$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The omitted odd-$k$ cases are exactly the listed $P$ cases.  This proves the
-mis\`ere recursion for all multiplicities; no exponent cutoff is used.
 
-The outcome law also proves the presentation rather than merely suggesting
-it.  It first factors raw monomials through the sixteen forms
-$a^\epsilon b^j c^\eta$, with $\epsilon,\eta\in\{0,1\}$ and
-$j\in\{0,1,2,3\}$, using
-$a^2=c^2=1$ and $b^4=b^2$.  It is invariant under
-$b^2\sim ab^3c$.  The congruence generated by this relation pairs the eight
-forms in the $b^2$-ideal into four two-element orbits and leaves the eight
-forms with $j=0,1$ fixed.  Thus it has exactly twelve candidate classes.
-The resulting quotient has presentation
-\begin{equation}
- Q_{13}=\langle a,b,c\mid a^2=c^2=1,\ b^4=b^2,\
-                 b^2=ab^3c\rangle,
- \qquad P_{13}=\{a,ac,b^2\}.
-\end{equation}
-It has the twelve normal forms
+We verify that $L$ is the $P$-outcome for \emph{all} multiplicities.
+Under the four replacement rules the tuple $(r,k,j,e)$ decreases
+lexicographically. It suffices to check at each tuple that $L$ holds
+exactly when at least one move exists and every move makes $L$ false.
+For this one-step check, replace each of $e,k,r$ by $0,1,2$ according as
+it is zero, odd, or positive even. Replace $j\ge3$ by $3$ or $4$ of the
+same parity. These replacements preserve move availability and the value
+of $L$ before and after each possible move: $e,k,r$ enter $L$ only by
+parity, and a move changes $j$ by $-1,0,1$, or $2$. In particular both
+$j=3$ and every larger odd $j$ give positive even $j-1$, and $j\ge4$
+even gives odd $j-1\ge3$.
+
+For $v=(e,j,k,r)\in\{0,1,2\}\times\{0,1,2,3,4\}\times\{0,1,2\}^2$,
+let $D_i$ be the exponent vectors of the replacements for generator $i$,
+with the terminal value represented by the zero vector. The entries below
+count tuples by $L(v)$ and the set of values attained after one move,
 \[
- 1,c,b,bc,b^2,b^2c,b^3,b^3c,a,ac,ab,abc.
+ W(v)=\{L(v-e_i+t):v_i>0,\ t\in D_i\},
 \]
-Reduction is visible from their distinct $P$-translation rows:
+where $e_i$ is the $i$th unit vector. Writing truth as $1$ and falsity as
+$0$ gives the following check.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Domain & $L=1,\ W=\{0\}$ & $L=0,\ 1\in W$ & $L=0,\ W=\varnothing$ & Total \\
+\midrule
+$r=0$ & 12 & 32 & 1 & 45\\
+all $r$ & 30 & 104 & 1 & 135\\
+\bottomrule
+\end{tabular}
+\end{center}
+The three columns exhaust the tuples. They give exactly the mis\`ere
+recursion, so induction on $(r,k,j,e)$ proves the outcome law.
+
+\begin{proposition}[Prefix through heap 13]\label{prop:grundy13}
+\[
+ Q_{13}=\langle a,b,c\mid a^2=c^2=1,\ b^4=b^2,\ b^2=ab^3c\rangle,
+ \qquad P_{13}=\{a,ac,b^2\}.
+\]
+This quotient has order $12$.
+\end{proposition}
+\begin{proof}
+At $r=0$, $L$ descends through the displayed relations. The first three
+reductions leave $16$ forms $a^e b^j c^k$, $e,k\in\{0,1\}$,
+$0\le j\le3$. On the eight forms with $j\ge2$, the last relation
+toggles $e,k$ and exchanges $j=2,3$; the other eight remain distinct.
+A set of normal forms is
+\[
+ R=\{1,c,b,bc,b^2,b^2c,b^3,b^3c,a,ac,ab,abc\}.
+\]
+The outcome law selects precisely $P_{13}$. Each form occurs, and the
+following rows $A_q=\{z\in R:qz\in P_{13}\}$ separate them.
 \begin{center}
 \small
 \begin{tabular}{c@{\;}l@{\qquad}c@{\;}l}
@@ -1307,177 +1077,85 @@ $ab$&$\{b^2c,ab\}$&$abc$&$\{b^2,abc\}$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Here the row at $x$ is $\{z:xz\in P_{13}\}$.  All rows differ, so the
-bipartite monoid is reduced.  Thus the all-multiplicity outcome law proves:
+\end{proof}
 
-\begin{proposition}\label{prop:grundy13}
-The exact mis\`ere quotient generated by $H_1,\ldots,H_{13}$ is the
-twelve-element reduced bipartite monoid in the preceding presentation.
-\end{proposition}
-
-\subsection{The second extension at heap 18}
-
-The next heaps have values
+\begin{theorem}[Prefix through heap 18]\label{thm:grundy18}
 \[
- x_{14}=b,\quad x_{15}=a,\quad x_{16}=c,\quad x_{17}=b.
-\]
-Here these assertions are again global, not guesses made inside $Q_{13}$.
-With $0$ denoting the terminal game, the split rule gives
-\begin{align*}
- \opts(H_{14})&=\{c,ab,a,0\},&
- \opts(H_{15})&=\{c,b,0\},\\
- \opts(H_{16})&=\{ac,b^2,b,a\},&
- \opts(H_{17})&=\{c,ab,a,0\}.
-\end{align*}
-The reversible-option reductions of Grundy and Smith give respectively
-$H_{14}\equiv_-b$, $H_{15}\equiv_-a$, $H_{16}\equiv_-c$, and
-$H_{17}\equiv_-b$; these are also the four reductions printed in
-\cite[p.~421]{berlekampconwayguy2001}.  Heap $18$ has exact option set
-$\{0,b,c,bc\}$ and creates a generator $d=H_{18}$.  By
-Lemma~\ref{lem:global-substitution}, every position generated by
-$H_1,\ldots,H_{18}$ is globally equivalent to a count state
-$a^e b^j c^k d^r$, and every such count state occurs in that universe.
-
-The all-multiplicity recursion extends once more:
-\begin{equation}
- \begin{aligned}
- a^e b^j c^k d^r\in P
- \quad\Longleftrightarrow\quad
- &\bigl(r\text{ even and }a^e b^j c^k\text{ satisfies the}\bigr.\\
- &\qquad\bigl.\text{preceding three-generator law}\bigr)\\
- &\text{or }\bigl(r\text{ odd},\ e\text{ even},\ j=0\bigr).
- \end{aligned}
-\end{equation}
-To check the recursion, use $d\to\{1,b,c,bc\}$.  If $r$ is even and the
-three-generator state is $P$, the preceding proof handles the $a,b,c$
-moves, while every $d$ move has odd $r$ and either odd $e$ or positive
-$j$.  If the three-generator state is $N$, use its displayed winning move.
-The only case with no $a,b,c$ component is terminal when $r=0$; for positive
-even $r$, the move $d\to1$ reaches the odd-$r$ clause.
-
-If $r$ is odd, a state in the displayed $P$ clause has even $e$ and $j=0$.
-An $a$ move makes $e$ odd, a $c$ move makes either $e$ odd or $j$ positive,
-and a $d$ move lands, at even $r$, in one of
-\[
- (\epsilon,j,k)=(0,0,k),(0,1,k),(0,0,k+1),(0,1,k+1),
-\]
-all of which fail the three-generator criterion.  Conversely an odd-$r$
-$N$-state has a $P$ move in the following exhaustive cases:
-\begin{center}
-\small
-\begin{tabular}{ccl@{\qquad}ccl}
-\toprule
-$\epsilon$&$j$&move&$\epsilon$&$j$&move\\
-\midrule
-$1$&$0$&$a\to1$&$0$&$1$&$b\to1$\\
-$0$&even $\ge2$&$d\to1$ if $k$ even; $d\to c$ if $k$ odd
- &$0$&odd $\ge3$&$d\to b$ if $k$ even; $d\to bc$ if $k$ odd\\
-$1$&$1$&$b\to a$
- &$1$&even $\ge2$&$d\to bc$ if $k$ even; $d\to b$ if $k$ odd\\
-$1$&odd $\ge3$&$d\to c$ if $k$ even; $d\to1$ if $k$ odd&&&\\
-\bottomrule
-\end{tabular}
-\end{center}
-Each target is one of the three even-$r$ cases already proved.  This
-establishes the outcome formula for all $(e,j,k,r)\in\N^4$.
-
-As before, the formula itself identifies the finite presentation.  Before
-the last relation there are $32$ forms
-$a^\epsilon b^j c^\eta d^\rho$, with
-$\epsilon,\eta,\rho\in\{0,1\}$ and $0\le j\le3$, subject to
-$a^2=c^2=d^2=1$ and $b^4=b^2$.  The relation
-$b^2=ab^3c$ acts freely in the sixteen-element $b^2$-ideal, producing eight
-pairs, and leaves the sixteen forms with $j=0,1$ fixed.  Hence exactly
-$24$ candidate forms remain, and the outcome law descends to them.  The
-quotient is
-\begin{equation}
  Q_{18}=Q_{13}\times\langle d\mid d^2=1\rangle,
  \qquad P_{18}=\{a,ac,b^2,d,cd\}.
-\end{equation}
-Its $24$ normal forms are the twelve above and their products by $d$.
-For an explicit reduction certificate, let $R$ be the ordered set of twelve
-base forms, put $P_0=\{a,ac,b^2\}$ and $P_1=\{1,c\}$, and define
-\[
- A_q=\{z\in R:qz\in P_0\},\qquad
- B_q=\{z\in R:qz\in P_1\}.
 \]
-The first coordinate $A_q$ is the $Q_{13}$ row already displayed.  The
-second coordinates are
-\begin{center}
-\small
-\begin{tabular}{c@{\;}c@{\qquad}c@{\;}c@{\qquad}c@{\;}c}
-\toprule
-$q$&$B_q$&$q$&$B_q$&$q$&$B_q$\\
-\midrule
-$1$&$\{1,c\}$&$c$&$\{1,c\}$&$b$&$\varnothing$\\
-$bc$&$\varnothing$&$b^2$&$\varnothing$&$b^2c$&$\varnothing$\\
-$b^3$&$\varnothing$&$b^3c$&$\varnothing$&$a$&$\{a,ac\}$\\
-$ac$&$\{a,ac\}$&$ab$&$\varnothing$&$abc$&$\varnothing$\\
-\bottomrule
-\end{tabular}
-\end{center}
-The translation row of $q$ in $Q_{18}$ is $(A_q,B_q)$, while that of $qd$
-is $(B_q,A_q)$.  The twelve displayed pairs and their twelve swaps are all
-distinct, so every two normal forms have a separating context.  Hence:
+This quotient has order $24$.
+\end{theorem}
+\begin{proof}
+At even $r$ the law $L$ selects $P_{13}$ in the first factor. At odd $r$
+it selects $\{1,c\}$. Thus the map onto the proposed product preserves
+outcomes. Put $B_q=\{z\in R:qz\in\{1,c\}\}$. For $q=1,c$ this set is
+$\{1,c\}$; for $q=a,ac$ it is $\{a,ac\}$; otherwise it is empty. The
+translation rows of $q$ and $qd$ are $(A_q,B_q)$ and $(B_q,A_q)$,
+respectively. All $A_q$ are distinct and none equals any $B_s$, as the
+displayed rows show. All $24$ rows are therefore distinct.
+\end{proof}
 
-\begin{theorem}[Exact Grundy prefix]\label{thm:grundy18}
-The exact mis\`ere quotient generated by $H_1,\ldots,H_{18}$ is the
-$24$-element reduced bipartite monoid in the preceding presentation.
+The relations for $b,c,d$ in these presentations hold with contexts in
+the indicated $U_h$. Global substitution used only the individual heap
+reductions and the global relation $a^2=1$.
+
+\subsection{A square-option constraint on finite Grundy traces}
+
+\begin{theorem}[A square-option heap in every finite Grundy trace]
+\label{thm:grundy-square}
+Suppose the full mis\`ere quotient $Q$ of Grundy's game is finite.  Then there
+is a heap transition $(c,E)$ with $c^2\in E$.  Every two consecutive positive
+powers of $c$ are distinct, and the powers of $c$ are eventually periodic
+with a period of length at least two.
 \end{theorem}
 
-The statements concern entire submonoids generated by the indicated heaps;
-no multiplicity bound is present.  They do not decide whether the full
-Grundy quotient is finite.  They do show that the apparent period-three
-tame pattern fails for an exact, explicit reason at heap $13$, and they give
-the first two symbolic extension layers for a future infinite-family or
-stabilization argument.
+\begin{proof}
+Color each positive integer $n$ by the heap value $x_n\in Q$.  A standard
+distinct-summand form of Schur's theorem gives $i<j$ for which
+\[
+ x_i=x_j=x_{i+j}=c.
+\]
+For completeness, it follows directly from finite Ramsey: color the edge
+$\{r,s\}$ by $x_{|r-s|}$ and take a monochromatic $K_4$ with vertices
+$r_0<r_1<r_2<r_3$.  Splitting the outer difference at $r_1$ and at $r_2$
+gives two monochromatic Schur triples; their two summands cannot both be
+equal, since that would force $r_1=r_2$.  Choose the unequal one.
 
-Only the individual-heap reductions displayed above are global.  The
-relations $c^2=d^2=1$, $b^4=b^2$, and $b^2=ab^3c$ are conclusions inside
-the localized quotient $Q_{18}$; they are not asserted as identities in the
-global semigroup of all mis\`ere impartial games.  (The relation $a^2=1$
-is global.)
+Because $i<j$, the position $H_i+H_j$ is a legal option of $H_{i+j}$.
+Consequently $c^2\in E$.  Closure of the transition table puts the
+$r$-fold transition power
+\[
+ (c^r,c^{r-1}E)
+\]
+in the table for every $r\ge1$.  Its option set contains $c^{r+1}$.
+Proposition~\ref{prop:noself} therefore gives
+$c^r\ne c^{r+1}$ for every $r\ge1$.  Finiteness of $Q$ makes the power
+sequence eventually periodic, and the displayed inequalities exclude
+period one.
+
+\end{proof}
+
+Period two already occurs in tame quotients, so this condition alone leaves
+finiteness open.
 
 \subsection{A canonical mate missing from the Grundy universe}
 
-This obstruction concerns the global values available as Grundy positions,
-not the finiteness of their localized quotient.  It rules out one possible
-route from global canonical distinctions to an infinite family of Grundy
-contexts.
+Here equality is global and $0$ denotes the terminal game. Two games are
+associates when they differ by a unit, either $0$ or $a$. We use the
+Grundy--Smith simplification rule, uniqueness of canonical form,
+cancellation, and the equality test of Siegel
+\cite[Definition~2, Theorems~3, 8, 9, 12, 15, Lemmas~11, 17]{siegelelements2021}.
+If $G$ is canonical and $G=Y$, each option of $G$ equals an actual option
+of $Y$ (apply Corollary~21 there to $G+0=Y$); we call this
+canonical-option lifting. In the other direction,
+each option of $Y$ either equals an option of $G$ or has a reply equal to
+$G$. In particular, a canonical nonunit with a unit-valued option is
+prime up to units: lifting that option in $G=X+Y$ makes one summand a part
+of a unit and hence a unit itself \cite[Proposition~34]{siegelelements2021}.
 
-We use global impartial mis\`ere equality throughout this subsection, and
-write $G\approx H$ when $G=H$ or $G=H+a$, where $a=*1$.  We need the
-following standard results, all with proofs or precise statements in
-\cite{siegelelements2021}: the Grundy--Smith simplification rule and simplest
-form theorem (Definition~2 and Theorems~3, 8, 9), cancellation
-(Theorem~15), the fact that $0,a$ are the only units (Lemma~17), and the
-canonical-option consequence of equality (Corollary~21).  The latter says that if a canonical game $G$ equals a game $Y$, then
-every canonical option of $G$ equals an actual option of $Y$.
-Indeed, apply Corollary~21 to $G+0=Y$; the alternative requiring an option
-of $0$ is unavailable.  We call this the canonical-option lifting property.
-We also use the equality test (Lemma~11 and Theorem~12): if $H=G$, then
-every actual option $O$ of $H$ either equals an option of $G$ or has an
-actual option equal to $G$.
-
-We will also use the following elementary prime criterion, spelling out
-its nonunit hypothesis: a \emph{nonunit} canonical game with $0$ or $a$ as
-an option is prime up to the units $0,a$.  To see this, write $G=X+Y$ and
-lift its unit-valued option by canonical-option lifting; one of $X,Y$
-is then a part of a unit, hence a unit.  This is the argument of
-\cite[Proposition~34]{siegelelements2021}.  Including ``nonunit'' avoids
-applying the criterion to $a=\{0\}$ itself.
-
-Put
-\[
- a=\{0\},\qquad b=\{0,a\},\qquad
- c=\{a,b,b^2\},\qquad k=\{0,b,b^2\}.
-\]
-Here $b^2=b+b$ is a disjunctive sum, not a Nim multiplication.  The global
-reductions already established for Grundy's game give
-\[
- H_{13}=H_{16}=c,\qquad H_{10}=0,
-\]
-and every heap through $13$ has global value in $\{0,a,b,c\}$.
+Put $a=\{0\}$, $b=\{0,a\}$, $c=\{a,b,b^2\}$ and $k=\{0,b,b^2\}$.
+Here powers and products denote disjunctive sums, e.g.\ $b^2=b+b$.
 
 \begin{lemma}\label{lem:grundy-canonical-mate-small}
 The games $c,k$ are canonical nonunits, are not associates of $b$, and
@@ -1491,37 +1169,21 @@ The needed elementary canonical forms are
  b^2=\{b,ab\},\qquad
  ab^2=\{b,ab,b^2\}.
 \]
-For $ab$, the raw option set is $\{b,a,0\}$; for $b^2$, it is
-$\{b,ab\}$; and for $ab^2$, it is $\{b,ab,b^2\}$.  The simplification
-rule verifies that these displayed forms are canonical.  Here are the
-checks explicitly.  The possible simplification targets for $ab$ lie in
-$\{0,a\}$.  Both already occur among the options of $ab$; either would be
-an extra option required to have itself as an option, which it does not.
-For $b^2$, the possible targets are $0,a,b$.
-The target $0$ fails the mis\`ere proviso, since $b^2$ is $P$; the other
-targets require the missing option $0$.  For $ab^2$, the candidates are
-$0,a,b,ab$: $0$ fails because $b^2$ has no $0$ option, and each nonzero
-candidate requires the missing $0$ option.
+The displayed sets follow by adding the options. To check simplest form,
+a proposed simplification must keep every option of its target and give a
+reply to that target from every extra option. For $ab$ both possible targets
+$0,a$ are themselves extra options without a reply to themselves. For $b^2$,
+target $0$ fails the mis\`ere proviso ($b^2$ is $P$); targets $a,b$ require
+the missing option $0$. For $ab^2$ and $c$, the same candidates $0,a,b,ab$
+fail: $b^2$ has no reply to $0$, and all three nonzero targets require $0$.
 
-For $c$, every possible proper simplification target lies among
-$0,a,b,ab$.  The target $0$ fails because $b^2$ has no $0$ option; each
-nonzero target requires the missing option $0$.  Thus $c$ is canonical.
-For $k$, the possible targets are likewise $0,a,b,ab$.  The target $0$
-fails because $0$ itself is an option.  The target $a$ fails because the
-extra option $b^2$ has no $a$ option.  The targets $b,ab$ require the
-missing option $a$.  Thus $k$ is canonical.
-
-Adding $a$ to $k$ gives the raw option set
-\[
- k+a=\{k,a,ab,ab^2\}.
-\]
-Its possible proper simplification targets are $0,a,b,ab,b^2$.
-The target $0$ fails because $ab^2$ has no $0$ option.  The targets
-$a,b,ab$ require the missing option $0$, while $b^2$ requires the missing
-option $b$.  Thus this form is canonical and retains $k$.
-The displayed distinct canonical forms also show that $c,k$ are nonunits,
-that $c$ is not $b$ or $ab$, and that no element of $\{0,a,b,c\}$ is an
-associate of $k$.
+For $k$, target $0$ is itself an extra option, $b^2$ has no reply to $a$,
+and targets $b,ab$ require the missing $a$. Finally
+$k+a=\{k,a,ab,ab^2\}$: $ab^2$ has no reply to $0$, targets $a,b,ab$
+require the missing $0$, and $b^2$ requires the missing $b$. These exhaust
+the possible simplifications (options of options). The distinct canonical
+forms show that $c,k$ are nonunits, neither is $b$ or $ab$, and
+$0,a,b,c$ are outside the associate class of $k$.
 
 For the mate assertion, the definition $0^-=a$ and
 $G^-=\{(G')^-:G'\in G\}$ gives $a^-=0$, $b^-=b$, and $(ab)^-=ab$.
@@ -1590,181 +1252,63 @@ associated to $k$.  All heap sizes have been excluded.
 \end{proof}
 
 \begin{remark}
-The mate operation is not invariant under changing a game to a globally
-equivalent form; see \cite[Section~3]{siegelelements2021}.  Thus the theorem
-is deliberately about the mate of the \emph{canonical representative}
-$c$, not a claim that the literal unreduced tree $H_{13}^{-}$ has value
-$k$.  Nor does the theorem exclude localized testers or prove the full
-Grundy quotient finite or infinite.
+Changing a game to a globally equivalent tree can change its mate
+\cite[Section~3]{siegelelements2021}. The theorem concerns the mate of the
+canonical representative $c$ of $H_{13}$. Detecting infinitely many local
+classes would require separating contexts inside the Grundy universe.
 \end{remark}
 
-\subsection{A square-option constraint on finite Grundy traces}
+\section{Open questions and proof boundaries}\label{sec:boundary}
 
-The split rule and finite coloring locate a particular heap transition with
-a nonconstant power cycle.  This is a constraint on the heap trace; generic
-nontriviality of a finite quotient's kernel already follows from
-Proposition~\ref{prop:star} and supplies no additional Grundy obstruction.
+Table~\ref{tab:misere-status} locates the formalized parts of the arguments.
 
-\begin{theorem}[A square-option heap in every finite Grundy trace]
-\label{thm:grundy-square}
-Suppose the full mis\`ere quotient $Q$ of Grundy's game is finite.  Then there
-is a heap transition $(c,E)$ with $c^2\in E$.  Every two consecutive positive
-powers of $c$ are distinct, and the powers of $c$ are eventually periodic
-with a period of length at least two.
-\end{theorem}
-
-\begin{proof}
-Color each positive integer $n$ by the heap value $x_n\in Q$.  A standard
-distinct-summand form of Schur's theorem gives $i<j$ for which
-\[
- x_i=x_j=x_{i+j}=c.
-\]
-For completeness, it follows directly from finite Ramsey: color the edge
-$\{r,s\}$ by $x_{|r-s|}$ and take a monochromatic $K_4$ with vertices
-$r_0<r_1<r_2<r_3$.  Splitting the outer difference at $r_1$ and at $r_2$
-gives two monochromatic Schur triples; their two summands cannot both be
-equal, since that would force $r_1=r_2$.  Choose the unequal one.
-
-Because $i<j$, the position $H_i+H_j$ is a legal option of $H_{i+j}$.
-Consequently $c^2\in E$.  Closure of the transition table puts the
-$r$-fold transition power
-\[
- (c^r,c^{r-1}E)
-\]
-in the table for every $r\ge1$.  Its option set contains $c^{r+1}$.
-Proposition~\ref{prop:noself} therefore gives
-$c^r\ne c^{r+1}$ for every $r\ge1$.  Finiteness of $Q$ makes the power
-sequence eventually periodic, and the displayed inequalities exclude
-period one.
-
-\end{proof}
-
-The conclusion is structural rather than contradictory: period two already
-occurs in tame quotients.  To prove the full Grundy quotient infinite, one
-still needs either unbounded kernel rank or infinitely many distinct
-translation rows, not merely one nonidentity kernel element.
-
-\section{Authority and exact frontier}\label{sec:boundary}
-
-The abstract classification theorem is Siegel's cited result.  The new claims
-in this paper have the authority recorded in Table~\ref{tab:misere-status}.
-The distinctions are substantive: a bounded quotient signature is not an
-exact infinite-ruleset certificate, and a Lean definition of a transition
-target is not a proof that a natural ruleset realizes it.
-
-\begin{table}[ht]
+\begin{table}[!htb]
 \centering
 \small
-\begin{tabular}{p{0.20\textwidth}p{0.70\textwidth}}
+\begin{tabular}{@{}p{0.17\textwidth}p{0.36\textwidth}p{0.38\textwidth}@{}}
 \toprule
-Status & Content \\
+Argument & Lean kernel proofs & Paper arguments \\
 \midrule
-Cited input & Plambeck--Siegel quotient theory, Siegel's valid-transition-table
-classification, Ferguson's subtraction theorem, the stated Grundy--Smith
-global reductions, global mis\`ere canonical forms and cancellation, and the unary conjunctive-grammar hardness theorem. \\
-Proved here & Option-set determinism; the exact trace criterion and digit
-exclusions; no-split periodicity, periodic split certificates, and periodic
-witness compression; arbitrary-
-decoder hardness and valid-table parity contrast; two-element split rigidity
-and mask classification; the finite-exception normal form and inert-pad
-obstruction; complete subtraction synthesis; the exact Grundy quotients
-through heap $18$; the missing canonical mate; and the square-option theorem. \\
-Kernel-checked & Transition determinism, meximality, $P$-reaching contexts and
-no-self; the star involution and free action; exact quotient fibers; octal
-record periodicity and tail certification; safe saturation, terminal
-prefix repair, and the actual compressed masks with all-heap validity; odd-removal totality; the
-binary split period and finite-candidate criterion; the actual subtraction
-mex sequence and all-position outcome law; the typed prefix/pad/unary-tail
-construction; the inert-pad obstruction; the unary-language dictionary; and
-the finite-color and power-period cores of the Grundy constraint. \\
-Paper-level bridge & The grammar reduction itself; numerical enumeration and
-multiset transport for the typed normal form; the explicit two-element mask
-classification; the exact-quotient interpretation of compressed records
-and the bounded synthesis algorithm; the subtraction
-quotient presentation, reduction, and synthesis algorithm; and the Grundy
-presentations, translation rows, and canonical-mate obstruction. \\
-Open & Fixed valid-table split totality, unbounded finite-code synthesis, the
-tame extensions of $\mathcal R_8$, and the exact full quotient of mis\`ere
-Grundy's game. \\
+Trace calculus & Determinism, meximality, no-self, free star, two-element
+ideal, exact quotient fibres, periodic records and tail certificate &
+Octal synthesis criterion and finite-state decision procedure \\
+Periodic synthesis & Safe saturation, terminal repair, compressed masks,
+length and all-heap validity & Exact quotient of the shorter code and bounded
+synthesis by enumeration \\
+Split traces & \raggedright Language equations, odd-removal totality, binary
+period and finite-candidate test & Grammar reduction and explicit binary
+mask classification \\
+Heap rules & Typed prefix and unary tail, inert-pad obstruction,
+common-table dilation & Transport to numerical heaps \\
+Subtraction & Literal mex sequence, Ferguson shift, all-position outcomes
+and comparison with Nim in every ranked context & Reduced monoid
+presentation, construction and synthesis \\
+Grundy & Finite-color square-option lemma and power-period constraint &
+Global substitutions, prefix quotients and separating rows, missing
+canonical mate \\
 \bottomrule
 \end{tabular}
-\caption{Claim authority for the natural-realization paper.}
-\label{tab:misere-status}
+\caption{Proof boundaries. The Lean entry point is
+\texttt{Ogdoad.Papers.MisereNaturalRealization}.}\label{tab:misere-status}
 \end{table}
 
-The import-only entry point \texttt{MisereNaturalRealization} contains no
-parallel paper-specific copy of the transition calculus.  The theorem owners
-are separated by role:
-\begin{itemize}
-  \item \texttt{MisereTransition}: transition algebra and least-rank
-        determinism;
-  \item \texttt{MisereOctalCertificate}: finite octal certificates;
-  \item \texttt{MisereNaturalUniversality}: typed realization and normal
-        forms;
-  \item \texttt{MisereTraceLanguage}: the partial-trace reduction;
-  \item \texttt{MisereParityTrace}: universal star structure, odd-removal
-        totality, and the finite binary split criterion;
-  \item \texttt{MisereSaturation}: parity-preserving option-set enlargement;
-  \item \texttt{MisereOctalTerminal}: the terminal-prefix repair;
-  \item \texttt{MisereOctalCompression}: actual compressed masks, their length
-        bound, and all-heap record validity;
-  \item \texttt{MisereSubtraction}: the mex sequence, Ferguson shift, and
-        all-position mis\`ere outcome theorem; and
-  \item \texttt{MisereGrundyObstruction}: the finite-color square-option
-        and power-period constraints.
-\end{itemize}
-The entry point imports only the terminal owners needed to expose this
-dependency graph.
+\paragraph{Finite-octal realization.}
+For a fixed valid table and split code, decide whether the canonical trace
+is total. Arbitrary-decoder hardness leaves this validity-constrained
+question open. For synthesis from $(Q,P)$ alone, periodic compression
+bounds the code once $N,p$ are known. A general decision procedure via
+periodicity would need a computable bound on the periods and preperiods
+it must search, and an account of possible aperiodic realizations.
+An undecidability theorem for synthesis would also resolve the decision
+question. Even with $|P|=2$ the tame extensions of $\mathcal R_8$ remain.
 
-The remaining problem has a fixed-trace decision layer and a synthesis layer.
-For fixed finite $(Q,P)$, valid table $T$, and split code $\Gamma$, one must
-decide whether the canonical partial trace is total.  The arbitrary-decoder
-$\Pi^0_1$ theorem shows why a proof must use validity, but gives no hardness
-result for valid tables; indeed its own code is total in every nontrivial
-valid table.  Two-element split targets are completely decided by
-Theorem~\ref{thm:binary-split}.
+\paragraph{Grundy's game.}
+A finite answer requires an exact quotient map for every heap. An infinite
+answer requires infinitely many pairwise distinguishable positions in the
+same universe. The square-option theorem constrains any finite answer, and
+the missing mate shows why global inequivalence alone cannot supply the
+required local witnesses.
 
-For synthesis, Theorem~\ref{thm:periodic-compression} removes an independent
-code-length gap within the periodic branch: bounding the preperiod and period
-already bounds a realizing code.  Table enumeration adds no further gap,
-because only finitely many transition tables exist on fixed $Q$.
-What remains is a computable bound on the necessary periodic complexity,
-and an argument accounting for realizations whose heap words might not be
-ultimately periodic.  An undecidability proof for synthesis would be an
-alternative.  Ordinary subtraction codes already admit complete synthesis by
-Theorem~\ref{thm:subtraction-classification}, but this subclass is not
-asserted to be maximal among decidable natural classes.
-
-For $|P|=2$, the tame arm is complete and the tame extensions of
-$\mathcal R_8$ remain.  For Grundy's game, a complete solution must either
-continue the exact presentations and prove stabilization, or exhibit
-infinitely many distinct translation rows with explicit separating contexts.
-In the finite branch, Theorem~\ref{thm:grundy-square} requires a
-square-option heap and a nonconstant eventual power cycle.  The universal
-star involution prevents using generic kernel nontriviality as a further
-obstruction.  Theorem~\ref{thm:grundy-missing-mate} excludes transferring
-global distinctions by assuming closure under canonical mates; any separating
-contexts must instead be constructed inside the Grundy universe.
-
-\section{Conclusion}
-
-Natural realization is a totality and synthesis problem for one canonical
-quotient-valued heap trace.  No-split codes are finite-state; split codes add
-the unbounded convolution measured by the unary-language equations.  The
-finite-exception normal form shows that an infinite uniform tail is not by
-itself the obstruction.  Strict octal homogeneity is: one digit couples an
-intended prefix move to infinitely many translated moves.
-
-That formulation supports exact positive and negative results.  The no-self
-and inert-pad theorems reject impossible direct encodings, while ordinary
-subtraction admits a complete quotient and synthesis
-classification.  Periodic witness compression also gives finite synthesis
-for bounded preperiod and period.  Validity forces universal parity on odd-removal codes and
-period two on every two-element split trace.  Grundy's game supplies exact wild
-prefixes at heaps $13$ and $18$, but no stabilization or infinite separation
-theorem yet follows.  The next decisive result must control the valid split
-recurrence or the Grundy extension process uniformly; further bounded tables
-alone cannot close either problem.
 
 \bibliographystyle{plain}
 \bibliography{misere_natural_realization}

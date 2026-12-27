@@ -818,4 +818,15 @@ mod tests {
             "Golay Construction A has roots, unlike Leech"
         );
     }
+
+    #[test]
+    fn exhausted_budgets_refuse_instead_of_truncating() {
+        assert!(lexicode_bounded(10, 3, 1).is_none());
+        assert_eq!(lexicode_bounded(7, 3, 1_000_000), lexicode(7, 3));
+        assert!(nim_lexicode_naive_bounded(2, 3, 2, 1).is_none());
+        assert_eq!(
+            nim_lexicode_naive_bounded(2, 3, 2, 1_000_000),
+            nim_lexicode_naive(2, 3, 2)
+        );
+    }
 }

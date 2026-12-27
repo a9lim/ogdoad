@@ -19,9 +19,9 @@ body:
     attributes:
       label: Which surface?
       options:
-        - Rust core (cargo)
-        - Python bindings (the abi3 extension)
-        - examples/ or demo.py
+        - the library crate
+        - the grundy language
+        - examples/
         - docs (rustdoc / README / AGENTS.md)
         - not sure
     validations:
@@ -38,7 +38,6 @@ body:
         - "forms/ (quadratic forms, Arf/Brauer-Wall, local-global, integral)"
         - "games/ (combinatorial game theory)"
         - "grundy/ (the unpublished ruleset language)"
-        - "py/ (PyO3 bindings)"
         - "linalg/ (shared linear algebra)"
         - not sure
 
@@ -61,7 +60,7 @@ body:
     id: repro
     attributes:
       label: Minimal reproduction
-      description: The shortest Rust snippet / `cargo test` / Python call that reproduces it.
+      description: The shortest Rust snippet / `cargo test` that reproduces it.
       render: rust
     validations:
       required: true
@@ -70,7 +69,7 @@ body:
     id: version
     attributes:
       label: ogdoad version
-      description: "`cargo pkgid` (Rust) or `pip show ogdoad` (Python), or the commit SHA."
+      description: "`cargo pkgid ogdoad`, or the commit SHA."
       placeholder: version or commit SHA
     validations:
       required: true
@@ -79,5 +78,5 @@ body:
     id: toolchain
     attributes:
       label: Toolchain
-      description: Output of `rustc --version` (and `python --version` if it's the bindings).
+      description: Output of `rustc --version`.
       placeholder: rustc 1.85.0

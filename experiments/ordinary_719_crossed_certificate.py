@@ -13,10 +13,10 @@ W, and the full phase, treating W and the phase payloads as checkpoints
 rather than trusted inputs.  Authoritative full mode additionally establishes
 that the stored polynomial is the selected root's minimal polynomial.
 
-Install the project research extra before running:
+Run with the pinned python-flint:
 
-    uv pip install -e '.[excess-certificate]'
-    python experiments/ordinary_719_crossed_certificate.py
+    uv run --no-project --with python-flint==0.9.0 python \\
+        experiments/ordinary_719_crossed_certificate.py
 
 Authoritative ``--full`` mode additionally checks ``f_a(a)=0`` by dense modular
 composition.  ``--full-upstream`` also recomputes the inherited p=359 norm.

@@ -798,4 +798,12 @@ mod tests {
         }
         assert_eq!(polynomial.pow_mod(257, &modulus), expected);
     }
+
+    #[test]
+    fn gauss_valuation_is_the_least_coefficient_valuation() {
+        type Q5 = crate::scalar::Qp<5, 4>;
+        let poly = Poly::new(vec![Q5::from_int(25), Q5::zero(), Q5::from_int(10)]);
+        assert_eq!(poly.min_coeff_valuation(), Some(1));
+        assert_eq!(Poly::<Q5>::zero().min_coeff_valuation(), None);
+    }
 }

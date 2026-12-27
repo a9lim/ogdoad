@@ -354,8 +354,7 @@ mod tests {
     }
 
     #[test]
-    fn real_witt_decomp_display_matches_bound_python_repr() {
-        // Byte-matches the hand-rolled PyRealWittDecomp::__repr__ in src/py/forms.rs.
+    fn real_witt_decomp_display_is_canonical() {
         let d = RealWittDecomp {
             witt_index: 2,
             anisotropic_pos: 1,
@@ -401,8 +400,7 @@ mod tests {
     }
 
     #[test]
-    fn odd_witt_decomp_display_matches_bound_python_repr() {
-        // Byte-matches the hand-rolled PyOddWittDecomp::__repr__ in src/py/forms.rs.
+    fn odd_witt_decomp_display_is_canonical() {
         let d = OddWittDecomp {
             p: 5,
             field_order: 25,
@@ -567,6 +565,25 @@ mod tests {
         assert_eq!(
             isometric_nimber(&split_complement, &anisotropic_complement),
             Some(true)
+        );
+    }
+
+    #[test]
+    fn surcomplex_isometry_sees_only_rank_and_radical() {
+        let form = |xs: &[i128]| -> Metric<Surcomplex<Surreal>> {
+            Metric::diagonal(xs.iter().map(|&x| Surcomplex::from_int(x)).collect())
+        };
+        assert_eq!(
+            isometric_surcomplex(&form(&[1, 1]), &form(&[1, -1])),
+            Some(true)
+        );
+        assert_eq!(
+            isometric_surcomplex(&form(&[1, 0]), &form(&[1, 1])),
+            Some(false)
+        );
+        assert_eq!(
+            isometric_surcomplex(&form(&[1]), &form(&[1, 0])),
+            Some(false)
         );
     }
 }

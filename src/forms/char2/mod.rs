@@ -57,8 +57,7 @@ mod coverage_gap_tests {
         Metric::new(vec![q0, q1], b)
     }
 
-    /// `isometric_finite_char2` had no in-tree caller outside the Python
-    /// binding. Exercise it with a genuinely isometric pair — two hyperbolic
+    /// Exercise `isometric_finite_char2` with a genuinely isometric pair — two hyperbolic
     /// planes (`Q=0` on both generators) written with different nonzero polar
     /// scalars, since with `q=0` the Arf contribution doesn't depend on which
     /// nonzero `b01` splits the pair — and a genuinely non-isometric pair
