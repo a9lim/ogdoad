@@ -749,7 +749,7 @@ pub fn partizan_game_element(graph: LoopyPartizanGraph) -> GameElement {
                 .map(|target| {
                     finite[*target]
                         .clone()
-                        .map_or_else(|| RegularGameEdge::Local(*target), RegularGameEdge::Finite)
+                        .map_or(RegularGameEdge::Local(*target), RegularGameEdge::Finite)
                 })
                 .collect(),
             right: right
@@ -757,7 +757,7 @@ pub fn partizan_game_element(graph: LoopyPartizanGraph) -> GameElement {
                 .map(|target| {
                     finite[*target]
                         .clone()
-                        .map_or_else(|| RegularGameEdge::Local(*target), RegularGameEdge::Finite)
+                        .map_or(RegularGameEdge::Local(*target), RegularGameEdge::Finite)
                 })
                 .collect(),
         })
